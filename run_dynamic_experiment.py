@@ -287,6 +287,45 @@ def main():
 
     print(f"\n[V] Datos crudos de {args.reps} repeticiones guardados en {csv_path}")
 
+    # Guardar metadatos de la corrida junto al CSV
+    import json as _json
+    from balancers.strategies import MLQuboBatch as _MLQuboBatch
+    metadata = {
+        "timestamp": timestamp,
+        "csv_file": csv_path,
+        # --- Parámetros de carga ---
+        "n_requests": args.n,
+        "arrival_rate_req_s": args.rate,
+        "n_repetitions": args.reps,
+        "seeds": [42 + r for r in range(args.reps)],
+        "batch_window_ms": 50,
+        # --- Parámetros de degradación ---
+        "change_delay_s": round(change_delay_s, 2),
+        "concept_drift": {
+            "container": "lb_thesis-node-a-1",
+            "cpu_before": 1.0,
+            "cpu_after": 0.4,
+            "trigger_pct_of_experiment": 0.45,
+        },
+        # --- Parámetros del SA (MLQuboBatch) ---
+        "sa_sampler": "dimod.SimulatedAnnealingSampler",
+        "sa_num_reads_formula": "max(20, K * 5)",
+        "sa_num_reads_max_batch": max(20, _MLQuboBatch.MAX_BATCH_SIZE * 5),
+        "sa_num_sweeps": "dimod default",
+        "max_batch_size_M": _MLQuboBatch.MAX_BATCH_SIZE,
+        # --- Nodos del clúster ---
+        "nodes": [
+            {"id": n["id"], "url": n["url"], "cpu_nominal": n["speed"]}
+            for n in LOCAL_NODES
+        ],
+        # --- Estrategias ejecutadas ---
+        "strategies_run": args.strategies,
+    }
+    meta_path = f"results/metadata_{timestamp}.json"
+    with open(meta_path, "w") as f:
+        _json.dump(metadata, f, indent=2)
+    print(f"[V] Metadatos de la corrida guardados en {meta_path}")
+
     # Generar grafico promediado
     plt.figure(figsize=(12, 6))
     

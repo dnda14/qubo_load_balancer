@@ -4,7 +4,8 @@ import requests
 from concurrent.futures import ThreadPoolExecutor
 
 
-def _send(node, task_size, out, idx, on_complete=None, target_time=None, overhead_ms=0.0):
+def _send(node, task_size, out, idx, on_complete=None, target_time=None,
+          overhead_ms=0.0, timing=None):
     t0 = time.time()
     try:
         r = requests.post(node["url"] + "/process", json={"task_size": task_size}, timeout=15)
@@ -19,8 +20,12 @@ def _send(node, task_size, out, idx, on_complete=None, target_time=None, overhea
     
     t1 = time.time()
     # Si se provee target_time, medimos end-to-end desde que la petición "llegó" teóricamente
-    start_measurement = target_time if target_time else t0
+    start_measurement = target_time if target_time is not None else t0
     total_ms = (t1 - start_measurement) * 1000.0
+    timing = timing or {}
+    decision_start = timing.get("decision_start", t0)
+    decision_end = timing.get("decision_end", t0)
+    http_ms = (t1 - t0) * 1000.0
     
     out[idx] = {
         "task_size": task_size,
@@ -31,6 +36,22 @@ def _send(node, task_size, out, idx, on_complete=None, target_time=None, overhea
         "ok": ok,
         "error": err,
         "t_start": start_measurement,
+        "t_dispatch": t0,
+        "t_complete": t1,
+        "queue_before_decision_ms": max(0.0, (decision_start - start_measurement) * 1000.0),
+        "decision_wall_ms": timing.get("decision_ms", 0.0),
+        "dispatch_after_decision_ms": max(0.0, (t0 - decision_end) * 1000.0),
+        "http_ms": http_ms,
+        "http_outside_worker_ms": (http_ms - server_latency
+                                   if server_latency is not None else None),
+        "batch_id": timing.get("batch_id", ""),
+        "batch_size": timing.get("batch_size", 1),
+        "feature_ms": timing.get("feature_ms", ""),
+        "model_inference_ms": timing.get("model_inference_ms", ""),
+        "qubo_formulation_ms": timing.get("qubo_formulation_ms", ""),
+        "solver_ms": timing.get("solver_ms", ""),
+        "decode_ms": timing.get("decode_ms", ""),
+        "num_reads": timing.get("num_reads", ""),
     }
     if on_complete:
         on_complete(node["id"])
@@ -58,8 +79,13 @@ def run_load(strategy, task_sizes, arrival_rate_per_s=15.0, max_workers=60, seed
                 time.sleep(target_time - now)
             t_algo_start = time.time()
             node, _preds = strategy.select(task_size)
-            overhead_ms = (time.time() - t_algo_start) * 1000.0
-            futures.append(ex.submit(_send, node, task_size, results, i, on_complete, target_time, overhead_ms))
+            t_algo_end = time.time()
+            overhead_ms = (t_algo_end - t_algo_start) * 1000.0
+            timing = {"decision_start": t_algo_start, "decision_end": t_algo_end,
+                      "decision_ms": (t_algo_end - t_algo_start) * 1000.0,
+                      "batch_id": i, "batch_size": 1}
+            futures.append(ex.submit(_send, node, task_size, results, i,
+                                     on_complete, target_time, overhead_ms, timing))
         for f in futures:
             f.result()
 
@@ -84,6 +110,7 @@ def run_load_batched(strategy, task_sizes, arrival_rate_per_s=15.0, max_workers=
     with ThreadPoolExecutor(max_workers=max_workers) as ex:
         futures = []
         i = 0
+        batch_id = 0
         while i < n:
             target_time = t_start + arrival_times[i]
             now = time.time()
@@ -107,12 +134,21 @@ def run_load_batched(strategy, task_sizes, arrival_rate_per_s=15.0, max_workers=
             
             t_algo_start = time.time()
             batch_decisions = strategy.select_batch(batch_task_sizes)
-            overhead_ms_per_task = ((time.time() - t_algo_start) * 1000.0) / len(batch_task_sizes)
+            t_algo_end = time.time()
+            decision_ms = (t_algo_end - t_algo_start) * 1000.0
+            overhead_ms_per_task = decision_ms / len(batch_task_sizes)
+            timing = {"decision_start": t_algo_start, "decision_end": t_algo_end,
+                      "decision_ms": decision_ms, "batch_id": batch_id,
+                      "batch_size": len(batch_task_sizes),
+                      **getattr(strategy, "last_batch_info", {})}
             
             for j_idx, idx in enumerate(batch_indices):
                 node, _preds = batch_decisions[j_idx]
                 req_target_time = t_start + arrival_times[idx]
-                futures.append(ex.submit(_send, node, batch_task_sizes[j_idx], results, idx, on_complete, req_target_time, overhead_ms_per_task))
+                futures.append(ex.submit(_send, node, batch_task_sizes[j_idx],
+                                         results, idx, on_complete, req_target_time,
+                                         overhead_ms_per_task, timing))
+            batch_id += 1
                 
         for f in futures:
             f.result()

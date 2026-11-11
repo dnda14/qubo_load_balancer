@@ -1,9 +1,14 @@
+import os
+
+
+PORT_OFFSET = int(os.environ.get("LB_PORT_OFFSET", "10000"))
+
 LOCAL_NODES = [
-    {"id": "node-a", "url": "http://127.0.0.1:5001", "speed": 1.0},
-    {"id": "node-b", "url": "http://127.0.0.1:5002", "speed": 0.7},
-    {"id": "node-c", "url": "http://127.0.0.1:5003", "speed": 0.45},
-    {"id": "node-d", "url": "http://127.0.0.1:6004", "speed": 0.5},
-    {"id": "node-e", "url": "http://127.0.0.1:6005", "speed": 0.4},
+    {"id": "node-a", "url": f"http://127.0.0.1:{5001 + PORT_OFFSET}", "speed": 1.0},
+    {"id": "node-b", "url": f"http://127.0.0.1:{5002 + PORT_OFFSET}", "speed": 0.7},
+    {"id": "node-c", "url": f"http://127.0.0.1:{5003 + PORT_OFFSET}", "speed": 0.45},
+    {"id": "node-d", "url": f"http://127.0.0.1:{6004 + PORT_OFFSET}", "speed": 0.5},
+    {"id": "node-e", "url": f"http://127.0.0.1:{6005 + PORT_OFFSET}", "speed": 0.4},
 ]
 
 NODE_SPEED = {n["id"]: n["speed"] for n in LOCAL_NODES}

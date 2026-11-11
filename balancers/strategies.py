@@ -13,6 +13,7 @@ Las 4 estrategias de balanceo de carga comparadas en la tesis:
 import math
 import random
 import threading
+import time
 import numpy as np
 import copy
 
@@ -231,14 +232,19 @@ class MLQubo:
             return MLArgmin(self.nodes, self.model, self.poller, self.node_speed).select(task_size)
             
         import dimod
+        t_features = time.perf_counter()
+        model_inference_ms = 0.0
         preds = []
         for n in self.nodes:
             stats = self.poller.get_stats(n["id"])
             staleness = self.poller.get_staleness_ms(n["id"])
             staleness = staleness if staleness is not None else 0.0
             feats = build_features(stats, task_size, self.node_speed[n["id"]], staleness)
+            t_model = time.perf_counter()
             pred = self.model.predict(np.array([feats]))[0]
+            model_inference_ms += (time.perf_counter() - t_model) * 1000.0
             preds.append(pred)
+        feature_ms = (time.perf_counter() - t_features) * 1000.0 - model_inference_ms
 
         # Formular el modelo QUBO:
         # Variables x_i = 1 si se elige el nodo i
@@ -246,6 +252,7 @@ class MLQubo:
         # Restricción: sum(x_i) == 1
         # Penalización: P * (sum(x_i) - 1)^2
         
+        t_formulation = time.perf_counter()
         P = max(preds) * 10
         
         linear = {i: preds[i] - P for i in range(len(self.nodes))}
@@ -255,16 +262,28 @@ class MLQubo:
                 quadratic[(i, j)] = 2 * P
 
         bqm = dimod.BinaryQuadraticModel(linear, quadratic, P, dimod.BINARY)
+        qubo_formulation_ms = (time.perf_counter() - t_formulation) * 1000.0
 
         # Resolver
+        t_solver = time.perf_counter()
         sampleset = self.sampler.sample(bqm, num_reads=1)
         best_sample = sampleset.first.sample
+        solver_ms = (time.perf_counter() - t_solver) * 1000.0
         
+        t_decode = time.perf_counter()
         chosen_idx = 0
         for i in range(len(self.nodes)):
             if best_sample[i] == 1:
                 chosen_idx = i
                 break
+        self.last_timing = {
+            "feature_ms": max(0.0, feature_ms),
+            "model_inference_ms": model_inference_ms,
+            "qubo_formulation_ms": qubo_formulation_ms,
+            "solver_ms": solver_ms,
+            "decode_ms": (time.perf_counter() - t_decode) * 1000.0,
+            "num_reads": 1,
+        }
                 
         return self.nodes[chosen_idx], preds
 
@@ -284,6 +303,7 @@ class MLQuboBatch:
         
         self._pending = {n["id"]: 0 for n in nodes}
         self._pending_lock = threading.Lock()
+        self.last_batch_info = {}
         
         try:
             import dimod
@@ -300,11 +320,14 @@ class MLQuboBatch:
         num_tasks = len(task_sizes)
         
         if num_tasks == 0:
+            self.last_batch_info = {"batch_size": 0}
             return []
             
         if num_tasks == 1:
             strat_single = MLQubo(self.nodes, self.model, self.poller, self.node_speed)
             node, preds = strat_single.select(task_sizes[0])
+            self.last_batch_info = {"batch_size": 1,
+                                    **getattr(strat_single, "last_timing", {})}
             with self._pending_lock:
                 self._pending[node["id"]] += 1
             return [(node, preds)]
@@ -312,10 +335,16 @@ class MLQuboBatch:
         # Partir lotes demasiado grandes para evitar explosión combinatoria
         if num_tasks > self.MAX_BATCH_SIZE:
             all_decisions = []
+            totals = {key: 0.0 for key in ("feature_ms", "model_inference_ms",
+                                            "qubo_formulation_ms", "solver_ms",
+                                            "decode_ms", "num_reads")}
             for start in range(0, num_tasks, self.MAX_BATCH_SIZE):
                 sub_batch = task_sizes[start:start + self.MAX_BATCH_SIZE]
                 sub_decisions = self._solve_batch(sub_batch)
                 all_decisions.extend(sub_decisions)
+                for key in totals:
+                    totals[key] += self.last_batch_info.get(key, 0.0)
+            self.last_batch_info = {"batch_size": num_tasks, **totals}
             return all_decisions
         
         return self._solve_batch(task_sizes)
@@ -325,6 +354,8 @@ class MLQuboBatch:
         num_tasks = len(task_sizes)
         num_nodes = len(self.nodes)
 
+        t_features = time.perf_counter()
+        model_inference_ms = 0.0
         avg_task = sum(task_sizes) / num_tasks
         base_preds = []
         for n in self.nodes:
@@ -334,9 +365,13 @@ class MLQuboBatch:
             staleness = self.poller.get_staleness_ms(n["id"])
             staleness = staleness if staleness is not None else 0.0
             feats = build_features(stats, avg_task, self.node_speed[n["id"]], staleness)
+            t_model = time.perf_counter()
             pred = self.model.predict(np.array([feats]))[0]
+            model_inference_ms += (time.perf_counter() - t_model) * 1000.0
             base_preds.append(pred)
+        feature_ms = (time.perf_counter() - t_features) * 1000.0 - model_inference_ms
 
+        t_formulation = time.perf_counter()
         avg_ts = avg_task if avg_task > 0 else 1.0
         norm_tasks = [ts / avg_ts for ts in task_sizes]
         
@@ -384,12 +419,16 @@ class MLQuboBatch:
                     quadratic[(var1, var2)] = quadratic.get((var1, var2), 0) + cost_quad
 
         bqm = dimod.BinaryQuadraticModel(linear, quadratic, 0, dimod.BINARY)
+        qubo_formulation_ms = (time.perf_counter() - t_formulation) * 1000.0
         
         # Más lecturas para lotes más grandes = mejor convergencia
         reads = max(20, num_tasks * 5)
+        t_solver = time.perf_counter()
         sampleset = self.sampler.sample(bqm, num_reads=reads)
         best_sample = sampleset.first.sample
+        solver_ms = (time.perf_counter() - t_solver) * 1000.0
         
+        t_decode = time.perf_counter()
         decisions = []
         # Fix 3: Copia mutable de base_preds para actualizar intra-lote
         dynamic_preds = list(base_preds)
@@ -420,7 +459,15 @@ class MLQuboBatch:
             
             with self._pending_lock:
                 self._pending[node["id"]] += 1
-                
+        self.last_batch_info = {
+            "batch_size": num_tasks,
+            "feature_ms": max(0.0, feature_ms),
+            "model_inference_ms": model_inference_ms,
+            "qubo_formulation_ms": qubo_formulation_ms,
+            "solver_ms": solver_ms,
+            "decode_ms": (time.perf_counter() - t_decode) * 1000.0,
+            "num_reads": reads,
+        }
         return decisions
 
     def on_complete(self, node_id):

@@ -17,11 +17,14 @@ import xgboost as xgb
 import lightgbm as lgb
 
 from common.config import LOCAL_NODES, NODE_SPEED, WRR_WEIGHTS
-from common.docker_workers import ensure_docker_nodes, restart_node_containers
+from common.docker_workers import COMPOSE_PROJECT, ensure_docker_nodes, restart_node_containers
 from common.stats_poller import StatsPoller
 from loadgen.generator import generate_task_sizes
 from loadgen.client import run_load, run_load_batched
 from balancers.strategies import RoundRobin, WeightedRoundRobin, MLArgmin, MLSoftmax, LeastConnection, PowerOfTwoChoices
+
+
+FAULT_CONTAINER = f"{COMPOSE_PROJECT}-node-a-1"
 
 
 def change_cpu_limit(container, cpus):
@@ -30,20 +33,30 @@ def change_cpu_limit(container, cpus):
     print(f"[!] Limite actualizado a {cpus}.")
 
 
-def run_with_dynamic_change(strategy, task_sizes, arrival_rate, change_delay_s):
+def run_with_dynamic_change(strategy, task_sizes, arrival_rate, change_delay_s,
+                            arrival_seed=42):
     # Restaurar a 1.0 antes de empezar
-    change_cpu_limit("lb_thesis-node-a-1", 1.0)
+    change_cpu_limit(FAULT_CONTAINER, 1.0)
     
     # Hilo para aplicar la degradacion
+    fault_times = {}
     def degradator():
         time.sleep(change_delay_s)
-        change_cpu_limit("lb_thesis-node-a-1", 0.4)
+        fault_times["start"] = time.time()
+        change_cpu_limit(FAULT_CONTAINER, 0.4)
+        fault_times["applied"] = time.time()
 
     t = threading.Thread(target=degradator)
     t.start()
     
     t0_exp = time.time()
-    res = run_load(strategy, task_sizes, arrival_rate_per_s=arrival_rate, seed=42)
+    try:
+        res = run_load(strategy, task_sizes, arrival_rate_per_s=arrival_rate,
+                       seed=arrival_seed)
+    except BaseException:
+        t.join()
+        change_cpu_limit(FAULT_CONTAINER, 1.0)
+        raise
     
     # Asegurar que el hilo termine
     t.join()
@@ -53,28 +66,43 @@ def run_with_dynamic_change(strategy, task_sizes, arrival_rate, change_delay_s):
         if r and r["ok"]:
             r["rel_time"] = r["t_start"] - t0_exp
             r["phase"] = "post" if r["rel_time"] >= change_delay_s else "pre"
+            r["fault_start_rel_s"] = fault_times["start"] - t0_exp
+            r["fault_applied_rel_s"] = fault_times["applied"] - t0_exp
+            r["dispatch_phase"] = ("pre" if r["t_dispatch"] < fault_times["start"]
+                                   else "transition" if r["t_dispatch"] < fault_times["applied"]
+                                   else "post")
             
     # Restaurar otra vez al terminar
-    change_cpu_limit("lb_thesis-node-a-1", 1.0)
+    change_cpu_limit(FAULT_CONTAINER, 1.0)
     
     return [r for r in res if r and r["ok"]]
 
 
-def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_delay_s, batch_window_ms=50):
+def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_delay_s,
+                                    batch_window_ms=50, arrival_seed=42):
     """Igual que run_with_dynamic_change pero usando micro-batching real.
     Las peticiones se agrupan en ventanas temporales y se envían al solver
     como un lote completo, permitiendo que QUBO optimice la distribución global."""
-    change_cpu_limit("lb_thesis-node-a-1", 1.0)
+    change_cpu_limit(FAULT_CONTAINER, 1.0)
     
+    fault_times = {}
     def degradator():
         time.sleep(change_delay_s)
-        change_cpu_limit("lb_thesis-node-a-1", 0.4)
+        fault_times["start"] = time.time()
+        change_cpu_limit(FAULT_CONTAINER, 0.4)
+        fault_times["applied"] = time.time()
 
     t = threading.Thread(target=degradator)
     t.start()
     
     t0_exp = time.time()
-    res = run_load_batched(strategy, task_sizes, arrival_rate_per_s=arrival_rate, seed=42, batch_window_ms=batch_window_ms)
+    try:
+        res = run_load_batched(strategy, task_sizes, arrival_rate_per_s=arrival_rate,
+                               seed=arrival_seed, batch_window_ms=batch_window_ms)
+    except BaseException:
+        t.join()
+        change_cpu_limit(FAULT_CONTAINER, 1.0)
+        raise
     
     t.join()
     
@@ -82,8 +110,13 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
         if r and r["ok"]:
             r["rel_time"] = r["t_start"] - t0_exp
             r["phase"] = "post" if r["rel_time"] >= change_delay_s else "pre"
+            r["fault_start_rel_s"] = fault_times["start"] - t0_exp
+            r["fault_applied_rel_s"] = fault_times["applied"] - t0_exp
+            r["dispatch_phase"] = ("pre" if r["t_dispatch"] < fault_times["start"]
+                                   else "transition" if r["t_dispatch"] < fault_times["applied"]
+                                   else "post")
             
-    change_cpu_limit("lb_thesis-node-a-1", 1.0)
+    change_cpu_limit(FAULT_CONTAINER, 1.0)
     
     return [r for r in res if r and r["ok"]]
 
@@ -93,14 +126,19 @@ def main():
     parser.add_argument("--reps", type=int, default=5, help="Número de repeticiones")
     parser.add_argument("--n", type=int, default=400, help="Peticiones por repetición")
     parser.add_argument("--rate", type=float, default=14.5, help="Tasa de llegada (peticiones/seg)")
+    parser.add_argument("--seed-start", type=int, default=42)
+    parser.add_argument("--arrival-seed-mode", choices=("fixed", "per-rep"), default="fixed")
+    parser.add_argument("--fault-fraction", type=float, default=0.45)
     parser.add_argument("--strategies", nargs="+", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
                         help="Estrategias a ejecutar (ej. --strategies argmin softmax)")
     args = parser.parse_args()
+    if args.n < 1 or args.reps < 1 or args.rate <= 0 or not 0 < args.fault_fraction < 1:
+        parser.error("n, reps y rate deben ser positivos; fault-fraction debe estar entre 0 y 1")
 
     print(f"Iniciando escenario dinamico con {args.reps} repeticiones de {args.n} peticiones a {args.rate} req/s...")
     
     # Degradar aprox a la mitad del experimento
-    change_delay_s = (args.n / args.rate) * 0.45 
+    change_delay_s = (args.n / args.rate) * args.fault_fraction
     print(f"La degradación ocurrirá a los {change_delay_s:.1f} segundos.")
     
     ensure_docker_nodes(LOCAL_NODES)
@@ -122,7 +160,8 @@ def main():
     all_raw_data = []
 
     for rep in range(args.reps):
-        seed = 42 + rep
+        seed = args.seed_start + rep
+        arrival_seed = 42 if args.arrival_seed_mode == "fixed" else seed
         print(f"\n========== REPETICIÓN {rep + 1}/{args.reps} (seed={seed}) ==========")
         task_sizes = generate_task_sizes(args.n, seed=seed)
         
@@ -131,7 +170,7 @@ def main():
             print("\n--- Ejecutando Round Robin ---")
             restart_node_containers(LOCAL_NODES)
             rr_strat = RoundRobin(LOCAL_NODES)
-            res_rr = run_with_dynamic_change(rr_strat, task_sizes, args.rate, change_delay_s)
+            res_rr = run_with_dynamic_change(rr_strat, task_sizes, args.rate, change_delay_s, arrival_seed=arrival_seed)
             for r in res_rr:
                 all_raw_data.append({"strategy": "Round Robin", "rep": rep, **r})
             
@@ -140,7 +179,7 @@ def main():
             print("\n--- Ejecutando Weighted Round Robin ---")
             restart_node_containers(LOCAL_NODES)
             wrr_strat = WeightedRoundRobin(LOCAL_NODES, WRR_WEIGHTS)
-            res_wrr = run_with_dynamic_change(wrr_strat, task_sizes, args.rate, change_delay_s)
+            res_wrr = run_with_dynamic_change(wrr_strat, task_sizes, args.rate, change_delay_s, arrival_seed=arrival_seed)
             for r in res_wrr:
                 all_raw_data.append({"strategy": "Weighted Round Robin", "rep": rep, **r})
             
@@ -152,7 +191,7 @@ def main():
             poller_lc.start()
             try:
                 lc_strat = LeastConnection(LOCAL_NODES, poller_lc)
-                res_lc = run_with_dynamic_change(lc_strat, task_sizes, args.rate, change_delay_s)
+                res_lc = run_with_dynamic_change(lc_strat, task_sizes, args.rate, change_delay_s, arrival_seed=arrival_seed)
                 for r in res_lc:
                     all_raw_data.append({"strategy": "Least Connection", "rep": rep, **r})
             finally:
@@ -166,7 +205,7 @@ def main():
             poller_p2c.start()
             try:
                 p2c_strat = PowerOfTwoChoices(LOCAL_NODES, poller_p2c)
-                res_p2c = run_with_dynamic_change(p2c_strat, task_sizes, args.rate, change_delay_s)
+                res_p2c = run_with_dynamic_change(p2c_strat, task_sizes, args.rate, change_delay_s, arrival_seed=arrival_seed)
                 for r in res_p2c:
                     all_raw_data.append({"strategy": "Power of Two Choices", "rep": rep, **r})
             finally:
@@ -180,7 +219,7 @@ def main():
             poller_argmin.start()
             try:
                 argmin_strat = MLArgmin(LOCAL_NODES, model_cat, poller_argmin, NODE_SPEED, model_name="catboost")
-                res_argmin = run_with_dynamic_change(argmin_strat, task_sizes, args.rate, change_delay_s)
+                res_argmin = run_with_dynamic_change(argmin_strat, task_sizes, args.rate, change_delay_s, arrival_seed=arrival_seed)
                 for r in res_argmin:
                     all_raw_data.append({"strategy": "ML-Argmin", "rep": rep, **r})
             finally:
@@ -195,7 +234,7 @@ def main():
                 poller_softmax.start()
                 try:
                     softmax_strat = MLSoftmax(LOCAL_NODES, model_obj, poller_softmax, NODE_SPEED, temperature_fraction=0.20, model_name=model_name)
-                    res_softmax = run_with_dynamic_change(softmax_strat, task_sizes, args.rate, change_delay_s)
+                    res_softmax = run_with_dynamic_change(softmax_strat, task_sizes, args.rate, change_delay_s, arrival_seed=arrival_seed)
                     for r in res_softmax:
                         all_raw_data.append({"strategy": softmax_strat.name, "rep": rep, **r})
                 finally:
@@ -212,7 +251,7 @@ def main():
                 qubo_strat = MLQuboBatch(LOCAL_NODES, model_cat, poller_qubo, NODE_SPEED, model_name="catboost")
                 
                 # Fix 1: Usar micro-batching real (ventanas de 50ms)
-                res_qubo = run_with_dynamic_change_batched(qubo_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50)
+                res_qubo = run_with_dynamic_change_batched(qubo_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50, arrival_seed=arrival_seed)
                 for r in res_qubo:
                     all_raw_data.append({"strategy": qubo_strat.name, "rep": rep, **r})
             finally:
@@ -229,7 +268,7 @@ def main():
                 pure_qubo_strat = PureQuboBatch(LOCAL_NODES, poller_pure_qubo, NODE_SPEED)
                 
                 # Fix 1: Usar micro-batching real
-                res_pure_qubo = run_with_dynamic_change_batched(pure_qubo_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50)
+                res_pure_qubo = run_with_dynamic_change_batched(pure_qubo_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50, arrival_seed=arrival_seed)
                 for r in res_pure_qubo:
                     all_raw_data.append({"strategy": pure_qubo_strat.name, "rep": rep, **r})
             finally:
@@ -246,7 +285,7 @@ def main():
                 ml_light_strat = MLQuboBatchLight(LOCAL_NODES, model_cat, poller_ml_light, NODE_SPEED, model_name="catboost")
                 
                 # Fix 1: Usar micro-batching real
-                res_ml_light = run_with_dynamic_change_batched(ml_light_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50)
+                res_ml_light = run_with_dynamic_change_batched(ml_light_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50, arrival_seed=arrival_seed)
                 for r in res_ml_light:
                     all_raw_data.append({"strategy": ml_light_strat.name, "rep": rep, **r})
             finally:
@@ -263,27 +302,36 @@ def main():
                 pure_light_strat = PureQuboBatchLight(LOCAL_NODES, poller_pure_light, NODE_SPEED)
                 
                 # Fix 1: Usar micro-batching real
-                res_pure_light = run_with_dynamic_change_batched(pure_light_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50)
+                res_pure_light = run_with_dynamic_change_batched(pure_light_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50, arrival_seed=arrival_seed)
                 for r in res_pure_light:
                     all_raw_data.append({"strategy": pure_light_strat.name, "rep": rep, **r})
             finally:
                 poller_pure_light.stop()
 
-    # Guardar CSV
+    # Guardar CSV: conservar las columnas históricas y añadir medidas por etapa.
+    for row in all_raw_data:
+        row["rate_req_s"] = args.rate
+        row["task_seed"] = args.seed_start + row["rep"]
+        row["arrival_seed"] = (42 if args.arrival_seed_mode == "fixed"
+                               else args.seed_start + row["rep"])
     import datetime
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     os.makedirs("results", exist_ok=True)
     csv_path = f"results/dynamic_experiment_{timestamp}.csv"
+    fields = ["strategy", "rep", "phase", "rel_time", "node", "task_size",
+              "latency_ms", "overhead_ms", "server_latency_ms",
+              "rate_req_s", "task_seed", "arrival_seed", "dispatch_phase",
+              "fault_start_rel_s", "fault_applied_rel_s", "t_start",
+              "t_dispatch", "t_complete", "queue_before_decision_ms",
+              "decision_wall_ms", "dispatch_after_decision_ms", "http_ms",
+              "http_outside_worker_ms", "batch_id", "batch_size",
+              "feature_ms", "model_inference_ms", "qubo_formulation_ms",
+              "solver_ms", "decode_ms", "num_reads"]
     with open(csv_path, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["strategy", "rep", "phase", "rel_time", "node", "task_size", "latency_ms", "overhead_ms", "server_latency_ms"])
+        writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         for r in all_raw_data:
-            writer.writerow({
-                "strategy": r["strategy"], "rep": r["rep"], "phase": r["phase"], 
-                "rel_time": r["rel_time"], "node": r["node"], 
-                "task_size": r["task_size"], "latency_ms": r["latency_ms"],
-                "overhead_ms": r.get("overhead_ms", ""), "server_latency_ms": r.get("server_latency_ms", "")
-            })
+            writer.writerow({field: r.get(field, "") for field in fields})
 
     print(f"\n[V] Datos crudos de {args.reps} repeticiones guardados en {csv_path}")
 
@@ -297,15 +345,18 @@ def main():
         "n_requests": args.n,
         "arrival_rate_req_s": args.rate,
         "n_repetitions": args.reps,
-        "seeds": [42 + r for r in range(args.reps)],
+        "seeds": [args.seed_start + r for r in range(args.reps)],
+        "arrival_seed_mode": args.arrival_seed_mode,
+        "arrival_seeds": ([42] * args.reps if args.arrival_seed_mode == "fixed"
+                          else [args.seed_start + r for r in range(args.reps)]),
         "batch_window_ms": 50,
         # --- Parámetros de degradación ---
-        "change_delay_s": round(change_delay_s, 2),
+        "change_delay_s": change_delay_s,
         "concept_drift": {
-            "container": "lb_thesis-node-a-1",
+            "container": FAULT_CONTAINER,
             "cpu_before": 1.0,
             "cpu_after": 0.4,
-            "trigger_pct_of_experiment": 0.45,
+            "trigger_pct_of_experiment": args.fault_fraction,
         },
         # --- Parámetros del SA (MLQuboBatch) ---
         "sa_sampler": "dimod.SimulatedAnnealingSampler",

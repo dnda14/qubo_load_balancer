@@ -11,12 +11,13 @@ nodos -- a diferencia del modo local, limitado por el GIL de Python.
 import time
 import subprocess
 import requests
+import os
 
 
 # Patrón de nombre de contenedor generado por Docker Compose V2.
 # Coincide con el nombre del directorio del proyecto ('lb_thesis') + servicio + índice.
 # Si tu directorio se llama diferente, ajusta este prefijo.
-COMPOSE_PROJECT = "lb_thesis"
+COMPOSE_PROJECT = os.environ.get("LB_COMPOSE_PROJECT", "lb_thesis_timing")
 
 
 def _container_name(node_id: str) -> str:

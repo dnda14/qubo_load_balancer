@@ -5,6 +5,7 @@ import subprocess
 import threading
 import argparse
 import csv
+import random
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -71,6 +72,10 @@ def run_with_dynamic_change(strategy, task_sizes, arrival_rate, change_delay_s,
             r["dispatch_phase"] = ("pre" if r["t_dispatch"] < fault_times["start"]
                                    else "transition" if r["t_dispatch"] < fault_times["applied"]
                                    else "post")
+            r["decision_phase"] = (
+                "pre" if r["t_decision_end"] <= fault_times["start"]
+                else "post" if r["t_decision_start"] >= fault_times["applied"]
+                else "transition")
             
     # Restaurar otra vez al terminar
     change_cpu_limit(FAULT_CONTAINER, 1.0)
@@ -115,6 +120,10 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
             r["dispatch_phase"] = ("pre" if r["t_dispatch"] < fault_times["start"]
                                    else "transition" if r["t_dispatch"] < fault_times["applied"]
                                    else "post")
+            r["decision_phase"] = (
+                "pre" if r["t_decision_end"] <= fault_times["start"]
+                else "post" if r["t_decision_start"] >= fault_times["applied"]
+                else "transition")
             
     change_cpu_limit(FAULT_CONTAINER, 1.0)
     
@@ -128,6 +137,8 @@ def main():
     parser.add_argument("--rate", type=float, default=14.5, help="Tasa de llegada (peticiones/seg)")
     parser.add_argument("--seed-start", type=int, default=42)
     parser.add_argument("--arrival-seed-mode", choices=("fixed", "per-rep"), default="fixed")
+    parser.add_argument("--solver-seed-start", type=int, default=None,
+                        help="Semilla base de random para QUBO; sin valor conserva el recocido histórico no fijado")
     parser.add_argument("--fault-fraction", type=float, default=0.45)
     parser.add_argument("--strategies", nargs="+", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
                         help="Estrategias a ejecutar (ej. --strategies argmin softmax)")
@@ -244,6 +255,8 @@ def main():
         if "qubo_batch" in args.strategies:
             print(f"\n--- Ejecutando QUBO Batch (catboost) ---")
             restart_node_containers(LOCAL_NODES)
+            if args.solver_seed_start is not None:
+                random.seed(args.solver_seed_start + rep)
             poller_qubo = StatsPoller(LOCAL_NODES, interval_ms=50, concurrent=True)
             poller_qubo.start()
             try:
@@ -314,15 +327,19 @@ def main():
         row["task_seed"] = args.seed_start + row["rep"]
         row["arrival_seed"] = (42 if args.arrival_seed_mode == "fixed"
                                else args.seed_start + row["rep"])
+        row["solver_seed"] = (args.solver_seed_start + row["rep"]
+                              if args.solver_seed_start is not None
+                              and row["strategy"] == "ml_qubo_batch_catboost" else "")
     import datetime
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     os.makedirs("results", exist_ok=True)
     csv_path = f"results/dynamic_experiment_{timestamp}.csv"
     fields = ["strategy", "rep", "phase", "rel_time", "node", "task_size",
               "latency_ms", "overhead_ms", "server_latency_ms",
-              "rate_req_s", "task_seed", "arrival_seed", "dispatch_phase",
-              "fault_start_rel_s", "fault_applied_rel_s", "t_start",
-              "t_dispatch", "t_complete", "queue_before_decision_ms",
+              "rate_req_s", "task_seed", "arrival_seed", "solver_seed",
+              "decision_phase", "dispatch_phase", "fault_start_rel_s",
+              "fault_applied_rel_s", "t_start", "t_decision_start",
+              "t_decision_end", "t_dispatch", "t_complete", "queue_before_decision_ms",
               "decision_wall_ms", "dispatch_after_decision_ms", "http_ms",
               "http_outside_worker_ms", "batch_id", "batch_size",
               "feature_ms", "model_inference_ms", "qubo_formulation_ms",
@@ -349,6 +366,9 @@ def main():
         "arrival_seed_mode": args.arrival_seed_mode,
         "arrival_seeds": ([42] * args.reps if args.arrival_seed_mode == "fixed"
                           else [args.seed_start + r for r in range(args.reps)]),
+        "solver_seed_start": args.solver_seed_start,
+        "solver_seeds": ([args.solver_seed_start + r for r in range(args.reps)]
+                         if args.solver_seed_start is not None else None),
         "batch_window_ms": 50,
         # --- Parámetros de degradación ---
         "change_delay_s": change_delay_s,

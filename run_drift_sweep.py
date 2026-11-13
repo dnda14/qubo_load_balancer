@@ -15,25 +15,36 @@ from pathlib import Path
 FRACTIONS = (0.25, 0.45, 0.65)
 STRATEGIES = ("rr", "wrr", "argmin", "qubo_batch")
 ROOT = Path(__file__).resolve().parent
+NOMINAL_CPU = {"node-a": 1.0, "node-b": 0.7, "node-c": 0.45,
+               "node-d": 0.5, "node-e": 0.4}
 
 
-def plan(reps, n, rate, task_seed_start, solver_seed_start):
+def plan(reps, n, rate, task_seed_start, solver_seed_start, fractions=FRACTIONS,
+         fault_node="node-a", fault_after_cpus=0.4):
     entries = []
     for block in range(reps):
         # Rotate the scenario order to reduce confounding with host-time drift.
-        order = FRACTIONS[block % len(FRACTIONS):] + FRACTIONS[:block % len(FRACTIONS)]
+        order = fractions[block % len(fractions):] + fractions[:block % len(fractions)]
         for fraction in order:
-            label = f"drift_{int(fraction * 100):02d}_block_{block + 1:02d}"
-            entries.append({"label": label, "block": block + 1,
+            prefix = "" if fault_node == "node-a" else f"{fault_node.replace('-', '_')}_"
+            label = f"{prefix}drift_{int(fraction * 100):02d}_block_{block + 1:02d}"
+            entry = {"label": label, "block": block + 1,
                             "fraction": fraction,
                             "task_seed": task_seed_start + block,
                             "arrival_seed": task_seed_start + block,
                             "solver_seed": solver_seed_start + block,
-                            "status": "pending"})
-    return {"design": "paired-drift-25-45-65", "reps_per_fraction": reps,
+                            "status": "pending"}
+            if fault_node != "node-a" or fault_after_cpus != 0.4:
+                entry.update(fault_node=fault_node, fault_after_cpus=fault_after_cpus)
+            entries.append(entry)
+    design = "paired-drift-25-45-65" if fractions == FRACTIONS and fault_node == "node-a" else "paired-fault-node"
+    manifest = {"design": design, "reps_per_fraction": reps,
             "n_requests": n, "rate_req_s": rate, "strategies": list(STRATEGIES),
             "task_seed_start": task_seed_start,
             "solver_seed_start": solver_seed_start, "runs": entries}
+    if fault_node != "node-a" or fault_after_cpus != 0.4:
+        manifest.update(fault_node=fault_node, fault_after_cpus=fault_after_cpus)
+    return manifest
 
 
 def command(entry, n, rate):
@@ -43,6 +54,8 @@ def command(entry, n, rate):
             "--arrival-seed-mode", "per-rep",
             "--solver-seed-start", str(entry["solver_seed"]),
             "--fault-fraction", str(entry["fraction"]),
+            "--fault-node", entry.get("fault_node", "node-a"),
+            "--fault-after-cpus", str(entry.get("fault_after_cpus", 0.4)),
             "--strategies", *STRATEGIES]
 
 
@@ -60,17 +73,26 @@ def main():
     parser.add_argument("--rate", type=float, default=14.5)
     parser.add_argument("--task-seed-start", type=int, default=42)
     parser.add_argument("--solver-seed-start", type=int, default=42000)
+    parser.add_argument("--fractions", nargs="+", type=float, default=list(FRACTIONS))
+    parser.add_argument("--fault-node", choices=tuple(NOMINAL_CPU), default="node-a")
+    parser.add_argument("--fault-after-cpus", type=float, default=0.4)
     parser.add_argument("--output-dir", type=Path,
                         default=Path("results/drift_sweep_25_45_65"))
     args = parser.parse_args()
     if args.reps < 1 or args.n < 1 or args.rate <= 0:
         parser.error("reps, n y rate deben ser positivos")
+    if any(not 0 < fraction < 1 for fraction in args.fractions):
+        parser.error("fractions deben estar entre 0 y 1")
+    if not 0 < args.fault_after_cpus < NOMINAL_CPU[args.fault_node]:
+        parser.error("fault-after-cpus debe estar entre 0 y la capacidad nominal")
+    fractions = tuple(args.fractions)
     intended = plan(args.reps, args.n, args.rate,
-                    args.task_seed_start, args.solver_seed_start)
+                    args.task_seed_start, args.solver_seed_start, fractions,
+                    args.fault_node, args.fault_after_cpus)
     output_dir = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
     manifest_path = output_dir / "manifest.json"
     print(f"Plan: {len(intended['runs'])} corridas, {args.n} peticiones por estrategia y corrida")
-    print(f"Degradación: {', '.join(f'{100*x:g}% ({x*args.n/args.rate:.2f} s)' for x in FRACTIONS)}")
+    print(f"Degradación: {', '.join(f'{100*x:g}% ({x*args.n/args.rate:.2f} s)' for x in fractions)}")
     print(f"Semillas de tamaños/llegadas: {args.task_seed_start}–{args.task_seed_start + args.reps - 1}")
     print(f"Semillas del solver: {args.solver_seed_start}–{args.solver_seed_start + args.reps - 1}")
     print(f"Destino: {output_dir}")

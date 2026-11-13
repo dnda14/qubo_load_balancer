@@ -25,7 +25,10 @@ from loadgen.client import run_load, run_load_batched
 from balancers.strategies import RoundRobin, WeightedRoundRobin, MLArgmin, MLSoftmax, LeastConnection, PowerOfTwoChoices
 
 
-FAULT_CONTAINER = f"{COMPOSE_PROJECT}-node-a-1"
+FAULT_NODE = "node-a"
+FAULT_CPU_BEFORE = 1.0
+FAULT_CPU_AFTER = 0.4
+FAULT_CONTAINER = f"{COMPOSE_PROJECT}-{FAULT_NODE}-1"
 
 
 def change_cpu_limit(container, cpus):
@@ -37,14 +40,14 @@ def change_cpu_limit(container, cpus):
 def run_with_dynamic_change(strategy, task_sizes, arrival_rate, change_delay_s,
                             arrival_seed=42):
     # Restaurar a 1.0 antes de empezar
-    change_cpu_limit(FAULT_CONTAINER, 1.0)
+    change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
     
     # Hilo para aplicar la degradacion
     fault_times = {}
     def degradator():
         time.sleep(change_delay_s)
         fault_times["start"] = time.time()
-        change_cpu_limit(FAULT_CONTAINER, 0.4)
+        change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_AFTER)
         fault_times["applied"] = time.time()
 
     t = threading.Thread(target=degradator)
@@ -56,7 +59,7 @@ def run_with_dynamic_change(strategy, task_sizes, arrival_rate, change_delay_s,
                        seed=arrival_seed)
     except BaseException:
         t.join()
-        change_cpu_limit(FAULT_CONTAINER, 1.0)
+        change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
         raise
     
     # Asegurar que el hilo termine
@@ -78,7 +81,7 @@ def run_with_dynamic_change(strategy, task_sizes, arrival_rate, change_delay_s,
                 else "transition")
             
     # Restaurar otra vez al terminar
-    change_cpu_limit(FAULT_CONTAINER, 1.0)
+    change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
     
     return [r for r in res if r and r["ok"]]
 
@@ -88,13 +91,13 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
     """Igual que run_with_dynamic_change pero usando micro-batching real.
     Las peticiones se agrupan en ventanas temporales y se envían al solver
     como un lote completo, permitiendo que QUBO optimice la distribución global."""
-    change_cpu_limit(FAULT_CONTAINER, 1.0)
+    change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
     
     fault_times = {}
     def degradator():
         time.sleep(change_delay_s)
         fault_times["start"] = time.time()
-        change_cpu_limit(FAULT_CONTAINER, 0.4)
+        change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_AFTER)
         fault_times["applied"] = time.time()
 
     t = threading.Thread(target=degradator)
@@ -106,7 +109,7 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
                                seed=arrival_seed, batch_window_ms=batch_window_ms)
     except BaseException:
         t.join()
-        change_cpu_limit(FAULT_CONTAINER, 1.0)
+        change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
         raise
     
     t.join()
@@ -125,7 +128,7 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
                 else "post" if r["t_decision_start"] >= fault_times["applied"]
                 else "transition")
             
-    change_cpu_limit(FAULT_CONTAINER, 1.0)
+    change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
     
     return [r for r in res if r and r["ok"]]
 
@@ -140,11 +143,21 @@ def main():
     parser.add_argument("--solver-seed-start", type=int, default=None,
                         help="Semilla base de random para QUBO; sin valor conserva el recocido histórico no fijado")
     parser.add_argument("--fault-fraction", type=float, default=0.45)
+    parser.add_argument("--fault-node", choices=tuple(NODE_SPEED), default="node-a")
+    parser.add_argument("--fault-after-cpus", type=float, default=0.4)
     parser.add_argument("--strategies", nargs="+", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
                         help="Estrategias a ejecutar (ej. --strategies argmin softmax)")
     args = parser.parse_args()
     if args.n < 1 or args.reps < 1 or args.rate <= 0 or not 0 < args.fault_fraction < 1:
         parser.error("n, reps y rate deben ser positivos; fault-fraction debe estar entre 0 y 1")
+
+    if not 0 < args.fault_after_cpus < NODE_SPEED[args.fault_node]:
+        parser.error("fault-after-cpus debe estar entre 0 y la capacidad nominal del nodo")
+    global FAULT_NODE, FAULT_CPU_BEFORE, FAULT_CPU_AFTER, FAULT_CONTAINER
+    FAULT_NODE = args.fault_node
+    FAULT_CPU_BEFORE = NODE_SPEED[FAULT_NODE]
+    FAULT_CPU_AFTER = args.fault_after_cpus
+    FAULT_CONTAINER = f"{COMPOSE_PROJECT}-{FAULT_NODE}-1"
 
     print(f"Iniciando escenario dinamico con {args.reps} repeticiones de {args.n} peticiones a {args.rate} req/s...")
     
@@ -374,8 +387,8 @@ def main():
         "change_delay_s": change_delay_s,
         "concept_drift": {
             "container": FAULT_CONTAINER,
-            "cpu_before": 1.0,
-            "cpu_after": 0.4,
+            "cpu_before": FAULT_CPU_BEFORE,
+            "cpu_after": FAULT_CPU_AFTER,
             "trigger_pct_of_experiment": args.fault_fraction,
         },
         # --- Parámetros del SA (MLQuboBatch) ---
@@ -429,7 +442,7 @@ def main():
             plt.plot(sorted_buckets[w-1:], moving_average(avg_latencies, w), 
                      label=strat, color=colors.get(strat, "black"), linewidth=2)
         
-    plt.axvline(x=change_delay_s, color='black', linestyle='--', label=f'Degradacion node-a (t={change_delay_s:.1f}s)')
+    plt.axvline(x=change_delay_s, color='black', linestyle='--', label=f'Degradacion {FAULT_NODE} (t={change_delay_s:.1f}s)')
     
     plt.title(f"Adaptabilidad ante fallas de capacidad (Promedio sobre {args.reps} repeticiones)")
     plt.xlabel("Tiempo del experimento (segundos)")

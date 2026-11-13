@@ -16,10 +16,10 @@ STAGES = ("queue_before_decision_ms", "decision_wall_ms",
           "dispatch_after_decision_ms", "http_ms")
 
 
-def jain(rows, effective):
+def jain(rows, effective, fault_node="node-a", fault_after_cpus=0.4):
     load = []
     for node, nominal in CAPACITY.items():
-        capacity = 0.4 if effective and node == "node-a" else nominal
+        capacity = fault_after_cpus if effective and node == fault_node else nominal
         load.append(sum(float(row["task_size"]) for row in rows
                         if row["node"] == node) / capacity)
     return sum(load) ** 2 / (len(load) * sum(value * value for value in load))
@@ -39,11 +39,20 @@ def summarize(manifest_path):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if any(run["status"] != "done" for run in manifest["runs"]):
         raise ValueError("El barrido todavía tiene corridas pendientes")
+    fault_node = manifest.get("fault_node", "node-a")
+    fault_after_cpus = manifest.get("fault_after_cpus", 0.4)
     groups = defaultdict(list)
     crossovers = defaultdict(lambda: Counter())
     max_error = 0.0
     for run in manifest["runs"]:
         path = manifest_path.parent / run["csv"]
+        metadata = json.loads((manifest_path.parent / run["metadata"]).read_text(encoding="utf-8"))
+        drift = metadata["concept_drift"]
+        if (drift["container"] != f"lb_thesis_timing-{fault_node}-1"
+                or drift["cpu_before"] != CAPACITY[fault_node]
+                or drift["cpu_after"] != fault_after_cpus
+                or drift["trigger_pct_of_experiment"] != run["fraction"]):
+            raise ValueError(f"Metadatos de degradación incompatibles en {path.name}")
         with path.open(newline="", encoding="utf-8") as file:
             rows = list(csv.DictReader(file))
         counts = Counter(row["strategy"] for row in rows)
@@ -73,7 +82,7 @@ def summarize(manifest_path):
                     "n": len(subset), "server_ms": mean(subset, "server_latency_ms"),
                     "e2e_ms": mean(subset, "latency_ms"),
                     "j_nominal": jain(subset, False),
-                    "j_effective": jain(subset, True)})
+                    "j_effective": jain(subset, True, fault_node, fault_after_cpus)})
             crossovers[(fraction, strategy)]["pre_arrival_post_dispatch"] += sum(
                 row["phase"] == "pre" and row["dispatch_phase"] == "post"
                 for row in strategy_rows)
@@ -83,8 +92,9 @@ def summarize(manifest_path):
             crossovers[(fraction, strategy)]["pre_arrival"] += sum(
                 row["phase"] == "pre" for row in strategy_rows)
 
-    lines = ["# Sensibilidad al instante de degradación", "",
-             f"Diseño: {manifest['reps_per_fraction']} bloques emparejados por instante; "
+    lines = ["# Sensibilidad al instante de degradación" if fault_node == "node-a" else "# Degradación de un nodo pequeño", "",
+             f"Nodo degradado: {fault_node}, {CAPACITY[fault_node]} → {fault_after_cpus} vCPU.", "",
+             f"Diseño: {manifest['reps_per_fraction']} bloques con semillas emparejadas; "
              f"{manifest['n_requests']} peticiones por estrategia y corrida; "
              f"{manifest['rate_req_s']} peticiones/s. "
              f"Error máximo de reconstrucción de latencia: {max_error:.6f} ms.", "",

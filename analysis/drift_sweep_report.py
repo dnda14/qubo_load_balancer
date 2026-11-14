@@ -92,7 +92,11 @@ def summarize(manifest_path):
             crossovers[(fraction, strategy)]["pre_arrival"] += sum(
                 row["phase"] == "pre" for row in strategy_rows)
 
-    lines = ["# Sensibilidad al instante de degradación" if fault_node == "node-a" else "# Degradación de un nodo pequeño", "",
+    title = ("Sensibilidad al instante de degradación" if fault_node == "node-a"
+             else "Degradación de un nodo mediano" if fault_node == "node-d"
+             else "Degradación de un nodo pequeño" if fault_node == "node-e"
+             else f"Degradación de {fault_node}")
+    lines = [f"# {title}", "",
              f"Nodo degradado: {fault_node}, {CAPACITY[fault_node]} → {fault_after_cpus} vCPU.", "",
              f"Diseño: {manifest['reps_per_fraction']} bloques con semillas emparejadas; "
              f"{manifest['n_requests']} peticiones por estrategia y corrida; "
@@ -129,8 +133,8 @@ def summarize(manifest_path):
                          f"{counts['pre_arrival_post_dispatch']} / {counts['pre_arrival']} |")
     lines += ["", "La degradación se programa a una fracción del tiempo nominal `n/tasa`; "
               "el cambio físico ocurre al completar `docker update`. "
-              "La comparación entre instantes es una prueba de sensibilidad y no "
-              "aísla por sí sola el efecto causal del cambio de CPU.", ""]
+              "Este experimento descriptivo no aísla por sí solo "
+              "el efecto causal del cambio de CPU.", ""]
     return "\n".join(lines)
 
 

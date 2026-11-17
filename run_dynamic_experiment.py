@@ -142,6 +142,9 @@ def main():
     parser.add_argument("--arrival-seed-mode", choices=("fixed", "per-rep"), default="fixed")
     parser.add_argument("--solver-seed-start", type=int, default=None,
                         help="Semilla base de random para QUBO; sin valor conserva el recocido histórico no fijado")
+    parser.add_argument("--qubo-interaction", choices=("joint", "independent"),
+                        default="joint",
+                        help="Ablación: quitar solo las interacciones entre tareas del mismo nodo")
     parser.add_argument("--fault-fraction", type=float, default=0.45)
     parser.add_argument("--fault-node", choices=tuple(NODE_SPEED), default="node-a")
     parser.add_argument("--fault-after-cpus", type=float, default=0.4)
@@ -274,7 +277,10 @@ def main():
             poller_qubo.start()
             try:
                 from balancers.strategies import MLQuboBatch
-                qubo_strat = MLQuboBatch(LOCAL_NODES, model_cat, poller_qubo, NODE_SPEED, model_name="catboost")
+                qubo_strat = MLQuboBatch(
+                    LOCAL_NODES, model_cat, poller_qubo, NODE_SPEED,
+                    model_name="catboost",
+                    include_pairwise=(args.qubo_interaction == "joint"))
                 
                 # Fix 1: Usar micro-batching real (ventanas de 50ms)
                 res_qubo = run_with_dynamic_change_batched(qubo_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50, arrival_seed=arrival_seed)
@@ -396,6 +402,7 @@ def main():
         "sa_num_reads_formula": "max(20, K * 5)",
         "sa_num_reads_max_batch": max(20, _MLQuboBatch.MAX_BATCH_SIZE * 5),
         "sa_num_sweeps": "dimod default",
+        "qubo_interaction": args.qubo_interaction,
         "max_batch_size_M": _MLQuboBatch.MAX_BATCH_SIZE,
         # --- Nodos del clúster ---
         "nodes": [

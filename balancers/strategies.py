@@ -294,12 +294,14 @@ class MLQuboBatch:
     
     MAX_BATCH_SIZE = 8  # Lotes más grandes se parten para evitar explosión combinatoria
     
-    def __init__(self, nodes, model, poller, node_speed: dict, model_name: str = "catboost"):
+    def __init__(self, nodes, model, poller, node_speed: dict, model_name: str = "catboost",
+                 include_pairwise: bool = True):
         self.nodes = nodes
         self.model = model
         self.poller = poller
         self.node_speed = node_speed
         self.name = f"ml_qubo_batch_{model_name}"
+        self.include_pairwise = include_pairwise
         
         self._pending = {n["id"]: 0 for n in nodes}
         self._pending_lock = threading.Lock()
@@ -408,15 +410,15 @@ class MLQuboBatch:
                     var1, var2 = min(v_ij, v_ik), max(v_ij, v_ik)
                     quadratic[(var1, var2)] = quadratic.get((var1, var2), 0) + 2 * P_constraint
                 
-                for k2 in range(i + 1, num_tasks):
-                    v_kj = k2 * num_nodes + j
-                    W_kj = (norm_tasks[k2] * 10.0) / C_j
-                    
-                    # Cuadrático: penaliza colisiones basado en capacidad FÍSICA, no en carga.
-                    # Así, aunque L_j sea 0, meter dos tareas a un Raspberry Pi dolerá mucho.
-                    cost_quad = 2 * W_ij * W_kj
-                    var1, var2 = min(v_ij, v_kj), max(v_ij, v_kj)
-                    quadratic[(var1, var2)] = quadratic.get((var1, var2), 0) + cost_quad
+                if self.include_pairwise:
+                    for k2 in range(i + 1, num_tasks):
+                        v_kj = k2 * num_nodes + j
+                        W_kj = (norm_tasks[k2] * 10.0) / C_j
+
+                        # Interacción entre tareas distintas enviadas al mismo nodo.
+                        cost_quad = 2 * W_ij * W_kj
+                        var1, var2 = min(v_ij, v_kj), max(v_ij, v_kj)
+                        quadratic[(var1, var2)] = quadratic.get((var1, var2), 0) + cost_quad
 
         bqm = dimod.BinaryQuadraticModel(linear, quadratic, 0, dimod.BINARY)
         qubo_formulation_ms = (time.perf_counter() - t_formulation) * 1000.0

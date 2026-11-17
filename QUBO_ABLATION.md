@@ -38,8 +38,11 @@ La medida principal es el índice de Jain efectivo de las peticiones
 etiquetadas como posteriores al drift, calculado por corrida. Se informa
 la diferencia pareada joint menos independent por bloque y escenario.
 Como medidas secundarias se registran Jain nominal, Jain entre tareas
-de sub-lotes múltiples, latencia en servidor, latencia completa y
-tiempos de decisión. La etiqueta de fase usa la llegada programada;
+de sub-lotes múltiples, pares coasignados dentro del sub-lote,
+latencia en servidor, latencia completa y tiempos de decisión.
+El informe final se conserva en QUBO_ABLATION_RESULTS.md y el detalle
+por corrida en results/qubo_pairwise_ablation.
+La etiqueta de fase usa la llegada programada;
 una petición anterior puede decidirse tras el drift si espera en cola.
 Cinco bloques describen el comportamiento de este entorno, sin
 prueba confirmatoria de superioridad general.

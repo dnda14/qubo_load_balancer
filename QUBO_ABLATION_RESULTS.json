@@ -1,0 +1,1340 @@
+{
+  "design": "paired-pairwise-ablation",
+  "nodes": {
+    "node-a": {
+      "arms": {
+        "joint": {
+          "jain_effective_post": {
+            "mean": 0.790280746011224,
+            "sd": 0.06457768566454163,
+            "min": 0.7046645130076994,
+            "max": 0.8526309551963143
+          },
+          "jain_nominal_post": {
+            "mean": 0.9132933702142493,
+            "sd": 0.016309546021569456,
+            "min": 0.8910054120085359,
+            "max": 0.9302400552846224
+          },
+          "jain_effective_post_multi": {
+            "mean": 0.5779879456491976,
+            "sd": 0.041554971261118304,
+            "min": 0.5338484173228902,
+            "max": 0.6286550145521356
+          },
+          "server_mean_post_ms": {
+            "mean": 71.99758215316022,
+            "sd": 7.345061837019414,
+            "min": 62.151848628956785,
+            "max": 81.32234761412714
+          },
+          "server_p99_post_ms": {
+            "mean": 329.2433881759643,
+            "sd": 62.67274224310365,
+            "min": 264.27699327468866,
+            "max": 397.2276020050048
+          },
+          "e2e_mean_post_ms": {
+            "mean": 60030.32705474631,
+            "sd": 5236.457272094406,
+            "min": 53106.37171560199,
+            "max": 67819.91835435231
+          },
+          "e2e_p99_post_ms": {
+            "mean": 81024.48483085632,
+            "sd": 3298.2161815155227,
+            "min": 76918.94278526306,
+            "max": 85165.38014411926
+          },
+          "queue_mean_post_ms": {
+            "mean": 59152.36997344314,
+            "sd": 5300.0483865917795,
+            "min": 52206.31220572106,
+            "max": 67070.74704477863
+          },
+          "decision_mean_post_ms": {
+            "mean": 734.191467419818,
+            "sd": 100.56426447778576,
+            "min": 617.6721216529928,
+            "max": 885.6038587902664
+          },
+          "solver_mean_post_ms": {
+            "mean": 726.719843851788,
+            "sd": 100.4418129704519,
+            "min": 610.3593655912767,
+            "max": 878.1385853203866
+          },
+          "target_request_pct_post": {
+            "mean": 27.658694225709667,
+            "sd": 3.18101808932066,
+            "min": 23.628691983122362,
+            "max": 31.65137614678899
+          },
+          "multi_tasks_post": {
+            "mean": 154.4,
+            "sd": 14.638989036132243,
+            "min": 132,
+            "max": 166
+          },
+          "same_node_pair_pct_post": {
+            "mean": 8.579687418654709,
+            "sd": 3.2412858572564396,
+            "min": 3.225806451612903,
+            "max": 11.920529801324504
+          },
+          "pre_arrival_post_decision": {
+            "mean": 141.2,
+            "sd": 20.825465180878915,
+            "min": 120,
+            "max": 174
+          }
+        },
+        "independent": {
+          "jain_effective_post": {
+            "mean": 0.8244734505556935,
+            "sd": 0.03995300130667423,
+            "min": 0.787362827747265,
+            "max": 0.8820501801859131
+          },
+          "jain_nominal_post": {
+            "mean": 0.8724672764922902,
+            "sd": 0.06009868344315214,
+            "min": 0.8001259748595718,
+            "max": 0.9322328708984999
+          },
+          "jain_effective_post_multi": {
+            "mean": 0.6994720158531033,
+            "sd": 0.058341385642922086,
+            "min": 0.6265117364563664,
+            "max": 0.7705507249005935
+          },
+          "server_mean_post_ms": {
+            "mean": 75.73258772746493,
+            "sd": 7.068018226483678,
+            "min": 67.47127732922954,
+            "max": 85.30505598848882
+          },
+          "server_p99_post_ms": {
+            "mean": 300.68389558792114,
+            "sd": 26.190568154214052,
+            "min": 268.5410594940181,
+            "max": 329.3870139122011
+          },
+          "e2e_mean_post_ms": {
+            "mean": 44862.190366988216,
+            "sd": 3895.2237398585467,
+            "min": 40655.04034762644,
+            "max": 51206.84531683563
+          },
+          "e2e_p99_post_ms": {
+            "mean": 60548.82390880585,
+            "sd": 2971.5082841390636,
+            "min": 57061.62611961365,
+            "max": 64772.68376350403
+          },
+          "queue_mean_post_ms": {
+            "mean": 44141.59290260237,
+            "sd": 3928.4504285982202,
+            "min": 39900.82845707986,
+            "max": 50545.25754015933
+          },
+          "decision_mean_post_ms": {
+            "mean": 571.7134367802119,
+            "sd": 67.40946073435465,
+            "min": 493.3354574749727,
+            "max": 653.4010806214919
+          },
+          "solver_mean_post_ms": {
+            "mean": 564.278373666788,
+            "sd": 67.12748478510748,
+            "min": 486.62668122063354,
+            "max": 646.530376605603
+          },
+          "target_request_pct_post": {
+            "mean": 24.407240225131698,
+            "sd": 2.8223962871272987,
+            "min": 20.967741935483872,
+            "max": 28.24074074074074
+          },
+          "multi_tasks_post": {
+            "mean": 154.4,
+            "sd": 14.638989036132243,
+            "min": 132,
+            "max": 166
+          },
+          "same_node_pair_pct_post": {
+            "mean": 17.712290986760998,
+            "sd": 1.9278424590109708,
+            "min": 15.2317880794702,
+            "max": 19.642857142857142
+          },
+          "pre_arrival_post_decision": {
+            "mean": 129,
+            "sd": 22.68259244442751,
+            "min": 107,
+            "max": 164
+          }
+        }
+      },
+      "paired_differences": {
+        "jain_effective_post": {
+          "mean": -0.03419270454446952,
+          "sd": 0.05493021302841855,
+          "min": -0.10106089641983595,
+          "max": 0.05105857441981765
+        },
+        "jain_nominal_post": {
+          "mean": 0.04082609372195907,
+          "sd": 0.060807440751742894,
+          "min": -0.011684795343638754,
+          "max": 0.1268178658621515
+        },
+        "jain_effective_post_multi": {
+          "mean": -0.12148407020390561,
+          "sd": 0.049540437855948374,
+          "min": -0.17880458434975666,
+          "max": -0.060162010447230685
+        },
+        "server_mean_post_ms": {
+          "mean": -3.7350055743047053,
+          "sd": 4.421545071537302,
+          "min": -9.984589830229552,
+          "max": 0.9715142944049262
+        },
+        "server_p99_post_ms": {
+          "mean": 28.559492588043167,
+          "sd": 55.185976725898676,
+          "min": -53.08312177658087,
+          "max": 87.0211124420166
+        },
+        "e2e_mean_post_ms": {
+          "mean": 15168.136687758093,
+          "sd": 1769.074364910579,
+          "min": 12451.331367975552,
+          "max": 16613.073037516682
+        },
+        "e2e_p99_post_ms": {
+          "mean": 20475.660922050476,
+          "sd": 1687.6034593425122,
+          "min": 17951.003684997566,
+          "max": 22468.14112663269
+        },
+        "queue_mean_post_ms": {
+          "mean": 15010.777070840768,
+          "sd": 1792.0981744940934,
+          "min": 12305.4837486412,
+          "max": 16525.489504619305
+        },
+        "decision_mean_post_ms": {
+          "mean": 162.4780306396061,
+          "sd": 48.900832628614204,
+          "min": 106.31808926982262,
+          "max": 232.20277816877444
+        },
+        "solver_mean_post_ms": {
+          "mean": 162.44147018500007,
+          "sd": 48.535394529712,
+          "min": 106.20719516212972,
+          "max": 231.6082087147836
+        },
+        "target_request_pct_post": {
+          "mean": 3.25145400057797,
+          "sd": 3.1087245254243947,
+          "min": 0.4219409282700397,
+          "max": 7.526881720430108
+        },
+        "multi_tasks_post": {
+          "mean": 0,
+          "sd": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "same_node_pair_pct_post": {
+          "mean": -9.132603568106289,
+          "sd": 4.319338732975483,
+          "min": -15.053763440860216,
+          "max": -3.3112582781456954
+        },
+        "pre_arrival_post_decision": {
+          "mean": 12.2,
+          "sd": 4.08656334834051,
+          "min": 7,
+          "max": 18
+        }
+      },
+      "blocks": {
+        "1": {
+          "joint": {
+            "jain_effective_post": 0.8526309551963143,
+            "jain_nominal_post": 0.8910054120085359,
+            "jain_effective_post_multi": 0.6286550145521356,
+            "jain_nominal_pre": 0.9741090802742962,
+            "multi_tasks_post": 147,
+            "same_node_pair_pct_post": 8.928571428571429,
+            "target_request_pct_post": 25.35211267605634,
+            "server_mean_post_ms": 81.32234761412714,
+            "server_p99_post_ms": 397.2276020050048,
+            "e2e_mean_post_ms": 60423.550858743874,
+            "e2e_p99_post_ms": 79529.76724624634,
+            "queue_mean_post_ms": 59600.1972480559,
+            "decision_mean_post_ms": 675.5500488997625,
+            "solver_mean_post_ms": 668.5547549281644,
+            "pre_arrival_post_decision": 147
+          },
+          "independent": {
+            "jain_effective_post": 0.8820501801859131,
+            "jain_nominal_post": 0.8826663456668753,
+            "jain_effective_post_multi": 0.7400766962616449,
+            "jain_nominal_pre": 0.9203163311519598,
+            "multi_tasks_post": 147,
+            "same_node_pair_pct_post": 19.642857142857142,
+            "target_request_pct_post": 23.474178403755868,
+            "server_mean_post_ms": 80.35083331972221,
+            "server_p99_post_ms": 310.2064895629882,
+            "e2e_mean_post_ms": 44276.4348032329,
+            "e2e_p99_post_ms": 57061.62611961365,
+            "queue_mean_post_ms": 43625.53713579133,
+            "decision_mean_post_ms": 493.3354574749727,
+            "solver_mean_post_ms": 486.62668122063354,
+            "pre_arrival_post_decision": 134
+          }
+        },
+        "2": {
+          "joint": {
+            "jain_effective_post": 0.8487912783862023,
+            "jain_nominal_post": 0.9269438407217233,
+            "jain_effective_post_multi": 0.5994423029074171,
+            "jain_nominal_pre": 0.9275407981855329,
+            "multi_tasks_post": 163,
+            "same_node_pair_pct_post": 8.823529411764707,
+            "target_request_pct_post": 23.628691983122362,
+            "server_mean_post_ms": 75.32046615825926,
+            "server_p99_post_ms": 309.9000358581538,
+            "e2e_mean_post_ms": 53106.37171560199,
+            "e2e_p99_post_ms": 76918.94278526306,
+            "queue_mean_post_ms": 52206.31220572106,
+            "decision_mean_post_ms": 756.7756115635739,
+            "solver_mean_post_ms": 749.1520143453944,
+            "pre_arrival_post_decision": 120
+          },
+          "independent": {
+            "jain_effective_post": 0.7977327039663846,
+            "jain_nominal_post": 0.8001259748595718,
+            "jain_effective_post_multi": 0.6596043133546478,
+            "jain_nominal_pre": 0.7865827785551558,
+            "multi_tasks_post": 163,
+            "same_node_pair_pct_post": 16.176470588235293,
+            "target_request_pct_post": 23.206751054852322,
+            "server_mean_post_ms": 85.30505598848882,
+            "server_p99_post_ms": 268.5410594940181,
+            "e2e_mean_post_ms": 40655.04034762644,
+            "e2e_p99_post_ms": 58967.939100265496,
+            "queue_mean_post_ms": 39900.82845707986,
+            "decision_mean_post_ms": 593.546196378233,
+            "solver_mean_post_ms": 586.0206544297828,
+            "pre_arrival_post_decision": 107
+          }
+        },
+        "3": {
+          "joint": {
+            "jain_effective_post": 0.7460234404516468,
+            "jain_nominal_post": 0.9302400552846224,
+            "jain_effective_post_multi": 0.5338484173228902,
+            "jain_nominal_pre": 0.802632568090089,
+            "multi_tasks_post": 164,
+            "same_node_pair_pct_post": 10.0,
+            "target_request_pct_post": 29.166666666666668,
+            "server_mean_post_ms": 67.6860323658696,
+            "server_p99_post_ms": 264.27699327468866,
+            "e2e_mean_post_ms": 59641.79132271696,
+            "e2e_p99_post_ms": 79991.87052249908,
+            "queue_mean_post_ms": 58762.20309623965,
+            "decision_mean_post_ms": 735.3556961924942,
+            "solver_mean_post_ms": 727.3944990737181,
+            "pre_arrival_post_decision": 129
+          },
+          "independent": {
+            "jain_effective_post": 0.787362827747265,
+            "jain_nominal_post": 0.9322328708984999,
+            "jain_effective_post_multi": 0.6265117364563664,
+            "jain_nominal_pre": 0.8375026218252017,
+            "multi_tasks_post": 164,
+            "same_node_pair_pct_post": 19.23076923076923,
+            "target_request_pct_post": 28.24074074074074,
+            "server_mean_post_ms": 72.04711437225342,
+            "server_p99_post_ms": 317.36011505126953,
+            "e2e_mean_post_ms": 43315.19909479,
+            "e2e_p99_post_ms": 59861.35143041611,
+            "queue_mean_post_ms": 42570.66638491772,
+            "decision_mean_post_ms": 606.9304170431914,
+            "solver_mean_post_ms": 598.0619856487734,
+            "pre_arrival_post_decision": 111
+          }
+        },
+        "4": {
+          "joint": {
+            "jain_effective_post": 0.7046645130076994,
+            "jain_nominal_post": 0.9145795997879593,
+            "jain_effective_post_multi": 0.5362478529127085,
+            "jain_nominal_pre": 0.9392485374665493,
+            "multi_tasks_post": 166,
+            "same_node_pair_pct_post": 11.920529801324504,
+            "target_request_pct_post": 31.65137614678899,
+            "server_mean_post_ms": 73.50721599858835,
+            "server_p99_post_ms": 393.80463838577293,
+            "e2e_mean_post_ms": 59160.0030223164,
+            "e2e_p99_post_ms": 83516.46345615387,
+            "queue_mean_post_ms": 58122.39027242048,
+            "decision_mean_post_ms": 885.6038587902664,
+            "solver_mean_post_ms": 878.1385853203866,
+            "pre_arrival_post_decision": 136
+          },
+          "independent": {
+            "jain_effective_post": 0.8057254094275353,
+            "jain_nominal_post": 0.9262643951315981,
+            "jain_effective_post_multi": 0.7006166082922638,
+            "jain_nominal_pre": 0.9314542751704715,
+            "multi_tasks_post": 166,
+            "same_node_pair_pct_post": 15.2317880794702,
+            "target_request_pct_post": 26.146788990825687,
+            "server_mean_post_ms": 73.48865762763067,
+            "server_p99_post_ms": 329.3870139122011,
+            "e2e_mean_post_ms": 44857.432272456106,
+            "e2e_p99_post_ms": 62080.51913022995,
+            "queue_mean_post_ms": 44065.674995063644,
+            "decision_mean_post_ms": 653.4010806214919,
+            "solver_mean_post_ms": 646.530376605603,
+            "pre_arrival_post_decision": 129
+          }
+        },
+        "5": {
+          "joint": {
+            "jain_effective_post": 0.7992935430142575,
+            "jain_nominal_post": 0.9036979432684052,
+            "jain_effective_post_multi": 0.5917461405508369,
+            "jain_nominal_pre": 0.9252162089452869,
+            "multi_tasks_post": 132,
+            "same_node_pair_pct_post": 3.225806451612903,
+            "target_request_pct_post": 28.49462365591398,
+            "server_mean_post_ms": 62.151848628956785,
+            "server_p99_post_ms": 281.00767135620123,
+            "e2e_mean_post_ms": 67819.91835435231,
+            "e2e_p99_post_ms": 85165.38014411926,
+            "queue_mean_post_ms": 67070.74704477863,
+            "decision_mean_post_ms": 617.6721216529928,
+            "solver_mean_post_ms": 610.3593655912767,
+            "pre_arrival_post_decision": 174
+          },
+          "independent": {
+            "jain_effective_post": 0.8494961314513698,
+            "jain_nominal_post": 0.8210467959049057,
+            "jain_effective_post_multi": 0.7705507249005935,
+            "jain_nominal_pre": 0.9171063410231417,
+            "multi_tasks_post": 132,
+            "same_node_pair_pct_post": 18.27956989247312,
+            "target_request_pct_post": 20.967741935483872,
+            "server_mean_post_ms": 67.47127732922954,
+            "server_p99_post_ms": 277.92479991912865,
+            "e2e_mean_post_ms": 51206.84531683563,
+            "e2e_p99_post_ms": 64772.68376350403,
+            "queue_mean_post_ms": 50545.25754015933,
+            "decision_mean_post_ms": 511.3540323831702,
+            "solver_mean_post_ms": 504.152170429147,
+            "pre_arrival_post_decision": 164
+          }
+        }
+      },
+      "jain_effective_post_wins": 1
+    },
+    "node-d": {
+      "arms": {
+        "joint": {
+          "jain_effective_post": {
+            "mean": 0.9197232210915053,
+            "sd": 0.021793729114915058,
+            "min": 0.8951367490130993,
+            "max": 0.9542932281953913
+          },
+          "jain_nominal_post": {
+            "mean": 0.8930227900041916,
+            "sd": 0.018433890779638237,
+            "min": 0.8669162859601557,
+            "max": 0.9111695116181308
+          },
+          "jain_effective_post_multi": {
+            "mean": 0.8257285117409808,
+            "sd": 0.09272484576797049,
+            "min": 0.6749604821008326,
+            "max": 0.9222151916038691
+          },
+          "server_mean_post_ms": {
+            "mean": 74.80952172752728,
+            "sd": 7.839059786364024,
+            "min": 61.80302522800587,
+            "max": 82.89197628005144
+          },
+          "server_p99_post_ms": {
+            "mean": 370.4267086982726,
+            "sd": 56.66826241487131,
+            "min": 290.96426963806147,
+            "max": 440.09102582931536
+          },
+          "e2e_mean_post_ms": {
+            "mean": 59756.0673652998,
+            "sd": 4736.891085935142,
+            "min": 52564.81399918407,
+            "max": 63922.89306527825
+          },
+          "e2e_p99_post_ms": {
+            "mean": 80443.27606105804,
+            "sd": 3131.6832931648523,
+            "min": 76939.05333518982,
+            "max": 83345.11652469635
+          },
+          "queue_mean_post_ms": {
+            "mean": 58884.22340283421,
+            "sd": 4779.099286080768,
+            "min": 51642.45108210085,
+            "max": 63167.62339171543
+          },
+          "decision_mean_post_ms": {
+            "mean": 722.7936689951595,
+            "sd": 95.50291512791205,
+            "min": 608.8967541212677,
+            "max": 859.5655423785569
+          },
+          "solver_mean_post_ms": {
+            "mean": 715.27485206799,
+            "sd": 95.2978215076836,
+            "min": 601.8266274198053,
+            "max": 852.0420591741823
+          },
+          "target_request_pct_post": {
+            "mean": 11.907774774001714,
+            "sd": 1.793571862265995,
+            "min": 9.722222222222221,
+            "max": 14.553990610328638
+          },
+          "multi_tasks_post": {
+            "mean": 154.4,
+            "sd": 14.638989036132243,
+            "min": 132,
+            "max": 166
+          },
+          "same_node_pair_pct_post": {
+            "mean": 13.10546826325883,
+            "sd": 5.252307552577066,
+            "min": 5.376344086021505,
+            "max": 18.543046357615893
+          },
+          "pre_arrival_post_decision": {
+            "mean": 141.4,
+            "sd": 20.391174561559716,
+            "min": 115,
+            "max": 172
+          }
+        },
+        "independent": {
+          "jain_effective_post": {
+            "mean": 0.8467074743799721,
+            "sd": 0.057659747417272776,
+            "min": 0.7895076932766666,
+            "max": 0.9261715604977627
+          },
+          "jain_nominal_post": {
+            "mean": 0.8517718780963358,
+            "sd": 0.07316489541380965,
+            "min": 0.7626706997316753,
+            "max": 0.927505178458363
+          },
+          "jain_effective_post_multi": {
+            "mean": 0.942859283162305,
+            "sd": 0.030313501635962036,
+            "min": 0.8916348815328985,
+            "max": 0.9667945948228963
+          },
+          "server_mean_post_ms": {
+            "mean": 85.20509572921007,
+            "sd": 8.023145543218783,
+            "min": 78.1275607921459,
+            "max": 98.96208422844398
+          },
+          "server_p99_post_ms": {
+            "mean": 400.971200466156,
+            "sd": 13.821513778864164,
+            "min": 385.6074094772338,
+            "max": 422.96509742736816
+          },
+          "e2e_mean_post_ms": {
+            "mean": 44729.10083715952,
+            "sd": 5194.182349510617,
+            "min": 36222.23784551339,
+            "max": 49634.948549732086
+          },
+          "e2e_p99_post_ms": {
+            "mean": 60517.60132026672,
+            "sd": 4625.610867808793,
+            "min": 53512.80276298523,
+            "max": 65633.01357269287
+          },
+          "queue_mean_post_ms": {
+            "mean": 44000.09312510409,
+            "sd": 5198.23616158571,
+            "min": 35496.91878994809,
+            "max": 48970.15642094356
+          },
+          "decision_mean_post_ms": {
+            "mean": 571.3285933274944,
+            "sd": 65.7126989156269,
+            "min": 503.01869325740364,
+            "max": 678.6399412592617
+          },
+          "solver_mean_post_ms": {
+            "mean": 564.2190068376892,
+            "sd": 65.72879436124526,
+            "min": 495.9278559133533,
+            "max": 671.5822183480193
+          },
+          "target_request_pct_post": {
+            "mean": 15.645591598816425,
+            "sd": 1.8644493290881656,
+            "min": 13.88888888888889,
+            "max": 18.309859154929576
+          },
+          "multi_tasks_post": {
+            "mean": 154.4,
+            "sd": 14.638989036132243,
+            "min": 132,
+            "max": 166
+          },
+          "same_node_pair_pct_post": {
+            "mean": 14.819868019184405,
+            "sd": 1.797338664076516,
+            "min": 12.5,
+            "max": 16.153846153846153
+          },
+          "pre_arrival_post_decision": {
+            "mean": 128.8,
+            "sd": 23.46699810372004,
+            "min": 101,
+            "max": 164
+          }
+        }
+      },
+      "paired_differences": {
+        "jain_effective_post": {
+          "mean": 0.07301574671153317,
+          "sd": 0.04554492773027539,
+          "min": 0.026960225630241585,
+          "max": 0.13347924485185547
+        },
+        "jain_nominal_post": {
+          "mean": 0.04125091190785583,
+          "sd": 0.07225002139846168,
+          "min": -0.031030625497097897,
+          "max": 0.1477679029043697
+        },
+        "jain_effective_post_multi": {
+          "mean": -0.11713077142132419,
+          "sd": 0.1121123367113156,
+          "min": -0.2918341127220637,
+          "max": -0.01762331949235796
+        },
+        "server_mean_post_ms": {
+          "mean": -10.39557400168279,
+          "sd": 9.455272987643433,
+          "min": -23.180741099684454,
+          "max": 0.4168804184796926
+        },
+        "server_p99_post_ms": {
+          "mean": -30.544491767883393,
+          "sd": 52.438161352312356,
+          "min": -94.6431398391723,
+          "max": 42.37322807312029
+        },
+        "e2e_mean_post_ms": {
+          "mean": 15026.966528140278,
+          "sd": 3449.091411770431,
+          "min": 10962.956854994867,
+          "max": 20140.44855259083
+        },
+        "e2e_p99_post_ms": {
+          "mean": 19925.67474079132,
+          "sd": 3836.795533440693,
+          "min": 15600.005102157593,
+          "max": 24478.31485271454
+        },
+        "queue_mean_post_ms": {
+          "mean": 14884.130277730126,
+          "sd": 3442.5129542875616,
+          "min": 10849.134065735503,
+          "max": 20010.805422509155
+        },
+        "decision_mean_post_ms": {
+          "mean": 151.46507566766502,
+          "sd": 37.30511688948875,
+          "min": 105.87806086386405,
+          "max": 197.2892898044505
+        },
+        "solver_mean_post_ms": {
+          "mean": 151.05584523030075,
+          "sd": 37.00537822078629,
+          "min": 105.89877150645196,
+          "max": 196.3907459929202
+        },
+        "target_request_pct_post": {
+          "mean": -3.7378168248147112,
+          "sd": 0.6676052073541524,
+          "min": -4.5871559633027505,
+          "max": -2.9535864978902957
+        },
+        "multi_tasks_post": {
+          "mean": 0,
+          "sd": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "same_node_pair_pct_post": {
+          "mean": -1.7143997559255744,
+          "sd": 6.333378639796163,
+          "min": -10.752688172043012,
+          "max": 5.298013245033111
+        },
+        "pre_arrival_post_decision": {
+          "mean": 12.6,
+          "sd": 7.987490219086343,
+          "min": 7,
+          "max": 26
+        }
+      },
+      "blocks": {
+        "1": {
+          "joint": {
+            "jain_effective_post": 0.8951367490130993,
+            "jain_nominal_post": 0.8887199073246619,
+            "jain_effective_post_multi": 0.8740115620405405,
+            "jain_nominal_pre": 0.9574127111477311,
+            "multi_tasks_post": 147,
+            "same_node_pair_pct_post": 10.714285714285714,
+            "target_request_pct_post": 14.553990610328638,
+            "server_mean_post_ms": 75.78134312875953,
+            "server_p99_post_ms": 391.84642791748024,
+            "e2e_mean_post_ms": 57975.23505139239,
+            "e2e_p99_post_ms": 77317.37985610962,
+            "queue_mean_post_ms": 57151.96073111234,
+            "decision_mean_post_ms": 668.91374162665,
+            "solver_mean_post_ms": 661.413408450355,
+            "pre_arrival_post_decision": 142
+          },
+          "independent": {
+            "jain_effective_post": 0.8023926084341269,
+            "jain_nominal_post": 0.8547792271699609,
+            "jain_effective_post_multi": 0.8916348815328985,
+            "jain_nominal_pre": 0.9112929630804275,
+            "multi_tasks_post": 147,
+            "same_node_pair_pct_post": 16.071428571428573,
+            "target_request_pct_post": 18.309859154929576,
+            "server_mean_post_ms": 98.96208422844398,
+            "server_p99_post_ms": 422.96509742736816,
+            "e2e_mean_post_ms": 47012.27819639752,
+            "e2e_p99_post_ms": 61717.37475395203,
+            "queue_mean_post_ms": 46302.82666537684,
+            "decision_mean_post_ms": 538.6122918464769,
+            "solver_mean_post_ms": 531.514024882831,
+            "pre_arrival_post_decision": 134
+          }
+        },
+        "2": {
+          "joint": {
+            "jain_effective_post": 0.9140716603900666,
+            "jain_nominal_post": 0.8669162859601557,
+            "jain_effective_post_multi": 0.8278146462286854,
+            "jain_nominal_pre": 0.9223313607472894,
+            "multi_tasks_post": 163,
+            "same_node_pair_pct_post": 13.970588235294118,
+            "target_request_pct_post": 10.970464135021096,
+            "server_mean_post_ms": 82.89197628005144,
+            "server_p99_post_ms": 388.6100387573233,
+            "e2e_mean_post_ms": 52564.81399918407,
+            "e2e_p99_post_ms": 76939.05333518982,
+            "queue_mean_post_ms": 51642.45108210085,
+            "decision_mean_post_ms": 764.9464255143821,
+            "solver_mean_post_ms": 756.846790295782,
+            "pre_arrival_post_decision": 115
+          },
+          "independent": {
+            "jain_effective_post": 0.8302982055910988,
+            "jain_nominal_post": 0.795004017142617,
+            "jain_effective_post_multi": 0.9632369586549444,
+            "jain_nominal_pre": 0.8781804872253554,
+            "multi_tasks_post": 163,
+            "same_node_pair_pct_post": 12.5,
+            "target_request_pct_post": 13.924050632911392,
+            "server_mean_post_ms": 82.47509586157175,
+            "server_p99_post_ms": 395.5362701416014,
+            "e2e_mean_post_ms": 36222.23784551339,
+            "e2e_p99_post_ms": 53512.80276298523,
+            "queue_mean_post_ms": 35496.91878994809,
+            "decision_mean_post_ms": 567.6571357099316,
+            "solver_mean_post_ms": 560.4560443028618,
+            "pre_arrival_post_decision": 101
+          }
+        },
+        "3": {
+          "joint": {
+            "jain_effective_post": 0.9542932281953913,
+            "jain_nominal_post": 0.8878696424819646,
+            "jain_effective_post_multi": 0.6749604821008326,
+            "jain_nominal_pre": 0.8088436411132729,
+            "multi_tasks_post": 164,
+            "same_node_pair_pct_post": 16.923076923076923,
+            "target_request_pct_post": 9.722222222222221,
+            "server_mean_post_ms": 61.80302522800587,
+            "server_p99_post_ms": 290.96426963806147,
+            "e2e_mean_post_ms": 63884.872575600944,
+            "e2e_p99_post_ms": 83258.26984643936,
+            "queue_mean_post_ms": 63041.53094357914,
+            "decision_mean_post_ms": 711.6458813349406,
+            "solver_mean_post_ms": 704.2453749998256,
+            "pre_arrival_post_decision": 142
+          },
+          "independent": {
+            "jain_effective_post": 0.9261715604977627,
+            "jain_nominal_post": 0.9189002679790625,
+            "jain_effective_post_multi": 0.9667945948228963,
+            "jain_nominal_pre": 0.8103934322896695,
+            "multi_tasks_post": 164,
+            "same_node_pair_pct_post": 16.153846153846153,
+            "target_request_pct_post": 13.88888888888889,
+            "server_mean_post_ms": 78.1275607921459,
+            "server_p99_post_ms": 385.6074094772338,
+            "e2e_mean_post_ms": 43744.42402301011,
+            "e2e_p99_post_ms": 58779.95499372482,
+            "queue_mean_post_ms": 43030.72552106999,
+            "decision_mean_post_ms": 568.7149045643984,
+            "solver_mean_post_ms": 561.614890741381,
+            "pre_arrival_post_decision": 116
+          }
+        },
+        "4": {
+          "joint": {
+            "jain_effective_post": 0.912127529730447,
+            "jain_nominal_post": 0.9111695116181308,
+            "jain_effective_post_multi": 0.8296406767309766,
+            "jain_nominal_pre": 0.9637084729226356,
+            "multi_tasks_post": 166,
+            "same_node_pair_pct_post": 18.543046357615893,
+            "target_request_pct_post": 11.926605504587156,
+            "server_mean_post_ms": 77.91566520655921,
+            "server_p99_post_ms": 340.6217813491827,
+            "e2e_mean_post_ms": 60432.522135043364,
+            "e2e_p99_post_ms": 83345.11652469635,
+            "queue_mean_post_ms": 59417.5508656633,
+            "decision_mean_post_ms": 859.5655423785569,
+            "solver_mean_post_ms": 852.0420591741823,
+            "pre_arrival_post_decision": 136
+          },
+          "independent": {
+            "jain_effective_post": 0.8851673041002054,
+            "jain_nominal_post": 0.927505178458363,
+            "jain_effective_post_multi": 0.950768167672827,
+            "jain_nominal_pre": 0.9610566125420159,
+            "multi_tasks_post": 166,
+            "same_node_pair_pct_post": 13.245033112582782,
+            "target_request_pct_post": 16.513761467889907,
+            "server_mean_post_ms": 82.0292792189012,
+            "server_p99_post_ms": 403.02942752838163,
+            "e2e_mean_post_ms": 47031.615571144524,
+            "e2e_p99_post_ms": 65633.01357269287,
+            "queue_mean_post_ms": 46199.838228181965,
+            "decision_mean_post_ms": 678.6399412592617,
+            "solver_mean_post_ms": 671.5822183480193,
+            "pre_arrival_post_decision": 129
+          }
+        },
+        "5": {
+          "joint": {
+            "jain_effective_post": 0.9229869381285221,
+            "jain_nominal_post": 0.910438602636045,
+            "jain_effective_post_multi": 0.9222151916038691,
+            "jain_nominal_pre": 0.948378459195775,
+            "multi_tasks_post": 132,
+            "same_node_pair_pct_post": 5.376344086021505,
+            "target_request_pct_post": 12.365591397849462,
+            "server_mean_post_ms": 75.65559879426033,
+            "server_p99_post_ms": 440.09102582931536,
+            "e2e_mean_post_ms": 63922.89306527825,
+            "e2e_p99_post_ms": 81356.56074285507,
+            "queue_mean_post_ms": 63167.62339171543,
+            "decision_mean_post_ms": 608.8967541212677,
+            "solver_mean_post_ms": 601.8266274198053,
+            "pre_arrival_post_decision": 172
+          },
+          "independent": {
+            "jain_effective_post": 0.7895076932766666,
+            "jain_nominal_post": 0.7626706997316753,
+            "jain_effective_post_multi": 0.941861813127959,
+            "jain_nominal_pre": 0.935211321793882,
+            "multi_tasks_post": 132,
+            "same_node_pair_pct_post": 16.129032258064516,
+            "target_request_pct_post": 15.591397849462366,
+            "server_mean_post_ms": 84.4314585449875,
+            "server_p99_post_ms": 397.71779775619507,
+            "e2e_mean_post_ms": 49634.948549732086,
+            "e2e_p99_post_ms": 62944.86051797867,
+            "queue_mean_post_ms": 48970.15642094356,
+            "decision_mean_post_ms": 503.01869325740364,
+            "solver_mean_post_ms": 495.9278559133533,
+            "pre_arrival_post_decision": 164
+          }
+        }
+      },
+      "jain_effective_post_wins": 5
+    },
+    "node-e": {
+      "arms": {
+        "joint": {
+          "jain_effective_post": {
+            "mean": 0.7595176923485544,
+            "sd": 0.10624916825577935,
+            "min": 0.6652630233037838,
+            "max": 0.891874918282097
+          },
+          "jain_nominal_post": {
+            "mean": 0.9224341233728985,
+            "sd": 0.013597611836615979,
+            "min": 0.9086958905014786,
+            "max": 0.9402446081818968
+          },
+          "jain_effective_post_multi": {
+            "mean": 0.7370141777094587,
+            "sd": 0.03531602069722751,
+            "min": 0.6773095194235932,
+            "max": 0.7696512612277029
+          },
+          "server_mean_post_ms": {
+            "mean": 97.61169287840443,
+            "sd": 22.004239262399203,
+            "min": 72.2614879961367,
+            "max": 126.19135525304947
+          },
+          "server_p99_post_ms": {
+            "mean": 704.9121718406677,
+            "sd": 328.3950880284051,
+            "min": 390.43456792831444,
+            "max": 1193.7655735015865
+          },
+          "e2e_mean_post_ms": {
+            "mean": 58999.20481871465,
+            "sd": 3976.4099541718456,
+            "min": 52788.540559478955,
+            "max": 63817.65218575796
+          },
+          "e2e_p99_post_ms": {
+            "mean": 78973.90357208252,
+            "sd": 2906.9734997491937,
+            "min": 74774.57129478455,
+            "max": 81961.64028644562
+          },
+          "queue_mean_post_ms": {
+            "mean": 58107.42633393331,
+            "sd": 4017.5199691474945,
+            "min": 51872.39864204503,
+            "max": 63026.699651954
+          },
+          "decision_mean_post_ms": {
+            "mean": 712.5975572367511,
+            "sd": 95.4222509330095,
+            "min": 611.5042996662919,
+            "max": 859.0265293733789
+          },
+          "solver_mean_post_ms": {
+            "mean": 705.4891590672077,
+            "sd": 95.43666182864717,
+            "min": 604.4250381716166,
+            "max": 852.060300917426
+          },
+          "target_request_pct_post": {
+            "mean": 15.674861326199405,
+            "sd": 3.545046071554292,
+            "min": 11.46788990825688,
+            "max": 19.831223628691983
+          },
+          "multi_tasks_post": {
+            "mean": 154.4,
+            "sd": 14.638989036132243,
+            "min": 132,
+            "max": 166
+          },
+          "same_node_pair_pct_post": {
+            "mean": 11.57534373254996,
+            "sd": 3.8886534698399338,
+            "min": 5.376344086021505,
+            "max": 15.894039735099337
+          },
+          "pre_arrival_post_decision": {
+            "mean": 142.6,
+            "sd": 19.02104098097683,
+            "min": 122,
+            "max": 172
+          }
+        },
+        "independent": {
+          "jain_effective_post": {
+            "mean": 0.7358788456705289,
+            "sd": 0.08957727210985718,
+            "min": 0.6581048539923312,
+            "max": 0.8373973586863381
+          },
+          "jain_nominal_post": {
+            "mean": 0.8619469781923178,
+            "sd": 0.033646474088438114,
+            "min": 0.8117453366050236,
+            "max": 0.8970069068180135
+          },
+          "jain_effective_post_multi": {
+            "mean": 0.8049145133573647,
+            "sd": 0.04043908744730198,
+            "min": 0.760874191886905,
+            "max": 0.8714479411876728
+          },
+          "server_mean_post_ms": {
+            "mean": 105.37065044410086,
+            "sd": 30.235373873932495,
+            "min": 75.57510005103217,
+            "max": 150.261746885631
+          },
+          "server_p99_post_ms": {
+            "mean": 795.1975674629205,
+            "sd": 422.3391916160836,
+            "min": 389.48729515075684,
+            "max": 1441.8156528472882
+          },
+          "e2e_mean_post_ms": {
+            "mean": 43474.167963406435,
+            "sd": 5633.6814571702,
+            "min": 36330.83678297856,
+            "max": 51993.00232753959
+          },
+          "e2e_p99_post_ms": {
+            "mean": 58545.74008846283,
+            "sd": 5124.3539678347215,
+            "min": 52239.55291748047,
+            "max": 65783.4877371788
+          },
+          "queue_mean_post_ms": {
+            "mean": 42734.29566898213,
+            "sd": 5642.19911968913,
+            "min": 35596.915802372154,
+            "max": 51291.12761507752
+          },
+          "decision_mean_post_ms": {
+            "mean": 554.152494443809,
+            "sd": 56.56180027380496,
+            "min": 508.63368408654327,
+            "max": 651.6805121658045
+          },
+          "solver_mean_post_ms": {
+            "mean": 546.8348873137645,
+            "sd": 56.5507790228689,
+            "min": 501.5395231191657,
+            "max": 644.4292642200716
+          },
+          "target_request_pct_post": {
+            "mean": 17.571010638142475,
+            "sd": 3.071715487350616,
+            "min": 13.761467889908257,
+            "max": 20.675105485232066
+          },
+          "multi_tasks_post": {
+            "mean": 154.4,
+            "sd": 14.638989036132243,
+            "min": 132,
+            "max": 166
+          },
+          "same_node_pair_pct_post": {
+            "mean": 20.76391725737014,
+            "sd": 3.8902935519856015,
+            "min": 16.556291390728475,
+            "max": 25.0
+          },
+          "pre_arrival_post_decision": {
+            "mean": 127.6,
+            "sd": 25.412595302329905,
+            "min": 101,
+            "max": 167
+          }
+        }
+      },
+      "paired_differences": {
+        "jain_effective_post": {
+          "mean": 0.02363884667802547,
+          "sd": 0.022583103975346304,
+          "min": -0.007991764463659345,
+          "max": 0.05447755959575884
+        },
+        "jain_nominal_post": {
+          "mean": 0.060487145180580806,
+          "sd": 0.031144021799235172,
+          "min": 0.04017218415135171,
+          "max": 0.11492726823668598
+        },
+        "jain_effective_post_multi": {
+          "mean": -0.06790033564790618,
+          "sd": 0.05308549041376399,
+          "min": -0.12001571246421716,
+          "max": 0.008777069340797916
+        },
+        "server_mean_post_ms": {
+          "mean": -7.758957565696423,
+          "sd": 9.790736972526936,
+          "min": -24.070391632581533,
+          "max": 0.9928252718864172
+        },
+        "server_p99_post_ms": {
+          "mean": -90.28539562225276,
+          "sd": 101.68822873017523,
+          "min": -248.05007934570176,
+          "max": 0.9472727775576004
+        },
+        "e2e_mean_post_ms": {
+          "mean": 15525.036855308217,
+          "sd": 2150.9894742302604,
+          "min": 11824.64985821837,
+          "max": 17306.677093108498
+        },
+        "e2e_p99_post_ms": {
+          "mean": 20428.16348361969,
+          "sd": 2873.542041591024,
+          "min": 15687.911868095398,
+          "max": 22774.80721473694
+        },
+        "queue_mean_post_ms": {
+          "mean": 15373.13066495118,
+          "sd": 2121.8988553633008,
+          "min": 11735.572036876474,
+          "max": 17139.474597242144
+        },
+        "decision_mean_post_ms": {
+          "mean": 158.44506279294197,
+          "sd": 44.31370445889655,
+          "min": 102.87061557974863,
+          "max": 207.3460172075744
+        },
+        "solver_mean_post_ms": {
+          "mean": 158.65427175344314,
+          "sd": 44.38465648594606,
+          "min": 102.8855150524509,
+          "max": 207.6310366973545
+        },
+        "target_request_pct_post": {
+          "mean": -1.8961493119430692,
+          "sd": 0.6135027210162258,
+          "min": -2.314814814814815,
+          "max": -0.843881856540083
+        },
+        "multi_tasks_post": {
+          "mean": 0,
+          "sd": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "same_node_pair_pct_post": {
+          "mean": -9.188573524820178,
+          "sd": 6.026260225410364,
+          "min": -16.129032258064516,
+          "max": -0.662251655629138
+        },
+        "pre_arrival_post_decision": {
+          "mean": 15,
+          "sd": 7.3484692283495345,
+          "min": 5,
+          "max": 23
+        }
+      },
+      "blocks": {
+        "1": {
+          "joint": {
+            "jain_effective_post": 0.6971895958090699,
+            "jain_nominal_post": 0.9086958905014786,
+            "jain_effective_post_multi": 0.7423151000732513,
+            "jain_nominal_pre": 0.9758425972078744,
+            "multi_tasks_post": 147,
+            "same_node_pair_pct_post": 12.5,
+            "target_request_pct_post": 17.370892018779344,
+            "server_mean_post_ms": 126.19135525304947,
+            "server_p99_post_ms": 1193.7655735015865,
+            "e2e_mean_post_ms": 60185.03136366186,
+            "e2e_p99_post_ms": 78033.66474151611,
+            "queue_mean_post_ms": 59323.52046003924,
+            "decision_mean_post_ms": 645.4649911799901,
+            "solver_mean_post_ms": 638.4930154931744,
+            "pre_arrival_post_decision": 149
+          },
+          "independent": {
+            "jain_effective_post": 0.6809413101635676,
+            "jain_nominal_post": 0.8510146646712538,
+            "jain_effective_post_multi": 0.7992476847765656,
+            "jain_nominal_pre": 0.9085491698003069,
+            "multi_tasks_post": 147,
+            "same_node_pair_pct_post": 25.0,
+            "target_request_pct_post": 19.248826291079812,
+            "server_mean_post_ms": 150.261746885631,
+            "server_p99_post_ms": 1441.8156528472882,
+            "e2e_mean_post_ms": 43790.21018099897,
+            "e2e_p99_post_ms": 57997.055644989014,
+            "queue_mean_post_ms": 43033.27585050198,
+            "decision_mean_post_ms": 523.4855004879231,
+            "solver_mean_post_ms": 516.23761549222,
+            "pre_arrival_post_decision": 134
+          }
+        },
+        "2": {
+          "joint": {
+            "jain_effective_post": 0.6652630233037838,
+            "jain_nominal_post": 0.9087622208231182,
+            "jain_effective_post_multi": 0.7410394256966798,
+            "jain_nominal_pre": 0.9195110766754949,
+            "multi_tasks_post": 163,
+            "same_node_pair_pct_post": 11.029411764705882,
+            "target_request_pct_post": 19.831223628691983,
+            "server_mean_post_ms": 111.26535954857677,
+            "server_p99_post_ms": 801.570825576782,
+            "e2e_mean_post_ms": 52788.540559478955,
+            "e2e_p99_post_ms": 74774.57129478455,
+            "queue_mean_post_ms": 51872.39864204503,
+            "decision_mean_post_ms": 726.3244536355578,
+            "solver_mean_post_ms": 719.0793379758119,
+            "pre_arrival_post_decision": 122
+          },
+          "independent": {
+            "jain_effective_post": 0.6732547877674432,
+            "jain_nominal_post": 0.86234487450236,
+            "jain_effective_post_multi": 0.7956775170478703,
+            "jain_nominal_pre": 0.7987242192024638,
+            "multi_tasks_post": 163,
+            "same_node_pair_pct_post": 16.91176470588235,
+            "target_request_pct_post": 20.675105485232066,
+            "server_mean_post_ms": 114.62401538961548,
+            "server_p99_post_ms": 934.3741321563693,
+            "e2e_mean_post_ms": 36330.83678297856,
+            "e2e_p99_post_ms": 52239.55291748047,
+            "queue_mean_post_ms": 35596.915802372154,
+            "decision_mean_post_ms": 538.7346462861395,
+            "solver_mean_post_ms": 531.2960434596095,
+            "pre_arrival_post_decision": 101
+          }
+        },
+        "3": {
+          "joint": {
+            "jain_effective_post": 0.8569971275729354,
+            "jain_nominal_post": 0.9277952925162897,
+            "jain_effective_post_multi": 0.6773095194235932,
+            "jain_nominal_pre": 0.8252059904925484,
+            "multi_tasks_post": 164,
+            "same_node_pair_pct_post": 13.076923076923077,
+            "target_request_pct_post": 12.5,
+            "server_mean_post_ms": 72.2614879961367,
+            "server_p99_post_ms": 415.403401851654,
+            "e2e_mean_post_ms": 58979.77079064758,
+            "e2e_p99_post_ms": 78628.24193239212,
+            "queue_mean_post_ms": 58117.28454298443,
+            "decision_mean_post_ms": 720.6675123285364,
+            "solver_mean_post_ms": 713.3881027780094,
+            "pre_arrival_post_decision": 134
+          },
+          "independent": {
+            "jain_effective_post": 0.8296959177429643,
+            "jain_nominal_post": 0.887623108364938,
+            "jain_effective_post_multi": 0.7973252318878103,
+            "jain_nominal_pre": 0.8396443389757506,
+            "multi_tasks_post": 164,
+            "same_node_pair_pct_post": 23.846153846153847,
+            "target_request_pct_post": 14.814814814814815,
+            "server_mean_post_ms": 75.57510005103217,
+            "server_p99_post_ms": 465.22036790847733,
+            "e2e_mean_post_ms": 41673.09369753908,
+            "e2e_p99_post_ms": 55853.43471765518,
+            "queue_mean_post_ms": 40977.80994574229,
+            "decision_mean_post_ms": 548.2281291926348,
+            "solver_mean_post_ms": 540.671990277756,
+            "pre_arrival_post_decision": 111
+          }
+        },
+        "4": {
+          "joint": {
+            "jain_effective_post": 0.891874918282097,
+            "jain_nominal_post": 0.9402446081818968,
+            "jain_effective_post_multi": 0.7547555821260659,
+            "jain_nominal_pre": 0.9382594169305517,
+            "multi_tasks_post": 166,
+            "same_node_pair_pct_post": 15.894039735099337,
+            "target_request_pct_post": 11.46788990825688,
+            "server_mean_post_ms": 80.55695371890286,
+            "server_p99_post_ms": 390.43456792831444,
+            "e2e_mean_post_ms": 59225.02919402691,
+            "e2e_p99_post_ms": 81961.64028644562,
+            "queue_mean_post_ms": 58197.22837264385,
+            "decision_mean_post_ms": 859.0265293733789,
+            "solver_mean_post_ms": 852.060300917426,
+            "pre_arrival_post_decision": 136
+          },
+          "independent": {
+            "jain_effective_post": 0.8373973586863381,
+            "jain_nominal_post": 0.8970069068180135,
+            "jain_effective_post_multi": 0.8714479411876728,
+            "jain_nominal_pre": 0.8936244410820301,
+            "multi_tasks_post": 166,
+            "same_node_pair_pct_post": 16.556291390728475,
+            "target_request_pct_post": 13.761467889908257,
+            "server_mean_post_ms": 79.56412844701644,
+            "server_p99_post_ms": 389.48729515075684,
+            "e2e_mean_post_ms": 43583.69682797598,
+            "e2e_p99_post_ms": 60855.16942501068,
+            "queue_mean_post_ms": 42772.349131216695,
+            "decision_mean_post_ms": 651.6805121658045,
+            "solver_mean_post_ms": 644.4292642200716,
+            "pre_arrival_post_decision": 125
+          }
+        },
+        "5": {
+          "joint": {
+            "jain_effective_post": 0.6862637967748856,
+            "jain_nominal_post": 0.9266726048417095,
+            "jain_effective_post_multi": 0.7696512612277029,
+            "jain_nominal_pre": 0.9228839701014091,
+            "multi_tasks_post": 132,
+            "same_node_pair_pct_post": 5.376344086021505,
+            "target_request_pct_post": 17.204301075268816,
+            "server_mean_post_ms": 97.78330787535637,
+            "server_p99_post_ms": 723.3864903450016,
+            "e2e_mean_post_ms": 63817.65218575796,
+            "e2e_p99_post_ms": 81471.3996052742,
+            "queue_mean_post_ms": 63026.699651954,
+            "decision_mean_post_ms": 611.5042996662919,
+            "solver_mean_post_ms": 604.4250381716166,
+            "pre_arrival_post_decision": 172
+          },
+          "independent": {
+            "jain_effective_post": 0.6581048539923312,
+            "jain_nominal_post": 0.8117453366050236,
+            "jain_effective_post_multi": 0.760874191886905,
+            "jain_nominal_pre": 0.8858782532660089,
+            "multi_tasks_post": 132,
+            "same_node_pair_pct_post": 21.50537634408602,
+            "target_request_pct_post": 19.35483870967742,
+            "server_mean_post_ms": 106.82826144720919,
+            "server_p99_post_ms": 745.0903892517106,
+            "e2e_mean_post_ms": 51993.00232753959,
+            "e2e_p99_post_ms": 65783.4877371788,
+            "queue_mean_post_ms": 51291.12761507752,
+            "decision_mean_post_ms": 508.63368408654327,
+            "solver_mean_post_ms": 501.5395231191657,
+            "pre_arrival_post_decision": 167
+          }
+        }
+      },
+      "jain_effective_post_wins": 4
+    }
+  }
+}

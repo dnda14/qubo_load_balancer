@@ -5,7 +5,7 @@ import csv
 import json
 import math
 import statistics as st
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 CAPACITY = {"node-a": 1.0, "node-b": 0.7, "node-c": 0.45,
@@ -38,12 +38,22 @@ def metrics(rows, node):
     multi = [row for row in post if int(row["batch_size"]) > 1]
     effective = {**CAPACITY, node: AFTER[node]}
     assert len(rows) == 400 and len(post) > 0 and len(pre) > 0
+    batches = defaultdict(list)
+    for row in post:
+        batches[row["batch_id"]].append(row["node"])
+    same_node_pairs = sum(
+        sum(math.comb(count, 2) for count in Counter(destinations).values())
+        for destinations in batches.values())
+    all_pairs = sum(math.comb(len(destinations), 2)
+                    for destinations in batches.values())
+    assert all_pairs > 0
     return {
         "jain_effective_post": jain(post, effective),
         "jain_nominal_post": jain(post, CAPACITY),
         "jain_effective_post_multi": jain(multi, effective),
         "jain_nominal_pre": jain(pre, CAPACITY),
         "multi_tasks_post": len(multi),
+        "same_node_pair_pct_post": 100 * same_node_pairs / all_pairs,
         "target_request_pct_post": 100 * sum(r["node"] == node for r in post) / len(post),
         "server_mean_post_ms": mean_field(post, "server_latency_ms"),
         "server_p99_post_ms": percentile(
@@ -107,6 +117,7 @@ def main():
               "e2e_p99_post_ms", "queue_mean_post_ms",
               "decision_mean_post_ms", "solver_mean_post_ms",
               "target_request_pct_post", "multi_tasks_post",
+              "same_node_pair_pct_post",
               "pre_arrival_post_decision"]
     lines = [
         "# Ablación de la interacción entre tareas del QUBO",
@@ -172,6 +183,10 @@ def main():
             f"{result['arms']['joint']['jain_effective_post_multi']['mean']:.4f} "
             f"frente a "
             f"{result['arms']['independent']['jain_effective_post_multi']['mean']:.4f}.",
+            f"Pares del mismo sub-lote enviados al mismo nodo: "
+            f"{result['arms']['joint']['same_node_pair_pct_post']['mean']:.1f} % "
+            f"frente a "
+            f"{result['arms']['independent']['same_node_pair_pct_post']['mean']:.1f} %.",
             "",
         ]
     lines += [
@@ -184,10 +199,12 @@ def main():
         "término de interacción dentro de esta implementación, no a toda",
         "formulación QUBO ni al recocido cuántico.",
     ]
-    (folder / "report.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8")
-    (folder / "report.md").write_text(
-        "\n".join(lines) + "\n", encoding="utf-8")
+    with (folder / "report.json").open(
+            "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(report, indent=2))
+    with (folder / "report.md").open(
+            "w", encoding="utf-8", newline="\n") as handle:
+        handle.write("\n".join(lines) + "\n")
     print("\n".join(lines[:25]))
 
 

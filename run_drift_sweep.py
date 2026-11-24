@@ -120,8 +120,8 @@ def main():
         save_manifest(manifest_path, manifest)
 
     compose = ["docker", "compose", "-f", str(ROOT / "docker-compose.timing.yml"),
-               "-p", "lb_thesis_timing"]
-    subprocess.run([*compose, "up", "-d", "--no-build", "--pull", "never"],
+               "-p", "lb_thesis2"]
+    subprocess.run([*compose, "up", "-d", "--build"],
                    cwd=ROOT, check=True)
     try:
         for entry in manifest["runs"]:

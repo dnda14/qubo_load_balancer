@@ -48,7 +48,7 @@ def summarize(manifest_path):
         path = manifest_path.parent / run["csv"]
         metadata = json.loads((manifest_path.parent / run["metadata"]).read_text(encoding="utf-8"))
         drift = metadata["concept_drift"]
-        if (drift["container"] != f"lb_thesis_timing-{fault_node}-1"
+        if (drift["container"] != f"lb_thesis2-{fault_node}-1"
                 or drift["cpu_before"] != CAPACITY[fault_node]
                 or drift["cpu_after"] != fault_after_cpus
                 or drift["trigger_pct_of_experiment"] != run["fraction"]):

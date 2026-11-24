@@ -17,7 +17,7 @@ import os
 # Patrón de nombre de contenedor generado por Docker Compose V2.
 # Coincide con el nombre del directorio del proyecto ('lb_thesis') + servicio + índice.
 # Si tu directorio se llama diferente, ajusta este prefijo.
-COMPOSE_PROJECT = os.environ.get("LB_COMPOSE_PROJECT", "lb_thesis_timing")
+COMPOSE_PROJECT = os.environ.get("LB_COMPOSE_PROJECT", "lb_thesis2")
 
 
 def _container_name(node_id: str) -> str:

@@ -1,7 +1,7 @@
 import os
 
 
-PORT_OFFSET = int(os.environ.get("LB_PORT_OFFSET", "10000"))
+PORT_OFFSET = int(os.environ.get("LB_PORT_OFFSET", "20000"))
 
 LOCAL_NODES = [
     {"id": "node-a", "url": f"http://127.0.0.1:{5001 + PORT_OFFSET}", "speed": 1.0},

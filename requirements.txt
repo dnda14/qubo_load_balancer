@@ -5,3 +5,6 @@ catboost==1.2.7
 scipy==1.13.1
 statsmodels==0.14.2
 matplotlib==3.9.0
+dimod==0.12.22
+xgboost==3.2.0
+lightgbm==4.7.0

@@ -1,3 +1,7 @@
+# lb_thesis2
+
+Proyecto Git independiente para la nueva etapa experimental. La base reproducible y las diferencias de entorno están en [EXPERIMENT_BASE.md](EXPERIMENT_BASE.md). El texto heredado a continuación describe el proyecto histórico.
+
 # Balanceador de Carga Predictivo
 
 Este repositorio contiene la implementación, el banco de pruebas experimental y los análisis estadísticos del balanceador de carga predictivo desarrollado como trabajo de investigación de tesis. El proyecto aborda y soluciona el problema de saturación causado por el **Efecto Manada** (*Herd Effect*) y la degradación por fluctuaciones de hardware (**Concept Drift**) en clústeres heterogéneos de servidores web.

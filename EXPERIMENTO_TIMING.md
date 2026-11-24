@@ -17,14 +17,14 @@ Las tasas de prueba son 14.5, 21.75 y 29 peticiones/s (1×, 1.5×, 2×). Con ven
 Desde este worktree, ejecutar el entorno Python del proyecto y:
 
 ```text
-docker compose -f docker-compose.timing.yml -p lb_thesis_timing up -d --no-build --pull never
+docker compose -f docker-compose.timing.yml -p lb_thesis2 up -d --build
 python run_dynamic_experiment.py --reps 5 --n 400 --rate 14.5 --strategies rr wrr argmin qubo_batch
 python run_dynamic_experiment.py --reps 5 --n 400 --rate 21.75 --strategies rr wrr argmin qubo_batch
 python run_dynamic_experiment.py --reps 5 --n 400 --rate 29 --strategies rr wrr argmin qubo_batch
 python analysis/timing_rate_report.py results/dynamic_experiment_<corrida_14.5>.csv results/dynamic_experiment_<corrida_21.75>.csv results/dynamic_experiment_<corrida_29>.csv --out results/timing_rate_report.md
 ```
 
-Este compose usa puertos 15001–15003 y 16004–16005 y nombres `lb_thesis_timing-*`. `common/config.py` y `common/docker_workers.py` apuntan a esos recursos por defecto en esta rama. Los archivos de modelos históricos deben estar en `data/` (excluido de Git).
+Este compose usa puertos 25001–25003 y 26004–26005 y nombres `lb_thesis2-*`. `common/config.py` y `common/docker_workers.py` apuntan a esos recursos por defecto en esta rama. Los archivos de modelos históricos deben estar en `data/` (excluido de Git).
 
 ## Interpretación de los tiempos
 

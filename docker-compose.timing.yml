@@ -8,7 +8,8 @@
 
 services:
   node-a:
-    image: lb_thesis-node-a:latest
+    build: ./worker
+    image: lb_thesis2-worker:latest
     volumes:
       - ./worker/app.py:/app/app.py:ro
     environment:
@@ -17,7 +18,7 @@ services:
       - STATS_LATENCY_MS=25
       - CYCLES_PER_UNIT=10
     ports:
-      - "15001:5000"
+      - "25001:5000"
     cpus: 1.0
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health', timeout=2)"]
@@ -27,7 +28,8 @@ services:
       start_period: 5s
 
   node-b:
-    image: lb_thesis-node-a:latest
+    build: ./worker
+    image: lb_thesis2-worker:latest
     volumes:
       - ./worker/app.py:/app/app.py:ro
     environment:
@@ -36,7 +38,7 @@ services:
       - STATS_LATENCY_MS=25
       - CYCLES_PER_UNIT=10
     ports:
-      - "15002:5000"
+      - "25002:5000"
     cpus: 0.7
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health', timeout=2)"]
@@ -46,7 +48,8 @@ services:
       start_period: 5s
 
   node-c:
-    image: lb_thesis-node-a:latest
+    build: ./worker
+    image: lb_thesis2-worker:latest
     volumes:
       - ./worker/app.py:/app/app.py:ro
     environment:
@@ -55,7 +58,7 @@ services:
       - STATS_LATENCY_MS=25
       - CYCLES_PER_UNIT=10
     ports:
-      - "15003:5000"
+      - "25003:5000"
     cpus: 0.45
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health', timeout=2)"]
@@ -65,7 +68,8 @@ services:
       start_period: 5s
 
   node-d:
-    image: lb_thesis-node-a:latest
+    build: ./worker
+    image: lb_thesis2-worker:latest
     volumes:
       - ./worker/app.py:/app/app.py:ro
     environment:
@@ -74,7 +78,7 @@ services:
       - STATS_LATENCY_MS=25
       - CYCLES_PER_UNIT=10
     ports:
-      - "16004:5000"
+      - "26004:5000"
     cpus: 0.5
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health', timeout=2)"]
@@ -84,7 +88,8 @@ services:
       start_period: 5s
 
   node-e:
-    image: lb_thesis-node-a:latest
+    build: ./worker
+    image: lb_thesis2-worker:latest
     volumes:
       - ./worker/app.py:/app/app.py:ro
     environment:
@@ -93,7 +98,7 @@ services:
       - STATS_LATENCY_MS=25
       - CYCLES_PER_UNIT=10
     ports:
-      - "16005:5000"
+      - "26005:5000"
     cpus: 0.4
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health', timeout=2)"]
@@ -104,5 +109,5 @@ services:
 
 networks:
   default:
-    name: lb_thesis_timing_net
+    name: lb_thesis2_timing_net
 

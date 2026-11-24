@@ -1,7 +1,7 @@
 # Ablación de la interacción QUBO entre tareas
 
 Esta prueba usa la rama thesis-qubo-ablation del entorno instrumentado
-lb_thesis_timing. Compara dos variantes de MLQuboBatch:
+lb_thesis2. Compara dos variantes de MLQuboBatch:
 
 - joint: formulación histórica con coeficientes $2W_{i,j}W_{k,j}$
   para tareas distintas enviadas al mismo nodo.
@@ -27,7 +27,7 @@ un manifiesto y puede reanudarse después de una interrupción.
 En el entorno Windows usado para la tesis:
 
 ~~~text
-docker compose -f docker-compose.timing.yml -p lb_thesis_timing up -d --no-build --pull never
+docker compose -f docker-compose.timing.yml -p lb_thesis2 up -d --build
 python analysis/check_pairwise_ablation.py
 python run_qubo_ablation.py
 python run_qubo_ablation.py --execute

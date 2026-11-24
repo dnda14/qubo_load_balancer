@@ -8,7 +8,7 @@ Cada ejecución guarda CSV y metadatos propios. Si Docker falla, se conservan lo
 
 ## Comandos
 
-Desde el worktree `lb_thesis_timing`, con el mismo entorno Python del proyecto:
+Desde el worktree `lb_thesis2`, con el mismo entorno Python del proyecto:
 
 ```text
 python run_drift_sweep.py

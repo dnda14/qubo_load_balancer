@@ -8,6 +8,28 @@ cinco nodos heterogéneos y recocido `dimod.SimulatedAnnealingSampler`.
 `--qubo-interaction joint` es el valor predeterminado; `independent` existe
 solo para la ablación. El límite por sublote es de 8 tareas.
 
+## Perfil vigente para los próximos experimentos
+
+Desde el 24 de noviembre de 2026, las capacidades nominales y cuotas Docker
+siguen el orden A=1,00, B=0,80, C=0,65, D=0,50 y E=0,40 CPU. WRR usa los
+pesos 100:80:65:50:40. La suma de cuotas pasó de 3,05 a 3,35 CPU; se mantiene
+la misma generación de tareas, ventana de 50 ms y tasa por defecto de 14,5
+peticiones/s. Las comparaciones con resultados anteriores deben tratarse como
+**escenarios distintos**, porque cambió la capacidad agregada del clúster.
+
+Los modelos CatBoost, XGBoost y LightGBM de `data/` se reentrenaron con 1500
+tareas en condiciones normales y 750 durante la degradación de A a 0,40 CPU.
+Se obtuvieron 2250 observaciones válidas. La validación de CatBoost dio
+R²=0,669 y RMSE=64,10 ms; estas cifras describen el nuevo conjunto de datos
+y no son una comparación pareada con el modelo antiguo. El archivo
+`data/model.cbm` se conserva como artefacto histórico y no se carga en los
+experimentos dinámicos.
+
+[HETEROGENEITY_REPORT.md](HETEROGENEITY_REPORT.md) conserva la verificación
+anterior, mientras que [HETEROGENEITY_REPORT_CURRENT.md](HETEROGENEITY_REPORT_CURRENT.md)
+describe una comprobación preliminar de
+las cinco cuotas nuevas. Los resultados antiguos siguen en el historial Git.
+
 ## Qué se copió
 
 - Código y archivos Docker del commit limpio `613fac1`, conservando su

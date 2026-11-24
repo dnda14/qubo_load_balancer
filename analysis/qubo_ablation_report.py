@@ -8,7 +8,7 @@ import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
 
-CAPACITY = {"node-a": 1.0, "node-b": 0.7, "node-c": 0.45,
+CAPACITY = {"node-a": 1.0, "node-b": 0.8, "node-c": 0.65,
             "node-d": 0.5, "node-e": 0.4}
 AFTER = {"node-a": 0.4, "node-d": 0.2, "node-e": 0.16}
 ARMS = ("joint", "independent")

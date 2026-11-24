@@ -15,7 +15,7 @@ from pathlib import Path
 FRACTIONS = (0.25, 0.45, 0.65)
 STRATEGIES = ("rr", "wrr", "argmin", "qubo_batch")
 ROOT = Path(__file__).resolve().parent
-NOMINAL_CPU = {"node-a": 1.0, "node-b": 0.7, "node-c": 0.45,
+NOMINAL_CPU = {"node-a": 1.0, "node-b": 0.8, "node-c": 0.65,
                "node-d": 0.5, "node-e": 0.4}
 
 

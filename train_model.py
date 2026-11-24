@@ -32,7 +32,8 @@ import lightgbm as lgb
 sys.path.insert(0, os.path.dirname(__file__))
 from common.config import LOCAL_NODES, NODE_SPEED
 from common.local_workers import start_local_workers, stop_local_workers
-from common.docker_workers import ensure_docker_nodes, noop_teardown, restart_node_containers
+from common.docker_workers import (COMPOSE_PROJECT, ensure_docker_nodes,
+                                   noop_teardown, restart_node_containers)
 from common.stats_poller import StatsPoller
 from loadgen.generator import generate_task_sizes
 from balancers.strategies import build_features
@@ -106,27 +107,30 @@ def collect_training_data(n_samples=600, arrival_rate=11.0, seed=42, mode="local
             n_degraded = n_samples // 2  # mitad de muestras en condiciones degradadas
             print(f"  Fase 2: Recolectando {n_degraded} muestras con node-a degradado (0.4 CPUs)...")
 
-            # Degradar node-a
-            subprocess.run(
-                ["docker", "update", "--cpus", "0.4", "lb_thesis-node-a-1"],
-                check=True, capture_output=True,
-            )
+            fault_container = f"{COMPOSE_PROJECT}-node-a-1"
+            degraded = False
+            try:
+                subprocess.run(
+                    ["docker", "update", "--cpus", "0.4", fault_container],
+                    check=True, capture_output=True,
+                )
+                degraded = True
 
-            # Esperar un momento para que el cambio surta efecto en las métricas
-            time.sleep(2)
-
-            rows_degraded = _run_collection_batch(
-                n_degraded, arrival_rate, seed + 1000, poller, assign_probs
-            )
-            all_rows.extend(rows_degraded)
-            print(f"  Fase 2 completada: {len(rows_degraded)} muestras.")
-
-            # Restaurar node-a
-            subprocess.run(
-                ["docker", "update", "--cpus", "1.0", "lb_thesis-node-a-1"],
-                check=True, capture_output=True,
-            )
-            print("  node-a restaurado a 1.0 CPUs.")
+                # Esperar a que el cambio aparezca en la telemetría.
+                time.sleep(2)
+                rows_degraded = _run_collection_batch(
+                    n_degraded, arrival_rate, seed + 1000, poller, assign_probs
+                )
+                all_rows.extend(rows_degraded)
+                print(f"  Fase 2 completada: {len(rows_degraded)} muestras.")
+            finally:
+                if degraded:
+                    subprocess.run(
+                        ["docker", "update", "--cpus",
+                         str(NODE_SPEED["node-a"]), fault_container],
+                        check=True, capture_output=True,
+                    )
+                    print(f"  node-a restaurado a {NODE_SPEED['node-a']} CPUs.")
         else:
             print("  (Fase 2 omitida: solo disponible en modo Docker)")
     finally:

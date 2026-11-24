@@ -95,8 +95,8 @@ def cohens_d(a, b):
 # Velocidades de los nodos (capacidad relativa)
 NODE_CAPACITY = {
     "node-a": 1.0,
-    "node-b": 0.7,
-    "node-c": 0.45,
+    "node-b": 0.8,
+    "node-c": 0.65,
     "node-d": 0.5,
     "node-e": 0.4,
 }

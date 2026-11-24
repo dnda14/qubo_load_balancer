@@ -15,7 +15,7 @@ STAGES = ("queue_before_decision_ms", "decision_wall_ms",
           "dispatch_after_decision_ms", "http_ms")
 STRATEGIES = ("Round Robin", "Weighted Round Robin", "ML-Argmin",
               "ml_qubo_batch_catboost")
-CAPACITY_NOMINAL = {"node-a": 1.0, "node-b": 0.7, "node-c": 0.45,
+CAPACITY_NOMINAL = {"node-a": 1.0, "node-b": 0.8, "node-c": 0.65,
                     "node-d": 0.5, "node-e": 0.4}
 
 

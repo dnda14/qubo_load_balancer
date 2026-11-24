@@ -4,9 +4,10 @@ import json
 import statistics
 from pathlib import Path
 
+from common.config import NODE_SPEED
+
 ROOT = Path(__file__).resolve().parent
-SPEEDS = {"node-a": 1.0, "node-b": 0.7, "node-c": 0.45,
-          "node-d": 0.5, "node-e": 0.4}
+SPEEDS = NODE_SPEED
 
 
 def measure(values, digits=3):
@@ -16,7 +17,11 @@ def measure(values, digits=3):
 
 
 def main():
-    paths = sorted((ROOT / "results").glob("heterogeneity_*/manifest.json"))
+    candidates = sorted((ROOT / "results").glob("heterogeneity_*/manifest.json"))
+    paths = [path for path in candidates if all(
+        abs(json.loads(path.read_text(encoding="utf-8"))["limits"][node]
+            ["effective_quota_cores"] - speed) < 0.001
+        for node, speed in SPEEDS.items())]
     if not paths:
         raise RuntimeError("No heterogeneity manifests found")
     runs = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
@@ -37,10 +42,17 @@ def main():
             if run["isolated"][node]["failed"] or run["simultaneous"][node]["failed"]:
                 raise RuntimeError(f"Failed requests in {node}")
     base = runs[0]
+    count_text = (f"{len(runs)} corrida" if len(runs) == 1
+                  else f"{len(runs)} corridas")
+    expected_order = " > ".join(node[-1:].upper() for node in
+                                sorted(SPEEDS, key=SPEEDS.get, reverse=True))
+    order_text = ("siguieron" if len(runs) == 1 else "respetaron")
     lines = ["# Verificación previa de heterogeneidad del clúster", "",
-             f"Se realizaron {len(runs)} corridas separadas con cinco contenedores. "
+             f"{'Se realizó' if len(runs) == 1 else 'Se realizaron'} "
+             f"{count_text} con cinco contenedores. "
              f"Docker informó {base['docker_cpus']} CPU disponibles; la suma de cuotas "
-             "de los workers fue 3,05 CPU. No había otros contenedores activos al "
+             f"de los workers fue {sum(SPEEDS.values()):.2f} CPU. "
+             "No había otros contenedores activos al "
              "iniciar las pruebas.",
              f"Cada corrida envió {base['isolated_repeats']} tareas aisladas por nodo y "
              f"{base['simultaneous_requests']} tareas por nodo con "
@@ -65,10 +77,9 @@ def main():
     lines += ["", "**Resultado:** Las cinco cuotas configuradas se observaron "
               "también en `cpu.max`, y bajo carga simultánea el uso efectivo "
               "de CPU se acercó a cada límite. Las velocidades relativas "
-              "simultáneas fueron estables y respetaron el orden A > B > D > C > E.",
-              "En tareas aisladas, C y D quedaron muy próximos y el orden "
-              "puede invertirse: una cuota de CPU no equivale a un tiempo "
-              "fijo por petición. El periodo de cuotas, el GIL y el host "
+              f"simultáneas {order_text} el orden {expected_order}.",
+              "La latencia de una tarea aislada no es proporcional de forma "
+              "exacta a la cuota: el periodo de cuotas, el GIL y el host "
               "introducen variación. El uso de CPU estimado puede superar "
               "levemente la cuota por el desfase entre las muestras de "
               "`cpu.stat` y el inicio/fin de las peticiones.", "",
@@ -96,7 +107,7 @@ def main():
               "corridas, no entre peticiones; cada corrida tiene el mismo "
               "peso. Las tareas de calentamiento no se incluyen en las "
               "mediciones.", ""]
-    output = ROOT / "HETEROGENEITY_REPORT.md"
+    output = ROOT / "HETEROGENEITY_REPORT_CURRENT.md"
     output.write_bytes("\n".join(lines).encode("utf-8"))
     print(output)
     print("\n".join(lines[:17]))

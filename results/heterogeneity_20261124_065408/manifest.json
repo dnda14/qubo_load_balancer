@@ -1,0 +1,150 @@
+{
+  "source_commit": "b1cbc9a57cf0b20e313d8716b8d679518da27106",
+  "task_size": 400000,
+  "isolated_repeats": 8,
+  "simultaneous_requests": 20,
+  "threads_per_node": 4,
+  "seed": 20261124,
+  "docker_cpus": 16,
+  "limits": {
+    "node-a": {
+      "docker_nanocpus": 1000000000,
+      "cgroup_cpu_max": "100000 100000",
+      "effective_quota_cores": 1.0
+    },
+    "node-b": {
+      "docker_nanocpus": 700000000,
+      "cgroup_cpu_max": "70000 100000",
+      "effective_quota_cores": 0.7
+    },
+    "node-c": {
+      "docker_nanocpus": 450000000,
+      "cgroup_cpu_max": "45000 100000",
+      "effective_quota_cores": 0.45
+    },
+    "node-d": {
+      "docker_nanocpus": 500000000,
+      "cgroup_cpu_max": "50000 100000",
+      "effective_quota_cores": 0.5
+    },
+    "node-e": {
+      "docker_nanocpus": 400000000,
+      "cgroup_cpu_max": "40000 100000",
+      "effective_quota_cores": 0.4
+    }
+  },
+  "isolated": {
+    "node-a": {
+      "successful": 8,
+      "failed": 0,
+      "server_p50_ms": 172.6222038269043,
+      "server_p95_ms": 188.11839818954468,
+      "throughput_req_s": 5.162115594922001,
+      "elapsed_s": 1.5497522000223398,
+      "cpu_cores_used": 1.0933606030535556,
+      "nr_throttled": 0,
+      "throttled_s": 0.0
+    },
+    "node-b": {
+      "successful": 8,
+      "failed": 0,
+      "server_p50_ms": 268.6491012573242,
+      "server_p95_ms": 325.0942587852478,
+      "throughput_req_s": 3.3130331367450494,
+      "elapsed_s": 2.414705700124614,
+      "cpu_cores_used": 0.8375144846411859,
+      "nr_throttled": 22,
+      "throttled_s": 0.730557
+    },
+    "node-c": {
+      "successful": 8,
+      "failed": 0,
+      "server_p50_ms": 322.01695442199707,
+      "server_p95_ms": 383.6110472679138,
+      "throughput_req_s": 2.917072018148591,
+      "elapsed_s": 2.7424759999848902,
+      "cpu_cores_used": 0.6358866950921751,
+      "nr_throttled": 29,
+      "throttled_s": 1.396804
+    },
+    "node-d": {
+      "successful": 8,
+      "failed": 0,
+      "server_p50_ms": 323.3318328857422,
+      "server_p95_ms": 394.28523778915405,
+      "throughput_req_s": 2.810278354264052,
+      "elapsed_s": 2.8466930999420583,
+      "cpu_cores_used": 0.6324974055112046,
+      "nr_throttled": 29,
+      "throttled_s": 1.336734
+    },
+    "node-e": {
+      "successful": 8,
+      "failed": 0,
+      "server_p50_ms": 440.17696380615234,
+      "server_p95_ms": 540.0730729103088,
+      "throughput_req_s": 2.112419702380841,
+      "elapsed_s": 3.7871261998661794,
+      "cpu_cores_used": 0.5271017902890421,
+      "nr_throttled": 38,
+      "throttled_s": 2.491632
+    }
+  },
+  "simultaneous": {
+    "node-a": {
+      "successful": 20,
+      "failed": 0,
+      "server_p50_ms": 645.0893878936768,
+      "server_p95_ms": 866.9824361801147,
+      "throughput_req_s": 4.845654751158265,
+      "elapsed_s": 4.127409200009424,
+      "cpu_cores_used": 1.0242039970232046,
+      "nr_throttled": 34,
+      "throttled_s": 0.304814
+    },
+    "node-b": {
+      "successful": 20,
+      "failed": 0,
+      "server_p50_ms": 1064.647912979126,
+      "server_p95_ms": 1197.1134424209595,
+      "throughput_req_s": 3.2231480303046096,
+      "elapsed_s": 6.205113700008951,
+      "cpu_cores_used": 0.7197218642413528,
+      "nr_throttled": 61,
+      "throttled_s": 3.411589
+    },
+    "node-c": {
+      "successful": 20,
+      "failed": 0,
+      "server_p50_ms": 1578.5795450210571,
+      "server_p95_ms": 2008.397197723389,
+      "throughput_req_s": 2.0890209540154028,
+      "elapsed_s": 9.573862799967173,
+      "cpu_cores_used": 0.46326797162950856,
+      "nr_throttled": 97,
+      "throttled_s": 8.302611
+    },
+    "node-d": {
+      "successful": 20,
+      "failed": 0,
+      "server_p50_ms": 1312.9488229751587,
+      "server_p95_ms": 1903.809368610382,
+      "throughput_req_s": 2.3202933927379754,
+      "elapsed_s": 8.619599600031506,
+      "cpu_cores_used": 0.5143422207202982,
+      "nr_throttled": 87,
+      "throttled_s": 7.945931
+    },
+    "node-e": {
+      "successful": 20,
+      "failed": 0,
+      "server_p50_ms": 1912.8586053848267,
+      "server_p95_ms": 2504.339063167572,
+      "throughput_req_s": 1.726268741931231,
+      "elapsed_s": 11.585681599972304,
+      "cpu_cores_used": 0.4037799554245633,
+      "nr_throttled": 116,
+      "throttled_s": 10.991245
+    }
+  }
+}

@@ -1,0 +1,3232 @@
+{
+  "source_csv": "results/dynamic_experiment_20261125_080308.csv",
+  "source_qubo": "results/qubo_quality_20261125_080308.json",
+  "multi_batches": 125,
+  "one_hot_valid_batches": 125,
+  "mean_absolute_gap": 1921.0488355665832,
+  "median_absolute_gap": 1618.5282752229832,
+  "mean_relative_gap_pct": 232.24180334916727,
+  "mean_solver_ms": 1.7916143998736516,
+  "node_c_assignments_in_multi_batches": {
+    "pre": {
+      "tasks": 169,
+      "exact": 32,
+      "dispatched": 20
+    },
+    "post": {
+      "tasks": 192,
+      "exact": 5,
+      "dispatched": 38
+    }
+  },
+  "batches": [
+    {
+      "batch_id": 2,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        2
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        3
+      ],
+      "exact_objective": 860.9433640085626,
+      "dispatched_objective": 3785.452073630877,
+      "absolute_gap": 2924.508709622314,
+      "relative_gap_pct": 339.68653826492914,
+      "solver_ms": 2.5541999930283055
+    },
+    {
+      "batch_id": 3,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 453.1462317191763,
+      "dispatched_objective": 951.3534669633955,
+      "absolute_gap": 498.2072352442192,
+      "relative_gap_pct": 109.94403139006309,
+      "solver_ms": 2.1188999962760136
+    },
+    {
+      "batch_id": 4,
+      "num_tasks": 4,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        4,
+        1,
+        1
+      ],
+      "exact_objective": 1225.69308298931,
+      "dispatched_objective": 2385.5600071272347,
+      "absolute_gap": 1159.8669241379248,
+      "relative_gap_pct": 94.62947455892926,
+      "solver_ms": 2.7354000048944727
+    },
+    {
+      "batch_id": 6,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 744.2832057017367,
+      "dispatched_objective": 1815.761325032683,
+      "absolute_gap": 1071.4781193309464,
+      "relative_gap_pct": 143.96107706349744,
+      "solver_ms": 1.4890000020386651
+    },
+    {
+      "batch_id": 7,
+      "num_tasks": 5,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        2,
+        3,
+        0
+      ],
+      "dispatched_assignment": [
+        0,
+        3,
+        4,
+        2,
+        0
+      ],
+      "exact_objective": 2181.3570820204914,
+      "dispatched_objective": 3609.7687054816633,
+      "absolute_gap": 1428.411623461172,
+      "relative_gap_pct": 65.48270502040407,
+      "solver_ms": 3.62920000043232
+    },
+    {
+      "batch_id": 8,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        2
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        2
+      ],
+      "exact_objective": 912.6695917048492,
+      "dispatched_objective": 2701.780105910264,
+      "absolute_gap": 1789.1105142054148,
+      "relative_gap_pct": 196.03047263395626,
+      "solver_ms": 1.97870000556577
+    },
+    {
+      "batch_id": 9,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4
+      ],
+      "exact_objective": 602.4679114725441,
+      "dispatched_objective": 4813.511391973123,
+      "absolute_gap": 4211.043480500579,
+      "relative_gap_pct": 698.9656046922072,
+      "solver_ms": 1.0267000034218654
+    },
+    {
+      "batch_id": 10,
+      "num_tasks": 5,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        2,
+        2,
+        0
+      ],
+      "exact_objective": 1863.5156460423023,
+      "dispatched_objective": 3473.354834580794,
+      "absolute_gap": 1609.8391885384917,
+      "relative_gap_pct": 86.38721075175496,
+      "solver_ms": 2.6710000092862174
+    },
+    {
+      "batch_id": 11,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 985.4329340606928,
+      "dispatched_objective": 1331.3285530228168,
+      "absolute_gap": 345.895618962124,
+      "relative_gap_pct": 35.100878710922025,
+      "solver_ms": 1.2565000070026144
+    },
+    {
+      "batch_id": 12,
+      "num_tasks": 4,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        3,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        2,
+        1
+      ],
+      "exact_objective": 1486.3103659646586,
+      "dispatched_objective": 3099.4941677749157,
+      "absolute_gap": 1613.1838018102571,
+      "relative_gap_pct": 108.53613341808688,
+      "solver_ms": 2.0841000077780336
+    },
+    {
+      "batch_id": 13,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        3
+      ],
+      "dispatched_assignment": [
+        0,
+        1,
+        3
+      ],
+      "exact_objective": 1325.0476881014183,
+      "dispatched_objective": 1325.0476881014183,
+      "absolute_gap": 0.0,
+      "relative_gap_pct": 0.0,
+      "solver_ms": 1.82679999852553
+    },
+    {
+      "batch_id": 14,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        3
+      ],
+      "exact_objective": 732.6549860937521,
+      "dispatched_objective": 2042.270463179564,
+      "absolute_gap": 1309.615477085812,
+      "relative_gap_pct": 178.74927516267948,
+      "solver_ms": 1.1598999990383163
+    },
+    {
+      "batch_id": 15,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4
+      ],
+      "exact_objective": 692.9186694999225,
+      "dispatched_objective": 5077.828606459312,
+      "absolute_gap": 4384.90993695939,
+      "relative_gap_pct": 632.8174041152574,
+      "solver_ms": 1.676600004429929
+    },
+    {
+      "batch_id": 16,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3
+      ],
+      "exact_objective": 964.0352657488547,
+      "dispatched_objective": 2610.2868414856493,
+      "absolute_gap": 1646.2515757367946,
+      "relative_gap_pct": 170.76673792197838,
+      "solver_ms": 1.9401999888941646
+    },
+    {
+      "batch_id": 17,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        3,
+        3
+      ],
+      "exact_objective": 1162.4568411447108,
+      "dispatched_objective": 5412.562212269753,
+      "absolute_gap": 4250.105371125042,
+      "relative_gap_pct": 365.61403578130427,
+      "solver_ms": 2.6620999997248873
+    },
+    {
+      "batch_id": 18,
+      "num_tasks": 5,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        2,
+        0,
+        1
+      ],
+      "exact_objective": 2353.526197824627,
+      "dispatched_objective": 4293.136624561623,
+      "absolute_gap": 1939.6104267369956,
+      "relative_gap_pct": 82.41295246807894,
+      "solver_ms": 1.9909000111510977
+    },
+    {
+      "batch_id": 20,
+      "num_tasks": 4,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        1,
+        0
+      ],
+      "exact_objective": 1772.3754346454516,
+      "dispatched_objective": 2811.092100812122,
+      "absolute_gap": 1038.7166661666706,
+      "relative_gap_pct": 58.605905152056955,
+      "solver_ms": 2.041799991275184
+    },
+    {
+      "batch_id": 21,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        2,
+        3
+      ],
+      "exact_objective": 1104.106491054874,
+      "dispatched_objective": 2189.315391022712,
+      "absolute_gap": 1085.208899967838,
+      "relative_gap_pct": 98.28842677403509,
+      "solver_ms": 1.22969999210909
+    },
+    {
+      "batch_id": 26,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 570.4090055092238,
+      "dispatched_objective": 2101.5058929558145,
+      "absolute_gap": 1531.0968874465907,
+      "relative_gap_pct": 268.42088267518284,
+      "solver_ms": 1.2167999957455322
+    },
+    {
+      "batch_id": 27,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        1,
+        4
+      ],
+      "exact_objective": 983.0889010507381,
+      "dispatched_objective": 1775.2234489328694,
+      "absolute_gap": 792.1345478821313,
+      "relative_gap_pct": 80.57608493346713,
+      "solver_ms": 1.7846000118879601
+    },
+    {
+      "batch_id": 30,
+      "num_tasks": 4,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        3,
+        0
+      ],
+      "exact_objective": 1436.9506027700845,
+      "dispatched_objective": 3322.464266914176,
+      "absolute_gap": 1885.5136641440913,
+      "relative_gap_pct": 131.21631742311033,
+      "solver_ms": 1.8901000003097579
+    },
+    {
+      "batch_id": 31,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        0,
+        4
+      ],
+      "exact_objective": 460.6563740260899,
+      "dispatched_objective": 2181.1982965706848,
+      "absolute_gap": 1720.5419225445949,
+      "relative_gap_pct": 373.4979085402061,
+      "solver_ms": 1.3707000034628436
+    },
+    {
+      "batch_id": 32,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 535.1079205705319,
+      "dispatched_objective": 824.5595734904055,
+      "absolute_gap": 289.4516529198736,
+      "relative_gap_pct": 54.09220117901831,
+      "solver_ms": 0.7850000110920519
+    },
+    {
+      "batch_id": 33,
+      "num_tasks": 6,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1,
+        0,
+        4,
+        1,
+        3
+      ],
+      "exact_objective": 2482.0013324487954,
+      "dispatched_objective": 5928.668898811564,
+      "absolute_gap": 3446.6675663627684,
+      "relative_gap_pct": 138.86646720540688,
+      "solver_ms": 3.2147000019904226
+    },
+    {
+      "batch_id": 34,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        4,
+        4
+      ],
+      "exact_objective": 976.7770586931147,
+      "dispatched_objective": 5996.057980780024,
+      "absolute_gap": 5019.280922086909,
+      "relative_gap_pct": 513.8614668942461,
+      "solver_ms": 1.9105000101262704
+    },
+    {
+      "batch_id": 35,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 641.6034187036566,
+      "dispatched_objective": 1529.9198861252517,
+      "absolute_gap": 888.316467421595,
+      "relative_gap_pct": 138.45257701656513,
+      "solver_ms": 1.4310000115074217
+    },
+    {
+      "batch_id": 36,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        1,
+        4
+      ],
+      "exact_objective": 534.9848752522375,
+      "dispatched_objective": 1846.1253346416634,
+      "absolute_gap": 1311.1404593894258,
+      "relative_gap_pct": 245.07991160894824,
+      "solver_ms": 1.8015999958151951
+    },
+    {
+      "batch_id": 37,
+      "num_tasks": 5,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        1,
+        0,
+        2
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "exact_objective": 1729.3999067656696,
+      "dispatched_objective": 6919.32199344039,
+      "absolute_gap": 5189.92208667472,
+      "relative_gap_pct": 300.0995932965518,
+      "solver_ms": 2.490099999704398
+    },
+    {
+      "batch_id": 39,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 506.6500991124194,
+      "dispatched_objective": 1811.896089959424,
+      "absolute_gap": 1305.2459908470046,
+      "relative_gap_pct": 257.6227643364946,
+      "solver_ms": 1.8573999986983836
+    },
+    {
+      "batch_id": 41,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 604.8539609909058,
+      "dispatched_objective": 861.982605349971,
+      "absolute_gap": 257.1286443590652,
+      "relative_gap_pct": 42.51086393446488,
+      "solver_ms": 1.0114000033354387
+    },
+    {
+      "batch_id": 42,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        3
+      ],
+      "exact_objective": 489.7324098160025,
+      "dispatched_objective": 2108.270903892815,
+      "absolute_gap": 1618.5384940768126,
+      "relative_gap_pct": 330.4944622074153,
+      "solver_ms": 1.2814999936381355
+    },
+    {
+      "batch_id": 43,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        2
+      ],
+      "exact_objective": 926.6237497162074,
+      "dispatched_objective": 3551.4293525768444,
+      "absolute_gap": 2624.805602860637,
+      "relative_gap_pct": 283.2655221350115,
+      "solver_ms": 1.7730999970808625
+    },
+    {
+      "batch_id": 44,
+      "num_tasks": 4,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "dispatched_assignment": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "exact_objective": 1418.0836448986083,
+      "dispatched_objective": 2700.357895538211,
+      "absolute_gap": 1282.2742506396025,
+      "relative_gap_pct": 90.42303359554535,
+      "solver_ms": 1.9194999913452193
+    },
+    {
+      "batch_id": 45,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        4,
+        0
+      ],
+      "exact_objective": 729.677458553575,
+      "dispatched_objective": 3306.693093780428,
+      "absolute_gap": 2577.015635226853,
+      "relative_gap_pct": 353.1718850593548,
+      "solver_ms": 1.1655999987851828
+    },
+    {
+      "batch_id": 47,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        2
+      ],
+      "dispatched_assignment": [
+        2,
+        1,
+        3
+      ],
+      "exact_objective": 932.6577665274963,
+      "dispatched_objective": 1537.5821761032566,
+      "absolute_gap": 604.9244095757604,
+      "relative_gap_pct": 64.8602768653325,
+      "solver_ms": 2.1262999944156036
+    },
+    {
+      "batch_id": 48,
+      "num_tasks": 5,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        4,
+        3,
+        0,
+        0
+      ],
+      "exact_objective": 1873.8847672287375,
+      "dispatched_objective": 4277.15189303644,
+      "absolute_gap": 2403.2671258077025,
+      "relative_gap_pct": 128.25052894591067,
+      "solver_ms": 2.6717000000644475
+    },
+    {
+      "batch_id": 49,
+      "num_tasks": 4,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "dispatched_assignment": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "exact_objective": 1480.9301389213651,
+      "dispatched_objective": 2205.447695331648,
+      "absolute_gap": 724.5175564102829,
+      "relative_gap_pct": 48.9231421097274,
+      "solver_ms": 2.164899997296743
+    },
+    {
+      "batch_id": 50,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4
+      ],
+      "exact_objective": 405.3984715952538,
+      "dispatched_objective": 4691.708268486196,
+      "absolute_gap": 4286.309796890942,
+      "relative_gap_pct": 1057.3078334568454,
+      "solver_ms": 2.2107999975560233
+    },
+    {
+      "batch_id": 51,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 418.58141163003165,
+      "dispatched_objective": 1101.797965195612,
+      "absolute_gap": 683.2165535655804,
+      "relative_gap_pct": 163.2219048870354,
+      "solver_ms": 1.9584999972721562
+    },
+    {
+      "batch_id": 53,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        0
+      ],
+      "exact_objective": 405.72591092577204,
+      "dispatched_objective": 741.675766608445,
+      "absolute_gap": 335.94985568267293,
+      "relative_gap_pct": 82.8021693059025,
+      "solver_ms": 1.7194999963976443
+    },
+    {
+      "batch_id": 54,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 523.3424474371132,
+      "dispatched_objective": 1738.3208888156805,
+      "absolute_gap": 1214.9784413785674,
+      "relative_gap_pct": 232.1574424792982,
+      "solver_ms": 1.4254999987315387
+    },
+    {
+      "batch_id": 55,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        2
+      ],
+      "exact_objective": 1532.2666962891817,
+      "dispatched_objective": 4066.39031567052,
+      "absolute_gap": 2534.1236193813384,
+      "relative_gap_pct": 165.38397822770915,
+      "solver_ms": 1.6219000099226832
+    },
+    {
+      "batch_id": 57,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3
+      ],
+      "exact_objective": 748.7703612493351,
+      "dispatched_objective": 1750.361074814573,
+      "absolute_gap": 1001.5907135652378,
+      "relative_gap_pct": 133.76473821614252,
+      "solver_ms": 2.0044999982928857
+    },
+    {
+      "batch_id": 58,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        2,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        1
+      ],
+      "exact_objective": 867.4539410560392,
+      "dispatched_objective": 2384.70058278786,
+      "absolute_gap": 1517.246641731821,
+      "relative_gap_pct": 174.90803487326642,
+      "solver_ms": 1.7531999910715967
+    },
+    {
+      "batch_id": 59,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        2
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 660.3623675289564,
+      "dispatched_objective": 2831.920597585384,
+      "absolute_gap": 2171.5582300564274,
+      "relative_gap_pct": 328.8434254941407,
+      "solver_ms": 1.364399999147281
+    },
+    {
+      "batch_id": 61,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        2
+      ],
+      "dispatched_assignment": [
+        3,
+        3
+      ],
+      "exact_objective": 414.89736306178384,
+      "dispatched_objective": 1775.306413413724,
+      "absolute_gap": 1360.40905035194,
+      "relative_gap_pct": 327.8905029216483,
+      "solver_ms": 1.7054000054486096
+    },
+    {
+      "batch_id": 62,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        4
+      ],
+      "exact_objective": 522.0755169179756,
+      "dispatched_objective": 2287.5834076472092,
+      "absolute_gap": 1765.5078907292336,
+      "relative_gap_pct": 338.1709797754443,
+      "solver_ms": 2.0963999995728955
+    },
+    {
+      "batch_id": 63,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        2,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        3
+      ],
+      "exact_objective": 1202.8650228921324,
+      "dispatched_objective": 7429.174576977268,
+      "absolute_gap": 6226.3095540851355,
+      "relative_gap_pct": 517.6232940180424,
+      "solver_ms": 2.2951999999349937
+    },
+    {
+      "batch_id": 64,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        2,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        3,
+        3
+      ],
+      "exact_objective": 726.7695776154287,
+      "dispatched_objective": 3981.7685544858687,
+      "absolute_gap": 3254.99897687044,
+      "relative_gap_pct": 447.8722111002874,
+      "solver_ms": 2.0059999951627105
+    },
+    {
+      "batch_id": 65,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        2,
+        4,
+        3
+      ],
+      "exact_objective": 1129.470892840065,
+      "dispatched_objective": 5641.057821493596,
+      "absolute_gap": 4511.586928653531,
+      "relative_gap_pct": 399.4425139464288,
+      "solver_ms": 2.5668000016594306
+    },
+    {
+      "batch_id": 66,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        2
+      ],
+      "dispatched_assignment": [
+        3,
+        3
+      ],
+      "exact_objective": 621.4622265859507,
+      "dispatched_objective": 2701.493583035306,
+      "absolute_gap": 2080.0313564493554,
+      "relative_gap_pct": 334.6995629768463,
+      "solver_ms": 1.1018999939551577
+    },
+    {
+      "batch_id": 67,
+      "num_tasks": 4,
+      "phases": [
+        "pre",
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "exact_objective": 1359.4150002645329,
+      "dispatched_objective": 3264.8365684831515,
+      "absolute_gap": 1905.4215682186186,
+      "relative_gap_pct": 140.16481853207716,
+      "solver_ms": 2.357999997911975
+    },
+    {
+      "batch_id": 69,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 526.7099914711434,
+      "dispatched_objective": 2145.1495482155588,
+      "absolute_gap": 1618.4395567444153,
+      "relative_gap_pct": 307.2733730043706,
+      "solver_ms": 1.3878000027034432
+    },
+    {
+      "batch_id": 70,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        2,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        0
+      ],
+      "exact_objective": 697.9674279396422,
+      "dispatched_objective": 2898.969277832657,
+      "absolute_gap": 2201.001849893015,
+      "relative_gap_pct": 315.34449342288644,
+      "solver_ms": 1.698499996564351
+    },
+    {
+      "batch_id": 71,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        2,
+        2
+      ],
+      "exact_objective": 675.4710335601121,
+      "dispatched_objective": 1549.4693068098277,
+      "absolute_gap": 873.9982732497156,
+      "relative_gap_pct": 129.39093311570346,
+      "solver_ms": 1.3397000002441928
+    },
+    {
+      "batch_id": 72,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 557.5541502648266,
+      "dispatched_objective": 1622.061164940009,
+      "absolute_gap": 1064.5070146751823,
+      "relative_gap_pct": 190.92441768562992,
+      "solver_ms": 1.3344000035431236
+    },
+    {
+      "batch_id": 73,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        3
+      ],
+      "exact_objective": 608.9323633788154,
+      "dispatched_objective": 2841.8545598739292,
+      "absolute_gap": 2232.922196495114,
+      "relative_gap_pct": 366.6946168052524,
+      "solver_ms": 1.4112999924691394
+    },
+    {
+      "batch_id": 75,
+      "num_tasks": 3,
+      "phases": [
+        "pre",
+        "pre",
+        "pre"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        0,
+        3
+      ],
+      "exact_objective": 1160.8791577648371,
+      "dispatched_objective": 2637.1494189724326,
+      "absolute_gap": 1476.2702612075955,
+      "relative_gap_pct": 127.16829752116611,
+      "solver_ms": 1.5903000021353364
+    },
+    {
+      "batch_id": 76,
+      "num_tasks": 2,
+      "phases": [
+        "pre",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        0
+      ],
+      "exact_objective": 391.11559246876277,
+      "dispatched_objective": 1561.3085083977785,
+      "absolute_gap": 1170.1929159290157,
+      "relative_gap_pct": 299.1936242026647,
+      "solver_ms": 1.5342999977292493
+    },
+    {
+      "batch_id": 77,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        3,
+        2
+      ],
+      "exact_objective": 1254.8181936852634,
+      "dispatched_objective": 3431.7283346392214,
+      "absolute_gap": 2176.910140953958,
+      "relative_gap_pct": 173.48410725227149,
+      "solver_ms": 2.4693000013940036
+    },
+    {
+      "batch_id": 78,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3,
+        0
+      ],
+      "exact_objective": 1444.4353147409856,
+      "dispatched_objective": 4073.840308402665,
+      "absolute_gap": 2629.4049936616793,
+      "relative_gap_pct": 182.03688090616788,
+      "solver_ms": 3.4020000020973384
+    },
+    {
+      "batch_id": 79,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        0,
+        3,
+        3,
+        2
+      ],
+      "exact_objective": 1311.3612688756548,
+      "dispatched_objective": 4179.598618392833,
+      "absolute_gap": 2868.237349517178,
+      "relative_gap_pct": 218.72213383092895,
+      "solver_ms": 1.5143999917199835
+    },
+    {
+      "batch_id": 80,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        0,
+        3,
+        2
+      ],
+      "exact_objective": 1538.2164833629504,
+      "dispatched_objective": 3818.8726809043437,
+      "absolute_gap": 2280.6561975413933,
+      "relative_gap_pct": 148.26626955363736,
+      "solver_ms": 2.4762999964877963
+    },
+    {
+      "batch_id": 81,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        0
+      ],
+      "exact_objective": 489.31171407038346,
+      "dispatched_objective": 1949.6773534244858,
+      "absolute_gap": 1460.3656393541023,
+      "relative_gap_pct": 298.4530305244319,
+      "solver_ms": 1.043500000378117
+    },
+    {
+      "batch_id": 82,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        2
+      ],
+      "dispatched_assignment": [
+        2,
+        4,
+        2
+      ],
+      "exact_objective": 797.3042333186604,
+      "dispatched_objective": 2825.81165595958,
+      "absolute_gap": 2028.5074226409197,
+      "relative_gap_pct": 254.42075156149102,
+      "solver_ms": 2.42390000494197
+    },
+    {
+      "batch_id": 84,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 571.1447470630519,
+      "dispatched_objective": 974.5982493576594,
+      "absolute_gap": 403.45350229460746,
+      "relative_gap_pct": 70.63944899594217,
+      "solver_ms": 1.2755000061588362
+    },
+    {
+      "batch_id": 85,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4
+      ],
+      "exact_objective": 443.97175737982616,
+      "dispatched_objective": 4321.979749553371,
+      "absolute_gap": 3878.007992173545,
+      "relative_gap_pct": 873.4807851427893,
+      "solver_ms": 1.3938999909441918
+    },
+    {
+      "batch_id": 86,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "exact_objective": 1628.6879096087068,
+      "dispatched_objective": 4562.941312836483,
+      "absolute_gap": 2934.2534032277763,
+      "relative_gap_pct": 180.16056887981273,
+      "solver_ms": 1.5457999979844317
+    },
+    {
+      "batch_id": 87,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 593.4091625679284,
+      "dispatched_objective": 1432.603354766965,
+      "absolute_gap": 839.1941921990365,
+      "relative_gap_pct": 141.41914974273297,
+      "solver_ms": 1.2159000034444034
+    },
+    {
+      "batch_id": 88,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 472.21620702021755,
+      "dispatched_objective": 813.6501074747648,
+      "absolute_gap": 341.43390045454726,
+      "relative_gap_pct": 72.30457052905197,
+      "solver_ms": 0.8826999983284622
+    },
+    {
+      "batch_id": 89,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 585.5858546360396,
+      "dispatched_objective": 1574.0521454643458,
+      "absolute_gap": 988.4662908283062,
+      "relative_gap_pct": 168.79955057020115,
+      "solver_ms": 1.0889000113820657
+    },
+    {
+      "batch_id": 90,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        4
+      ],
+      "exact_objective": 491.52690330473706,
+      "dispatched_objective": 2752.5001633483917,
+      "absolute_gap": 2260.9732600436546,
+      "relative_gap_pct": 459.98972687806173,
+      "solver_ms": 1.2507000064942986
+    },
+    {
+      "batch_id": 91,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 897.6869081193581,
+      "dispatched_objective": 1777.1515452042222,
+      "absolute_gap": 879.4646370848641,
+      "relative_gap_pct": 97.97008613251703,
+      "solver_ms": 0.979200005531311
+    },
+    {
+      "batch_id": 92,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        1
+      ],
+      "dispatched_assignment": [
+        1,
+        2,
+        3
+      ],
+      "exact_objective": 1094.0419821757823,
+      "dispatched_objective": 2036.552139739506,
+      "absolute_gap": 942.5101575637236,
+      "relative_gap_pct": 86.14935924938649,
+      "solver_ms": 1.9941999926231802
+    },
+    {
+      "batch_id": 93,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 454.5773108759895,
+      "dispatched_objective": 1113.683947820915,
+      "absolute_gap": 659.1066369449254,
+      "relative_gap_pct": 144.99329842811542,
+      "solver_ms": 1.6675999941071495
+    },
+    {
+      "batch_id": 95,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        0
+      ],
+      "exact_objective": 639.1080143461004,
+      "dispatched_objective": 2257.6362895690836,
+      "absolute_gap": 1618.5282752229832,
+      "relative_gap_pct": 253.2480017292493,
+      "solver_ms": 1.6699999978300184
+    },
+    {
+      "batch_id": 96,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        3
+      ],
+      "exact_objective": 823.2193792816252,
+      "dispatched_objective": 4508.803857071791,
+      "absolute_gap": 3685.5844777901657,
+      "relative_gap_pct": 447.70380417992067,
+      "solver_ms": 2.421799988951534
+    },
+    {
+      "batch_id": 97,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3
+      ],
+      "exact_objective": 866.4152345038019,
+      "dispatched_objective": 2547.7810716731474,
+      "absolute_gap": 1681.3658371693455,
+      "relative_gap_pct": 194.06004998657113,
+      "solver_ms": 1.4662999892607331
+    },
+    {
+      "batch_id": 99,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4
+      ],
+      "exact_objective": 432.81505947723053,
+      "dispatched_objective": 3814.4780626641586,
+      "absolute_gap": 3381.663003186928,
+      "relative_gap_pct": 781.3182395435642,
+      "solver_ms": 1.4116000093054026
+    },
+    {
+      "batch_id": 100,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        0
+      ],
+      "exact_objective": 705.6371328243986,
+      "dispatched_objective": 2701.976504802704,
+      "absolute_gap": 1996.3393719783053,
+      "relative_gap_pct": 282.91302698140527,
+      "solver_ms": 1.5376999945146963
+    },
+    {
+      "batch_id": 101,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 790.9820955395699,
+      "dispatched_objective": 1343.1714302906767,
+      "absolute_gap": 552.1893347511068,
+      "relative_gap_pct": 69.81059847814,
+      "solver_ms": 0.7661000126972795
+    },
+    {
+      "batch_id": 104,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        2
+      ],
+      "exact_objective": 1230.037589482963,
+      "dispatched_objective": 2931.7157519524917,
+      "absolute_gap": 1701.6781624695286,
+      "relative_gap_pct": 138.3435902300202,
+      "solver_ms": 2.173800006858073
+    },
+    {
+      "batch_id": 106,
+      "num_tasks": 6,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0,
+        2,
+        1,
+        3
+      ],
+      "dispatched_assignment": [
+        4,
+        2,
+        3,
+        2,
+        1,
+        2
+      ],
+      "exact_objective": 2630.5313311098143,
+      "dispatched_objective": 5679.471017042175,
+      "absolute_gap": 3048.9396859323606,
+      "relative_gap_pct": 115.90584950934688,
+      "solver_ms": 3.361299997777678
+    },
+    {
+      "batch_id": 107,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 482.06137913593557,
+      "dispatched_objective": 1709.2310582861537,
+      "absolute_gap": 1227.1696791502181,
+      "relative_gap_pct": 254.56710125790246,
+      "solver_ms": 1.2641999928746372
+    },
+    {
+      "batch_id": 108,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        2
+      ],
+      "exact_objective": 955.3338060872629,
+      "dispatched_objective": 3006.1485174344853,
+      "absolute_gap": 2050.8147113472223,
+      "relative_gap_pct": 214.66996125120846,
+      "solver_ms": 1.5733000036561862
+    },
+    {
+      "batch_id": 109,
+      "num_tasks": 5,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1,
+        3,
+        1,
+        0
+      ],
+      "exact_objective": 2258.980811106041,
+      "dispatched_objective": 3694.3285867553204,
+      "absolute_gap": 1435.3477756492794,
+      "relative_gap_pct": 63.539617892836596,
+      "solver_ms": 2.1546000061789528
+    },
+    {
+      "batch_id": 110,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3
+      ],
+      "exact_objective": 923.5537813771516,
+      "dispatched_objective": 2483.0066301557235,
+      "absolute_gap": 1559.452848778572,
+      "relative_gap_pct": 168.85349616058127,
+      "solver_ms": 2.089100002194755
+    },
+    {
+      "batch_id": 111,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 809.5782026583329,
+      "dispatched_objective": 2312.059709209949,
+      "absolute_gap": 1502.481506551616,
+      "relative_gap_pct": 185.58818673947297,
+      "solver_ms": 1.0419000027468428
+    },
+    {
+      "batch_id": 112,
+      "num_tasks": 6,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        2,
+        1,
+        0,
+        0
+      ],
+      "exact_objective": 3124.5523611158133,
+      "dispatched_objective": 4958.757454928011,
+      "absolute_gap": 1834.2050938121974,
+      "relative_gap_pct": 58.702971876495674,
+      "solver_ms": 3.45730000117328
+    },
+    {
+      "batch_id": 113,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "exact_objective": 1603.1021929457784,
+      "dispatched_objective": 2998.27915723715,
+      "absolute_gap": 1395.1769642913714,
+      "relative_gap_pct": 87.0298207082897,
+      "solver_ms": 2.0087000011699274
+    },
+    {
+      "batch_id": 114,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        2,
+        2
+      ],
+      "exact_objective": 1447.7873609112576,
+      "dispatched_objective": 4593.212242553011,
+      "absolute_gap": 3145.424881641753,
+      "relative_gap_pct": 217.2573795410107,
+      "solver_ms": 2.6264999905833974
+    },
+    {
+      "batch_id": 115,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        3
+      ],
+      "exact_objective": 809.3075033193454,
+      "dispatched_objective": 4684.350172545295,
+      "absolute_gap": 3875.04266922595,
+      "relative_gap_pct": 478.8096802924232,
+      "solver_ms": 2.2905999940121546
+    },
+    {
+      "batch_id": 118,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 479.977947646752,
+      "dispatched_objective": 1390.3473766036332,
+      "absolute_gap": 910.3694289568812,
+      "relative_gap_pct": 189.6690115494396,
+      "solver_ms": 1.326599987805821
+    },
+    {
+      "batch_id": 119,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1,
+        0
+      ],
+      "exact_objective": 831.5396430310793,
+      "dispatched_objective": 2155.6466929600574,
+      "absolute_gap": 1324.107049928978,
+      "relative_gap_pct": 159.23558919000195,
+      "solver_ms": 1.7248000076506287
+    },
+    {
+      "batch_id": 120,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        2,
+        4,
+        3
+      ],
+      "exact_objective": 1025.4617942096666,
+      "dispatched_objective": 4433.573266282678,
+      "absolute_gap": 3408.111472073011,
+      "relative_gap_pct": 332.34894672011416,
+      "solver_ms": 1.4852000022074208
+    },
+    {
+      "batch_id": 121,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        1,
+        4,
+        3
+      ],
+      "exact_objective": 1001.5500584244728,
+      "dispatched_objective": 2433.2791654132307,
+      "absolute_gap": 1431.7291069887578,
+      "relative_gap_pct": 142.95132778894694,
+      "solver_ms": 1.0729999921750277
+    },
+    {
+      "batch_id": 122,
+      "num_tasks": 6,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        2,
+        4,
+        0,
+        1
+      ],
+      "exact_objective": 3232.9751730896533,
+      "dispatched_objective": 4732.59931864962,
+      "absolute_gap": 1499.6241455599666,
+      "relative_gap_pct": 46.385266365247794,
+      "solver_ms": 2.868399998988025
+    },
+    {
+      "batch_id": 123,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        4
+      ],
+      "exact_objective": 1004.6948600895703,
+      "dispatched_objective": 4144.11927609425,
+      "absolute_gap": 3139.42441600468,
+      "relative_gap_pct": 312.4754132538107,
+      "solver_ms": 1.1519999970914796
+    },
+    {
+      "batch_id": 124,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        2
+      ],
+      "exact_objective": 1131.5174442296848,
+      "dispatched_objective": 5200.456480713561,
+      "absolute_gap": 4068.9390364838764,
+      "relative_gap_pct": 359.60020388849875,
+      "solver_ms": 1.8380999972578138
+    },
+    {
+      "batch_id": 125,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        0
+      ],
+      "exact_objective": 1085.3734764996916,
+      "dispatched_objective": 2817.3771237656474,
+      "absolute_gap": 1732.0036472659558,
+      "relative_gap_pct": 159.57674337608046,
+      "solver_ms": 1.982499990845099
+    },
+    {
+      "batch_id": 126,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 579.8362718829885,
+      "dispatched_objective": 1092.7914037732407,
+      "absolute_gap": 512.9551318902522,
+      "relative_gap_pct": 88.46551289805599,
+      "solver_ms": 1.6574999899603426
+    },
+    {
+      "batch_id": 128,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1
+      ],
+      "exact_objective": 636.7658418705687,
+      "dispatched_objective": 2449.839564839378,
+      "absolute_gap": 1813.0737229688093,
+      "relative_gap_pct": 284.7316240523689,
+      "solver_ms": 0.8347999973921105
+    },
+    {
+      "batch_id": 129,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3
+      ],
+      "exact_objective": 1099.8023721920326,
+      "dispatched_objective": 3731.3480429947376,
+      "absolute_gap": 2631.545670802705,
+      "relative_gap_pct": 239.27441305274982,
+      "solver_ms": 1.742700012982823
+    },
+    {
+      "batch_id": 130,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        1,
+        1,
+        2
+      ],
+      "exact_objective": 859.4755866504274,
+      "dispatched_objective": 1619.5212983242236,
+      "absolute_gap": 760.0457116737962,
+      "relative_gap_pct": 88.43133225410949,
+      "solver_ms": 1.7738000024110079
+    },
+    {
+      "batch_id": 131,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "exact_objective": 1782.090464334935,
+      "dispatched_objective": 4432.127863440663,
+      "absolute_gap": 2650.0373991057277,
+      "relative_gap_pct": 148.70386504731707,
+      "solver_ms": 2.3044000117806718
+    },
+    {
+      "batch_id": 132,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4
+      ],
+      "exact_objective": 441.61660607974045,
+      "dispatched_objective": 3592.0661490130005,
+      "absolute_gap": 3150.44954293326,
+      "relative_gap_pct": 713.3901894903834,
+      "solver_ms": 1.6008000093279406
+    },
+    {
+      "batch_id": 133,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1
+      ],
+      "exact_objective": 480.65005848160945,
+      "dispatched_objective": 989.6702200432774,
+      "absolute_gap": 509.0201615616679,
+      "relative_gap_pct": 105.90244452891166,
+      "solver_ms": 1.1992999934591353
+    },
+    {
+      "batch_id": 134,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4
+      ],
+      "exact_objective": 629.2908354783431,
+      "dispatched_objective": 5258.422413759865,
+      "absolute_gap": 4629.131578281522,
+      "relative_gap_pct": 735.610836404884,
+      "solver_ms": 1.347799989162013
+    },
+    {
+      "batch_id": 135,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        1,
+        3
+      ],
+      "exact_objective": 504.2528508150717,
+      "dispatched_objective": 1727.1497495915974,
+      "absolute_gap": 1222.8968987765256,
+      "relative_gap_pct": 242.51660586545844,
+      "solver_ms": 1.5753000043332577
+    },
+    {
+      "batch_id": 136,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 601.2330990019254,
+      "dispatched_objective": 1434.7687636245973,
+      "absolute_gap": 833.5356646226719,
+      "relative_gap_pct": 138.63768744707824,
+      "solver_ms": 1.5137000009417534
+    },
+    {
+      "batch_id": 138,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        4
+      ],
+      "exact_objective": 446.49925551831257,
+      "dispatched_objective": 2246.709340045112,
+      "absolute_gap": 1800.2100845267996,
+      "relative_gap_pct": 403.18322198254293,
+      "solver_ms": 1.4539999974658713
+    },
+    {
+      "batch_id": 139,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        3
+      ],
+      "exact_objective": 1022.409867150709,
+      "dispatched_objective": 4149.2296844054945,
+      "absolute_gap": 3126.8198172547854,
+      "relative_gap_pct": 305.82840773717555,
+      "solver_ms": 1.5183000068645924
+    },
+    {
+      "batch_id": 140,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        4
+      ],
+      "exact_objective": 632.443099871045,
+      "dispatched_objective": 2712.9126291023567,
+      "absolute_gap": 2080.4695292313118,
+      "relative_gap_pct": 328.9575820584522,
+      "solver_ms": 1.4293999993242323
+    },
+    {
+      "batch_id": 143,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 604.7168917288072,
+      "dispatched_objective": 1875.4235936347395,
+      "absolute_gap": 1270.7067019059323,
+      "relative_gap_pct": 210.1324965924379,
+      "solver_ms": 1.5127999940887094
+    },
+    {
+      "batch_id": 144,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "dispatched_assignment": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "exact_objective": 1456.5376483788714,
+      "dispatched_objective": 1590.4240346727893,
+      "absolute_gap": 133.8863862939179,
+      "relative_gap_pct": 9.192099252836591,
+      "solver_ms": 2.1297999919625
+    },
+    {
+      "batch_id": 146,
+      "num_tasks": 2,
+      "phases": [
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1
+      ],
+      "exact_objective": 629.8894036172424,
+      "dispatched_objective": 1238.560374746332,
+      "absolute_gap": 608.6709711290896,
+      "relative_gap_pct": 96.63140348665934,
+      "solver_ms": 2.0252999966032803
+    },
+    {
+      "batch_id": 148,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        4,
+        3
+      ],
+      "exact_objective": 1080.757310345769,
+      "dispatched_objective": 5239.396327201743,
+      "absolute_gap": 4158.639016855974,
+      "relative_gap_pct": 384.78934882480615,
+      "solver_ms": 0.8851000020513311
+    },
+    {
+      "batch_id": 149,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        1,
+        2
+      ],
+      "exact_objective": 1037.6022957060486,
+      "dispatched_objective": 2439.7736872928217,
+      "absolute_gap": 1402.171391586773,
+      "relative_gap_pct": 135.13572564261236,
+      "solver_ms": 1.4721000043209642
+    },
+    {
+      "batch_id": 150,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        1,
+        3
+      ],
+      "exact_objective": 1132.3425955893472,
+      "dispatched_objective": 2427.7465952644125,
+      "absolute_gap": 1295.4039996750653,
+      "relative_gap_pct": 114.40035946019057,
+      "solver_ms": 1.8545000057201833
+    },
+    {
+      "batch_id": 152,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        0
+      ],
+      "dispatched_assignment": [
+        2,
+        2,
+        0
+      ],
+      "exact_objective": 1185.8766321148723,
+      "dispatched_objective": 4129.243008751422,
+      "absolute_gap": 2943.36637663655,
+      "relative_gap_pct": 248.2017350647512,
+      "solver_ms": 2.399000004515983
+    },
+    {
+      "batch_id": 155,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        3,
+        1,
+        2
+      ],
+      "exact_objective": 1013.191464999225,
+      "dispatched_objective": 2360.182577982545,
+      "absolute_gap": 1346.99111298332,
+      "relative_gap_pct": 132.94536714088392,
+      "solver_ms": 2.629399998113513
+    },
+    {
+      "batch_id": 156,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "exact_objective": 1269.52479495015,
+      "dispatched_objective": 2974.2571829222143,
+      "absolute_gap": 1704.7323879720643,
+      "relative_gap_pct": 134.28114163292128,
+      "solver_ms": 2.1305999980540946
+    },
+    {
+      "batch_id": 158,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        4,
+        3,
+        1
+      ],
+      "exact_objective": 904.167849814985,
+      "dispatched_objective": 2873.7376975268126,
+      "absolute_gap": 1969.5698477118276,
+      "relative_gap_pct": 217.83232484044308,
+      "solver_ms": 2.2886999940965325
+    },
+    {
+      "batch_id": 159,
+      "num_tasks": 3,
+      "phases": [
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        0,
+        0,
+        1
+      ],
+      "dispatched_assignment": [
+        4,
+        2,
+        2
+      ],
+      "exact_objective": 886.8208856093697,
+      "dispatched_objective": 3473.0608172505163,
+      "absolute_gap": 2586.2399316411465,
+      "relative_gap_pct": 291.6304716779464,
+      "solver_ms": 0.8839999936753884
+    },
+    {
+      "batch_id": 162,
+      "num_tasks": 4,
+      "phases": [
+        "post",
+        "post",
+        "post",
+        "post"
+      ],
+      "one_hot_valid": true,
+      "invalid_tasks": 0,
+      "exact_assignment": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "dispatched_assignment": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "exact_objective": 1706.0681797116995,
+      "dispatched_objective": 2655.626586744562,
+      "absolute_gap": 949.5584070328623,
+      "relative_gap_pct": 55.65770573092359,
+      "solver_ms": 1.9770000071730465
+    }
+  ]
+}

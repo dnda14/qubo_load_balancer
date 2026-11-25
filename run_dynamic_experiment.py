@@ -25,6 +25,19 @@ from loadgen.client import run_load, run_load_batched
 from balancers.strategies import RoundRobin, WeightedRoundRobin, MLArgmin, MLSoftmax, LeastConnection, PowerOfTwoChoices
 
 
+class RecordingSampler:
+    """Keep each BQM and returned sample for offline quality analysis."""
+
+    def __init__(self, sampler):
+        self.sampler = sampler
+        self.records = []
+
+    def sample(self, bqm, **kwargs):
+        sampleset = self.sampler.sample(bqm, **kwargs)
+        self.records.append((bqm, dict(sampleset.first.sample), dict(kwargs)))
+        return sampleset
+
+
 FAULT_NODE = "node-a"
 FAULT_CPU_BEFORE = 1.0
 FAULT_CPU_AFTER = 0.4
@@ -150,6 +163,8 @@ def main():
     parser.add_argument("--fault-after-cpus", type=float, default=0.4)
     parser.add_argument("--model-dir", default="data",
                         help="Carpeta de modelos; por defecto usa los modelos originales")
+    parser.add_argument("--record-qubo-quality", action="store_true",
+                        help="Guardar BQM y muestra de cada sublote QUBO rápido para análisis fuera de línea")
     parser.add_argument("--strategies", nargs="+", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
                         help="Estrategias a ejecutar (ej. --strategies argmin softmax)")
     args = parser.parse_args()
@@ -187,6 +202,7 @@ def main():
     ]
     
     all_raw_data = []
+    quality_records = []
 
     for rep in range(args.reps):
         seed = args.seed_start + rep
@@ -308,11 +324,16 @@ def main():
                     include_pairwise=(args.qubo_interaction == "joint"),
                     sa_num_reads=1, sa_num_sweeps=10)
                 qubo_fast_strat.name = "ml_qubo_batch_fast_catboost"
+                if args.record_qubo_quality:
+                    qubo_fast_strat.sampler = RecordingSampler(qubo_fast_strat.sampler)
                 res_qubo_fast = run_with_dynamic_change_batched(
                     qubo_fast_strat, task_sizes, args.rate, change_delay_s,
                     batch_window_ms=50, arrival_seed=arrival_seed)
                 for r in res_qubo_fast:
                     all_raw_data.append({"strategy": qubo_fast_strat.name, "rep": rep, **r})
+                if args.record_qubo_quality:
+                    quality_records.extend((rep, *record) for record in
+                                           qubo_fast_strat.sampler.records)
             finally:
                 poller_qubo_fast.stop()
 
@@ -444,6 +465,25 @@ def main():
         # --- Estrategias ejecutadas ---
         "strategies_run": args.strategies,
     }
+    if args.record_qubo_quality:
+        quality_path = f"results/qubo_quality_{timestamp}.json"
+        serializable = []
+        for rep, bqm, sample, kwargs in quality_records:
+            serializable.append({
+                "rep": rep,
+                "num_tasks": len(bqm.variables) // len(LOCAL_NODES),
+                "linear": [[int(v), float(bias)] for v, bias in bqm.linear.items()],
+                "quadratic": [[int(u), int(v), float(bias)]
+                              for (u, v), bias in bqm.quadratic.items()],
+                "offset": float(bqm.offset),
+                "sample": {str(int(v)): int(value) for v, value in sample.items()},
+                "sampler_args": kwargs,
+            })
+        with open(quality_path, "w", encoding="utf-8") as f:
+            _json.dump(serializable, f, indent=2)
+        metadata["quality_file"] = quality_path
+        metadata["quality_scope"] = "fast QUBO sublots with more than one task"
+        print(f"[V] QUBO y muestras guardados en {quality_path}")
     meta_path = f"results/metadata_{timestamp}.json"
     with open(meta_path, "w") as f:
         _json.dump(metadata, f, indent=2)

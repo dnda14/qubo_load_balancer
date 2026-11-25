@@ -31,3 +31,7 @@ En la nueva corrida histórica, 168 peticiones programadas antes del cambio se d
 La corrida histórica previa (`dynamic_experiment_20261125_060158.csv`) sigue intacta: Jain efectivo posterior 0.7276 y latencia completa media 98.27 s. La variación entre corridas y el orden secuencial de estrategias impiden una conclusión estadística con una sola repetición. La semilla registrada controla el generador de carga y `random` de Python; no fija explícitamente el recocido interno de `dimod`. Tampoco se registró la factibilidad de la muestra binaria, así que el resultado mide la asignación final despachada, no la calidad energética de cada solución QUBO.
 
 Datos crudos: `results/dynamic_experiment_20261125_073104.csv`. Metadatos: `results/metadata_20261125_073104.json`. Gráfica: `results/dynamic_experiment_plot_20261125_073104.png`.
+
+## Nota tras la prueba con C degradado
+
+Al repetir la carga con C degradado, los 400 destinos de QUBO rápido coincidieron exactamente con los de esta corrida con A degradado. Por ello, el cambio en la proporción de tareas enviadas a A entre las fases de esta única corrida no demuestra adaptación a la degradación. La prueba de C y la brecha frente al óptimo del propio QUBO están en `FAST_SA_NODE_C_RATE30.md`.

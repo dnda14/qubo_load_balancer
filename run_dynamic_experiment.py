@@ -291,6 +291,31 @@ def main():
             finally:
                 poller_qubo.stop()
 
+        # Mismo QUBO y decodificación que MLQuboBatch; solo cambia la
+        # intensidad del recocido para aislar el efecto del solver.
+        if "qubo_batch_fast" in args.strategies:
+            print("\n--- Ejecutando QUBO Batch (SA: 1 lectura, 10 barridos) ---")
+            restart_node_containers(LOCAL_NODES)
+            if args.solver_seed_start is not None:
+                random.seed(args.solver_seed_start + rep)
+            poller_qubo_fast = StatsPoller(LOCAL_NODES, interval_ms=50, concurrent=True)
+            poller_qubo_fast.start()
+            try:
+                from balancers.strategies import MLQuboBatch
+                qubo_fast_strat = MLQuboBatch(
+                    LOCAL_NODES, model_cat, poller_qubo_fast, NODE_SPEED,
+                    model_name="catboost",
+                    include_pairwise=(args.qubo_interaction == "joint"),
+                    sa_num_reads=1, sa_num_sweeps=10)
+                qubo_fast_strat.name = "ml_qubo_batch_fast_catboost"
+                res_qubo_fast = run_with_dynamic_change_batched(
+                    qubo_fast_strat, task_sizes, args.rate, change_delay_s,
+                    batch_window_ms=50, arrival_seed=arrival_seed)
+                for r in res_qubo_fast:
+                    all_raw_data.append({"strategy": qubo_fast_strat.name, "rep": rep, **r})
+            finally:
+                poller_qubo_fast.stop()
+
         # 8. PURE QUBO Batch (MICRO-BATCHING REAL)
         if "pure_qubo_batch" in args.strategies:
             print(f"\n--- Ejecutando Pure QUBO Batch ---")
@@ -350,7 +375,8 @@ def main():
                                else args.seed_start + row["rep"])
         row["solver_seed"] = (args.solver_seed_start + row["rep"]
                               if args.solver_seed_start is not None
-                              and row["strategy"] == "ml_qubo_batch_catboost" else "")
+                              and row["strategy"] in ("ml_qubo_batch_catboost",
+                                                      "ml_qubo_batch_fast_catboost") else "")
     import datetime
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     os.makedirs("results", exist_ok=True)
@@ -405,6 +431,9 @@ def main():
         "sa_num_reads_formula": "max(20, K * 5)",
         "sa_num_reads_max_batch": max(20, _MLQuboBatch.MAX_BATCH_SIZE * 5),
         "sa_num_sweeps": "dimod default",
+        "fast_sa": {"strategy": "ml_qubo_batch_fast_catboost",
+                    "num_reads": 1, "num_sweeps": 10,
+                    "qubo_formulation": "same as ml_qubo_batch_catboost"},
         "qubo_interaction": args.qubo_interaction,
         "max_batch_size_M": _MLQuboBatch.MAX_BATCH_SIZE,
         # --- Nodos del clúster ---

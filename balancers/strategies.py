@@ -295,13 +295,15 @@ class MLQuboBatch:
     MAX_BATCH_SIZE = 8  # Lotes más grandes se parten para evitar explosión combinatoria
     
     def __init__(self, nodes, model, poller, node_speed: dict, model_name: str = "catboost",
-                 include_pairwise: bool = True):
+                 include_pairwise: bool = True, sa_num_reads=None, sa_num_sweeps=None):
         self.nodes = nodes
         self.model = model
         self.poller = poller
         self.node_speed = node_speed
         self.name = f"ml_qubo_batch_{model_name}"
         self.include_pairwise = include_pairwise
+        self.sa_num_reads = sa_num_reads
+        self.sa_num_sweeps = sa_num_sweeps
         
         self._pending = {n["id"]: 0 for n in nodes}
         self._pending_lock = threading.Lock()
@@ -424,9 +426,13 @@ class MLQuboBatch:
         qubo_formulation_ms = (time.perf_counter() - t_formulation) * 1000.0
         
         # Más lecturas para lotes más grandes = mejor convergencia
-        reads = max(20, num_tasks * 5)
+        reads = (self.sa_num_reads if self.sa_num_reads is not None
+                 else max(20, num_tasks * 5))
+        sample_options = {"num_reads": reads}
+        if self.sa_num_sweeps is not None:
+            sample_options["num_sweeps"] = self.sa_num_sweeps
         t_solver = time.perf_counter()
-        sampleset = self.sampler.sample(bqm, num_reads=reads)
+        sampleset = self.sampler.sample(bqm, **sample_options)
         best_sample = sampleset.first.sample
         solver_ms = (time.perf_counter() - t_solver) * 1000.0
         

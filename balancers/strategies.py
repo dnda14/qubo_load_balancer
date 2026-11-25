@@ -295,7 +295,8 @@ class MLQuboBatch:
     MAX_BATCH_SIZE = 8  # Lotes más grandes se parten para evitar explosión combinatoria
     
     def __init__(self, nodes, model, poller, node_speed: dict, model_name: str = "catboost",
-                 include_pairwise: bool = True, sa_num_reads=None, sa_num_sweeps=None):
+                 include_pairwise: bool = True, sa_num_reads=None, sa_num_sweeps=None,
+                 single_task_sampler=None):
         self.nodes = nodes
         self.model = model
         self.poller = poller
@@ -304,6 +305,7 @@ class MLQuboBatch:
         self.include_pairwise = include_pairwise
         self.sa_num_reads = sa_num_reads
         self.sa_num_sweeps = sa_num_sweeps
+        self.single_task_sampler = single_task_sampler
         
         self._pending = {n["id"]: 0 for n in nodes}
         self._pending_lock = threading.Lock()
@@ -329,9 +331,13 @@ class MLQuboBatch:
             
         if num_tasks == 1:
             strat_single = MLQubo(self.nodes, self.model, self.poller, self.node_speed)
+            if self.single_task_sampler is not None:
+                strat_single.sampler = self.single_task_sampler
             node, preds = strat_single.select(task_sizes[0])
             self.last_batch_info = {"batch_size": 1,
                                     **getattr(strat_single, "last_timing", {})}
+            if self.single_task_sampler is not None:
+                self.last_batch_info["num_reads"] = 0
             with self._pending_lock:
                 self._pending[node["id"]] += 1
             return [(node, preds)]

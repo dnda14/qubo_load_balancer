@@ -9,7 +9,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-STRATEGIES = ("ml_qubo_batch_fast_catboost", "ml_qubo_batch_catboost")
+STRATEGIES = ("ml_qubo_batch_fast_catboost", "ml_qubo_batch_catboost",
+              "ml_qubo_batch_local_catboost")
 
 
 def analyze(csv_path, quality_path, strategy="ml_qubo_batch_fast_catboost"):
@@ -32,7 +33,9 @@ def analyze(csv_path, quality_path, strategy="ml_qubo_batch_fast_catboost"):
         k = saved["num_tasks"]
         expected = ({"num_reads": 1, "num_sweeps": 10}
                     if strategy == STRATEGIES[0]
-                    else {"num_reads": max(20, k * 5)})
+                    else {"num_reads": max(20, k * 5)}
+                    if strategy == STRATEGIES[1]
+                    else {"num_reads": 0})
         if (len(group) != k or saved["sampler_args"] != expected
                 or saved.get("strategy", strategy) != strategy):
             raise ValueError(f"Batch {batch_id} does not match {strategy}")

@@ -164,7 +164,7 @@ def main():
     parser.add_argument("--model-dir", default="data",
                         help="Carpeta de modelos; por defecto usa los modelos originales")
     parser.add_argument("--record-qubo-quality", action="store_true",
-                        help="Guardar BQM y muestra de cada sublote QUBO rápido para análisis fuera de línea")
+                        help="Guardar BQM y muestra de cada sublote QUBO para análisis fuera de línea")
     parser.add_argument("--strategies", nargs="+", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
                         help="Estrategias a ejecutar (ej. --strategies argmin softmax)")
     args = parser.parse_args()
@@ -342,6 +342,35 @@ def main():
             finally:
                 poller_qubo_fast.stop()
 
+        # Misma formulación QUBO, con búsqueda local factible y determinista.
+        if "qubo_batch_local" in args.strategies:
+            print("\n--- Ejecutando QUBO Batch (descenso local) ---")
+            restart_node_containers(LOCAL_NODES)
+            poller_qubo_local = StatsPoller(LOCAL_NODES, interval_ms=50, concurrent=True)
+            poller_qubo_local.start()
+            try:
+                from balancers.strategies import MLQuboBatch
+                from balancers.local_descent import OneHotLocalDescentSampler
+                local_sampler = OneHotLocalDescentSampler(len(LOCAL_NODES))
+                qubo_local_strat = MLQuboBatch(
+                    LOCAL_NODES, model_cat, poller_qubo_local, NODE_SPEED,
+                    model_name="catboost",
+                    include_pairwise=(args.qubo_interaction == "joint"),
+                    sa_num_reads=0, single_task_sampler=local_sampler)
+                qubo_local_strat.name = "ml_qubo_batch_local_catboost"
+                qubo_local_strat.sampler = (RecordingSampler(local_sampler)
+                                           if args.record_qubo_quality else local_sampler)
+                res_qubo_local = run_with_dynamic_change_batched(
+                    qubo_local_strat, task_sizes, args.rate, change_delay_s,
+                    batch_window_ms=50, arrival_seed=arrival_seed)
+                for r in res_qubo_local:
+                    all_raw_data.append({"strategy": qubo_local_strat.name, "rep": rep, **r})
+                if args.record_qubo_quality:
+                    quality_records.extend((rep, qubo_local_strat.name, *record)
+                                           for record in qubo_local_strat.sampler.records)
+            finally:
+                poller_qubo_local.stop()
+
         # 8. PURE QUBO Batch (MICRO-BATCHING REAL)
         if "pure_qubo_batch" in args.strategies:
             print(f"\n--- Ejecutando Pure QUBO Batch ---")
@@ -472,6 +501,19 @@ def main():
     }
     if "qubo_batch_fast" not in args.strategies:
         metadata.pop("fast_sa")
+    if "qubo_batch_local" in args.strategies:
+        metadata["local_descent"] = {
+            "strategy": "ml_qubo_batch_local_catboost",
+            "initialization": "greedy feasible assignment in task order",
+            "neighborhood": "single-task moves and pair swaps",
+            "selection": "best improvement until local minimum, max 100 iterations",
+            "num_reads": 0,
+            "qubo_formulation": "same as ml_qubo_batch_catboost",
+        }
+    if not any(s in args.strategies for s in ("qubo_batch", "qubo_batch_fast")):
+        for key in ("sa_sampler", "sa_num_reads_formula", "sa_num_reads_max_batch",
+                    "sa_num_sweeps"):
+            metadata.pop(key)
     if args.record_qubo_quality:
         quality_path = f"results/qubo_quality_{timestamp}.json"
         serializable = []

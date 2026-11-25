@@ -371,6 +371,35 @@ def main():
             finally:
                 poller_qubo_local.stop()
 
+        # Misma formulación QUBO, con búsqueda tabú que conserva one-hot.
+        if "qubo_batch_tabu" in args.strategies:
+            print("\n--- Ejecutando QUBO Batch (búsqueda tabú) ---")
+            restart_node_containers(LOCAL_NODES)
+            poller_qubo_tabu = StatsPoller(LOCAL_NODES, interval_ms=50, concurrent=True)
+            poller_qubo_tabu.start()
+            try:
+                from balancers.strategies import MLQuboBatch
+                from balancers.tabu_search import OneHotTabuSampler
+                tabu_sampler = OneHotTabuSampler(len(LOCAL_NODES))
+                qubo_tabu_strat = MLQuboBatch(
+                    LOCAL_NODES, model_cat, poller_qubo_tabu, NODE_SPEED,
+                    model_name="catboost",
+                    include_pairwise=(args.qubo_interaction == "joint"),
+                    sa_num_reads=0, single_task_sampler=tabu_sampler)
+                qubo_tabu_strat.name = "ml_qubo_batch_tabu_catboost"
+                qubo_tabu_strat.sampler = (RecordingSampler(tabu_sampler)
+                                          if args.record_qubo_quality else tabu_sampler)
+                res_qubo_tabu = run_with_dynamic_change_batched(
+                    qubo_tabu_strat, task_sizes, args.rate, change_delay_s,
+                    batch_window_ms=50, arrival_seed=arrival_seed)
+                for r in res_qubo_tabu:
+                    all_raw_data.append({"strategy": qubo_tabu_strat.name, "rep": rep, **r})
+                if args.record_qubo_quality:
+                    quality_records.extend((rep, qubo_tabu_strat.name, *record)
+                                           for record in qubo_tabu_strat.sampler.records)
+            finally:
+                poller_qubo_tabu.stop()
+
         # 8. PURE QUBO Batch (MICRO-BATCHING REAL)
         if "pure_qubo_batch" in args.strategies:
             print(f"\n--- Ejecutando Pure QUBO Batch ---")
@@ -507,6 +536,20 @@ def main():
             "initialization": "greedy feasible assignment in task order",
             "neighborhood": "single-task moves and pair swaps",
             "selection": "best improvement until local minimum, max 100 iterations",
+            "num_reads": 0,
+            "qubo_formulation": "same as ml_qubo_batch_catboost",
+        }
+    if "qubo_batch_tabu" in args.strategies:
+        metadata["tabu_search"] = {
+            "strategy": "ml_qubo_batch_tabu_catboost",
+            "initialization": "greedy feasible assignment in task order",
+            "neighborhood": "single-task moves and pair swaps",
+            "selection": "best admissible neighbor; retain best seen",
+            "tabu_attribute": "reverse task-node move",
+            "tenure": "max(2, K // 2)",
+            "max_iterations": "10 * K",
+            "stall_limit": "3 * K iterations without best improvement",
+            "aspiration": "allow tabu move if it improves global best",
             "num_reads": 0,
             "qubo_formulation": "same as ml_qubo_batch_catboost",
         }

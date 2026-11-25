@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 STRATEGIES = ("ml_qubo_batch_fast_catboost", "ml_qubo_batch_catboost",
-              "ml_qubo_batch_local_catboost")
+              "ml_qubo_batch_local_catboost", "ml_qubo_batch_tabu_catboost")
 
 
 def analyze(csv_path, quality_path, strategy="ml_qubo_batch_fast_catboost"):

@@ -299,11 +299,16 @@ def main():
                     LOCAL_NODES, model_cat, poller_qubo, NODE_SPEED,
                     model_name="catboost",
                     include_pairwise=(args.qubo_interaction == "joint"))
+                if args.record_qubo_quality:
+                    qubo_strat.sampler = RecordingSampler(qubo_strat.sampler)
                 
                 # Fix 1: Usar micro-batching real (ventanas de 50ms)
                 res_qubo = run_with_dynamic_change_batched(qubo_strat, task_sizes, args.rate, change_delay_s, batch_window_ms=50, arrival_seed=arrival_seed)
                 for r in res_qubo:
                     all_raw_data.append({"strategy": qubo_strat.name, "rep": rep, **r})
+                if args.record_qubo_quality:
+                    quality_records.extend((rep, qubo_strat.name, *record)
+                                           for record in qubo_strat.sampler.records)
             finally:
                 poller_qubo.stop()
 
@@ -332,7 +337,7 @@ def main():
                 for r in res_qubo_fast:
                     all_raw_data.append({"strategy": qubo_fast_strat.name, "rep": rep, **r})
                 if args.record_qubo_quality:
-                    quality_records.extend((rep, *record) for record in
+                    quality_records.extend((rep, qubo_fast_strat.name, *record) for record in
                                            qubo_fast_strat.sampler.records)
             finally:
                 poller_qubo_fast.stop()
@@ -465,12 +470,15 @@ def main():
         # --- Estrategias ejecutadas ---
         "strategies_run": args.strategies,
     }
+    if "qubo_batch_fast" not in args.strategies:
+        metadata.pop("fast_sa")
     if args.record_qubo_quality:
         quality_path = f"results/qubo_quality_{timestamp}.json"
         serializable = []
-        for rep, bqm, sample, kwargs in quality_records:
+        for rep, strategy, bqm, sample, kwargs in quality_records:
             serializable.append({
                 "rep": rep,
+                "strategy": strategy,
                 "num_tasks": len(bqm.variables) // len(LOCAL_NODES),
                 "linear": [[int(v), float(bias)] for v, bias in bqm.linear.items()],
                 "quadratic": [[int(u), int(v), float(bias)]
@@ -482,7 +490,7 @@ def main():
         with open(quality_path, "w", encoding="utf-8") as f:
             _json.dump(serializable, f, indent=2)
         metadata["quality_file"] = quality_path
-        metadata["quality_scope"] = "fast QUBO sublots with more than one task"
+        metadata["quality_scope"] = "recorded QUBO sublots with more than one task"
         print(f"[V] QUBO y muestras guardados en {quality_path}")
     meta_path = f"results/metadata_{timestamp}.json"
     with open(meta_path, "w") as f:

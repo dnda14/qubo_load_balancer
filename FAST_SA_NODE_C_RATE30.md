@@ -41,3 +41,5 @@ Las dos corridas usaron la misma secuencia de tareas y los mismos microlotes. Lo
 El CatBoost empleado había visto ejemplos de A degradado, no de C; el resultado tampoco aísla por completo cuánto corresponde a la generalización del modelo y cuánto al solver. La solución exacta calculada sobre el QUBO sí muestra un reparto distinto para C, pero eso no equivale a demostrar una mejora de Jain o latencia en ejecución real.
 
 Datos: `results/dynamic_experiment_20261125_080308.csv`; QUBO y muestras: `results/qubo_quality_20261125_080308.json`; brechas por microlote: `results/qubo_gap_node_c_rate30.json`; metadatos: `results/metadata_20261125_080308.json`.
+
+La repetición posterior con el recocido histórico y C degradado se describe en [HISTORICAL_SA_NODE_C_RATE30.md](HISTORICAL_SA_NODE_C_RATE30.md). Su mayor Jain se acompañó de una espera de decisión mucho más larga; los QUBO construidos durante ambas corridas no fueron idénticos debido a las distintas colas observadas.

@@ -1,4 +1,4 @@
-"""Enumerate feasible assignments for recorded fast-SA microbatches."""
+"""Enumerate feasible assignments for recorded QUBO microbatches."""
 
 import argparse
 import csv
@@ -9,10 +9,15 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-def analyze(csv_path, quality_path):
+STRATEGIES = ("ml_qubo_batch_fast_catboost", "ml_qubo_batch_catboost")
+
+
+def analyze(csv_path, quality_path, strategy="ml_qubo_batch_fast_catboost"):
+    if strategy not in STRATEGIES:
+        raise ValueError(f"Unsupported strategy: {strategy}")
     with csv_path.open(newline="", encoding="utf-8") as handle:
         rows = [r for r in csv.DictReader(handle)
-                if r["strategy"] == "ml_qubo_batch_fast_catboost"]
+                if r["strategy"] == strategy]
     quality = json.loads(quality_path.read_text(encoding="utf-8"))
     batches = defaultdict(list)
     for row in rows:
@@ -25,9 +30,12 @@ def analyze(csv_path, quality_path):
     node_c = Counter()
     for (batch_id, group), saved in zip(multi, quality):
         k = saved["num_tasks"]
-        if len(group) != k or saved["sampler_args"] != {
-                "num_reads": 1, "num_sweeps": 10}:
-            raise ValueError(f"Batch {batch_id} does not match the fast-SA protocol")
+        expected = ({"num_reads": 1, "num_sweeps": 10}
+                    if strategy == STRATEGIES[0]
+                    else {"num_reads": max(20, k * 5)})
+        if (len(group) != k or saved["sampler_args"] != expected
+                or saved.get("strategy", strategy) != strategy):
+            raise ValueError(f"Batch {batch_id} does not match {strategy}")
         linear = {int(v): float(bias) for v, bias in saved["linear"]}
         quadratic = {(min(int(u), int(v)), max(int(u), int(v))): float(bias)
                      for u, v, bias in saved["quadratic"]}
@@ -73,6 +81,7 @@ def analyze(csv_path, quality_path):
     return {
         "source_csv": csv_path.as_posix(),
         "source_qubo": quality_path.as_posix(),
+        "source_strategy": strategy,
         "multi_batches": len(records),
         "one_hot_valid_batches": sum(r["one_hot_valid"] for r in records),
         "mean_absolute_gap": statistics.mean(r["absolute_gap"] for r in records),
@@ -92,8 +101,10 @@ def main():
     parser.add_argument("csv", type=Path)
     parser.add_argument("quality", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--strategy", choices=STRATEGIES,
+                        default="ml_qubo_batch_fast_catboost")
     args = parser.parse_args()
-    result = analyze(args.csv, args.quality)
+    result = analyze(args.csv, args.quality, args.strategy)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print({key: value for key, value in result.items() if key != "batches"})
 

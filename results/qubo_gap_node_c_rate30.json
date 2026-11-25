@@ -1,6 +1,7 @@
 {
   "source_csv": "results/dynamic_experiment_20261125_080308.csv",
   "source_qubo": "results/qubo_quality_20261125_080308.json",
+  "source_strategy": "ml_qubo_batch_fast_catboost",
   "multi_batches": 125,
   "one_hot_valid_batches": 125,
   "mean_absolute_gap": 1921.0488355665832,

@@ -148,6 +148,8 @@ def main():
     parser.add_argument("--fault-fraction", type=float, default=0.45)
     parser.add_argument("--fault-node", choices=tuple(NODE_SPEED), default="node-a")
     parser.add_argument("--fault-after-cpus", type=float, default=0.4)
+    parser.add_argument("--model-dir", default="data",
+                        help="Carpeta de modelos; por defecto usa los modelos originales")
     parser.add_argument("--strategies", nargs="+", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
                         help="Estrategias a ejecutar (ej. --strategies argmin softmax)")
     args = parser.parse_args()
@@ -171,12 +173,12 @@ def main():
     ensure_docker_nodes(LOCAL_NODES)
     
     model_cat = CatBoostRegressor()
-    model_cat.load_model("data/model_catboost.cbm")
+    model_cat.load_model(os.path.join(args.model_dir, "model_catboost.cbm"))
     
     model_xgb = xgb.XGBRegressor()
-    model_xgb.load_model("data/model_xgboost.json")
+    model_xgb.load_model(os.path.join(args.model_dir, "model_xgboost.json"))
     
-    model_lgb = lgb.Booster(model_file="data/model_lightgbm.txt")
+    model_lgb = lgb.Booster(model_file=os.path.join(args.model_dir, "model_lightgbm.txt"))
     
     ml_models = [
         ("catboost", model_cat),
@@ -380,6 +382,7 @@ def main():
         # --- Parámetros de carga ---
         "n_requests": args.n,
         "arrival_rate_req_s": args.rate,
+        "model_dir": args.model_dir,
         "n_repetitions": args.reps,
         "seeds": [args.seed_start + r for r in range(args.reps)],
         "arrival_seed_mode": args.arrival_seed_mode,

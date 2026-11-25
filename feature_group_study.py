@@ -1,6 +1,6 @@
 """Compare CatBoost feature groups using independent validation and test runs.
 
-The historical training_data.json is used only for fitting. Validation chooses
+The supplied training_data.json is used only for fitting. Validation chooses
 the feature group; a later, separately collected run supplies the final test.
 The worker node and the nominal/degraded phase are evaluation metadata, never
 model inputs. The deployed models and feature builder are left untouched.
@@ -208,19 +208,25 @@ def main():
                         help="Normal observations per independent run; degraded gets half")
     parser.add_argument("--rate", type=float, default=14.5,
                         help="Requests per second in the independent runs")
-    parser.add_argument("--validation-seed", type=int, default=1042)
-    parser.add_argument("--test-seed", type=int, default=2042)
+    parser.add_argument("--validation-seed", type=int, default=10042)
+    parser.add_argument("--test-seed", type=int, default=20042)
+    parser.add_argument("--training-data", default="data/training_data.json")
+    parser.add_argument("--training-rate", type=float, default=11.0)
+    parser.add_argument("--report-path", default="FEATURE_GROUP_STUDY.md")
+    parser.add_argument("--output-prefix", default="feature_groups")
     parser.add_argument("--manage-compose", action="store_true")
     args = parser.parse_args()
-    if args.n_normal < 10 or args.rate <= 0 or args.validation_seed == args.test_seed:
-        parser.error("Use n-normal >= 10, rate > 0 and distinct holdout seeds")
+    if (args.n_normal < 10 or args.rate <= 0 or args.training_rate <= 0
+            or args.validation_seed == args.test_seed):
+        parser.error("Use n-normal >= 10, positive rates and distinct holdout seeds")
 
-    source = json.loads((ROOT / "data" / "training_data.json").read_text(encoding="utf-8"))
+    training_path = ROOT / args.training_data
+    source = json.loads(training_path.read_text(encoding="utf-8"))
     if len(source["X"]) != len(source["y"]) or any(len(x) != 8 for x in source["X"]):
         raise ValueError("training_data.json does not have the expected 8-feature schema")
     training = [{"X": x, "y": y} for x, y in zip(source["X"], source["y"])]
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output = ROOT / "results" / f"feature_groups_{timestamp}"
+    output = ROOT / "results" / f"{args.output_prefix}_{timestamp}"
     output.mkdir(parents=True)
     if args.manage_compose:
         subprocess.run(COMPOSE + ["up", "-d"], check=True)
@@ -236,10 +242,11 @@ def main():
         val_scores = {name: evaluate(validation, model, GROUPS[name])
                       for name, model in models.items()}
         candidates = [name for name in GROUPS if name != "Original"]
-        winner = min(candidates, key=lambda name:
-                     (val_scores[name]["balanced_rmse_ms"],
-                      val_scores[name]["overall"]["mae_ms"]))
-        print(f"Grupo elegido en validación: {winner}", flush=True)
+        rank = lambda name: (val_scores[name]["balanced_rmse_ms"],
+                             val_scores[name]["overall"]["mae_ms"])
+        best_pruned = min(candidates, key=rank)
+        winner = min(GROUPS, key=rank)
+        print(f"Mejor grupo depurado: {best_pruned}; ganador general: {winner}", flush=True)
 
         print("Recolectando prueba final independiente...", flush=True)
         test, test_failed = collect_run(args.n_normal, args.rate, args.test_seed)
@@ -247,16 +254,18 @@ def main():
         if not test or {r["phase"] for r in test} != {"normal", "degraded"}:
             raise RuntimeError("Test run did not cover both phases")
         test_scores = {name: evaluate(test, models[name], GROUPS[name])
-                       for name in ("Original", winner)}
+                       for name in ("Original", best_pruned)}
+        models["Original"].save_model(str(output / "reference_model.cbm"))
+        models[best_pruned].save_model(str(output / "selected_model.cbm"))
     finally:
         if args.manage_compose:
             subprocess.run(COMPOSE + ["down"], check=True)
 
     manifest = {
-        "training_source": "data/training_data.json",
+        "training_source": str(training_path.relative_to(ROOT)),
         "training_observations": len(training),
         "historical_training_phases": {"normal": 1500, "degraded": 750},
-        "historical_training_rate_req_s": 11.0,
+        "training_rate_req_s": args.training_rate,
         "holdout_normal_observations_requested": args.n_normal,
         "holdout_degraded_observations_requested": args.n_normal // 2,
         "holdout_rate_req_s": args.rate,
@@ -271,6 +280,9 @@ def main():
                            for name, columns in GROUPS.items()},
         "selection_criterion": "minimum validation balanced_rmse_ms, tie by overall MAE",
         "winner": winner,
+        "best_pruned": best_pruned,
+        "saved_models": {"reference": "reference_model.cbm",
+                         "best_pruned": "selected_model.cbm"},
         "validation": val_scores,
         "test": test_scores,
     }
@@ -297,8 +309,9 @@ def main():
         lines.append(f"| {name} | {DESCRIPTIONS[name]} | "
                      f"{', '.join('`' + FEATURES[i] + '`' for i in columns)} |")
     lines.extend(["", "## Datos y protocolo", "",
-                  f"Entrenamiento: {len(training)} observaciones del conjunto histórico "
-                  "(1500 normales y 750 con A degradado). El archivo histórico no "
+                  f"Entrenamiento: {len(training)} observaciones de `{args.training_data}` "
+                  f"a {args.training_rate} peticiones/s "
+                  "(1500 normales y 750 con A degradado). El archivo no "
                   "guarda el nodo ni la fase de cada fila. Objetivo: latencia real "
                   "dentro del servidor, en ms.",
                   f"Validación: {len(validation)} observaciones válidas, "
@@ -320,38 +333,39 @@ def main():
                   "En caso de empate, se usa MAE global.", "",
                   "## Validación: selección", ""])
     lines.extend(results_table(val_scores, GROUPS))
-    lines.extend(["", f"**Grupo seleccionado: {winner}**. "
-                  "Esta decisión se tomó antes de recolectar y evaluar la prueba final.",
-                  "", "## Prueba final: grupo seleccionado frente al original", ""])
-    lines.extend(results_table(test_scores, ("Original", winner)))
+    lines.extend(["", f"**Mejor grupo depurado: {best_pruned}. "
+                  f"Ganador general de validación: {winner}.** "
+                  "Ambas decisiones se tomaron antes de la prueba final.",
+                  "", "## Prueba final: mejor grupo depurado frente al original", ""])
+    lines.extend(results_table(test_scores, ("Original", best_pruned)))
     lines.extend(["", "### Error por fase", ""])
-    lines.extend(detailed_table(test_scores, ("Original", winner), "phase"))
+    lines.extend(detailed_table(test_scores, ("Original", best_pruned), "phase"))
     lines.extend(["", "### Error por nodo", ""])
-    lines.extend(detailed_table(test_scores, ("Original", winner), "node"))
+    lines.extend(detailed_table(test_scores, ("Original", best_pruned), "node"))
     original_test = test_scores["Original"]
-    winner_test = test_scores[winner]
-    runner_up = min((name for name in candidates if name != winner),
+    pruned_test = test_scores[best_pruned]
+    runner_up = min((name for name in candidates if name != best_pruned),
                     key=lambda name: val_scores[name]["balanced_rmse_ms"])
-    best_degraded = min(candidates, key=lambda name:
+    best_degraded = min(GROUPS, key=lambda name:
                         val_scores[name]["phase"]["degraded"]["rmse_ms"])
     lines.extend(["", "## Interpretación", "",
-                  f"En validación, {winner} obtuvo RMSE equilibrado "
-                  f"{fmt(val_scores[winner]['balanced_rmse_ms'])} ms y "
+                  f"En validación, {best_pruned} obtuvo RMSE equilibrado "
+                  f"{fmt(val_scores[best_pruned]['balanced_rmse_ms'])} ms y "
                   f"{runner_up} obtuvo {fmt(val_scores[runner_up]['balanced_rmse_ms'])} ms. "
-                  "La distancia entre ambos grupos debe interpretarse "
-                  "como exploratoria.",
+                  f"El ganador general, considerando también el original, fue {winner} "
+                  f"con {fmt(val_scores[winner]['balanced_rmse_ms'])} ms. "
+                  "Las diferencias deben interpretarse como exploratorias.",
                   f"Si se prioriza exclusivamente el escenario degradado, "
                   f"{best_degraded} tuvo la menor RMSE de validación en esa fase "
                   f"({fmt(val_scores[best_degraded]['phase']['degraded']['rmse_ms'])} ms). "
-                  "La prueba final se reservó para el ganador del criterio "
-                  "equilibrado; no evalúa a este otro grupo como candidato adicional.",
-                  f"{winner} ganó el criterio de validación; en la prueba final "
-                  f"su RMSE global fue {fmt(winner_test['overall']['rmse_ms'])} ms "
+                  "La prueba final evalúa el original y el mejor depurado.",
+                  f"En la prueba final, {best_pruned} tuvo RMSE global "
+                  f"{fmt(pruned_test['overall']['rmse_ms'])} ms "
                   f"frente a {fmt(original_test['overall']['rmse_ms'])} ms "
-                  f"del original. Su MAE fue {fmt(winner_test['overall']['mae_ms'])} "
+                  f"del original. Su MAE fue {fmt(pruned_test['overall']['mae_ms'])} "
                   f"frente a {fmt(original_test['overall']['mae_ms'])} ms. "
                   f"Durante la degradación, su RMSE fue "
-                  f"{fmt(winner_test['phase']['degraded']['rmse_ms'])} "
+                  f"{fmt(pruned_test['phase']['degraded']['rmse_ms'])} "
                   f"frente a {fmt(original_test['phase']['degraded']['rmse_ms'])} ms. "
                   "Una diferencia pequeña en una "
                   "sola prueba independiente no establece superioridad "
@@ -364,7 +378,9 @@ def main():
                   "comparación de estrategias.", "",
                   f"Datos y resultados detallados: `results/{output.name}/`.", ""])
     report = "\n".join(lines)
-    (ROOT / "FEATURE_GROUP_STUDY.md").write_bytes(report.encode("utf-8"))
+    report_path = ROOT / args.report_path
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_bytes(report.encode("utf-8"))
     print(report, flush=True)
 
 

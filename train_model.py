@@ -142,7 +142,7 @@ def collect_training_data(n_samples=600, arrival_rate=11.0, seed=42, mode="local
     return X, y
 
 
-def train_and_save(X, y):
+def train_and_save(X, y, output_dir="data"):
     n = len(X)
     split = int(n * 0.85)
     idx = list(range(n))
@@ -170,21 +170,21 @@ def train_and_save(X, y):
     }
 
     metrics = {}
-    os.makedirs("data", exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
 
     trained_models = {}
     for name, model in models.items():
         print(f"    -> Entrenando {name}...")
         if name == "catboost":
             model.fit(X_train, y_train, eval_set=(X_val, y_val), use_best_model=True)
-            model.save_model("data/model_catboost.cbm")
+            model.save_model(os.path.join(output_dir, "model_catboost.cbm"))
         elif name == "xgboost":
             model.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=False)
-            model.save_model("data/model_xgboost.json")
+            model.save_model(os.path.join(output_dir, "model_xgboost.json"))
         elif name == "lightgbm":
             # LGBM eval_set formatting
             model.fit(X_train, y_train, eval_set=[(X_val, y_val)])
-            model.booster_.save_model("data/model_lightgbm.txt")
+            model.booster_.save_model(os.path.join(output_dir, "model_lightgbm.txt"))
         
         preds = model.predict(X_val)
         ss_res = sum((yv - p) ** 2 for yv, p in zip(y_val, preds))
@@ -197,7 +197,7 @@ def train_and_save(X, y):
         trained_models[name] = model
 
     metrics["info"] = {"n_train": len(X_train), "n_val": len(X_val)}
-    with open("data/train_metrics.json", "w") as f:
+    with open(os.path.join(output_dir, "train_metrics.json"), "w") as f:
         json.dump(metrics, f, indent=2)
 
     return trained_models, metrics
@@ -208,6 +208,8 @@ if __name__ == "__main__":
     parser.add_argument("--mode", choices=["local", "docker"], default="local")
     parser.add_argument("--n", type=int, default=600, help="Muestras a recolectar")
     parser.add_argument("--rate", type=float, default=11.0, help="Tasa de llegada (peticiones/seg)")
+    parser.add_argument("--output-dir", default="data",
+                        help="Carpeta para dataset y modelos; use otra ruta para conservar los anteriores")
     parser.add_argument("--stats-latency-ms", type=float, default=0)
     args = parser.parse_args()
 
@@ -220,10 +222,11 @@ if __name__ == "__main__":
                                   mode=args.mode, stats_latency_ms=args.stats_latency_ms)
     print(f"Muestras recolectadas: {len(X)}")
 
-    with open("data/training_data.json", "w") as f:
+    os.makedirs(args.output_dir, exist_ok=True)
+    with open(os.path.join(args.output_dir, "training_data.json"), "w") as f:
         json.dump({"X": X, "y": y}, f)
 
     print("Entrenando modelos de regresión...")
-    models, metrics = train_and_save(X, y)
+    models, metrics = train_and_save(X, y, output_dir=args.output_dir)
     print("Métricas de validación:")
     print(json.dumps(metrics, indent=2))

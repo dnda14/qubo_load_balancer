@@ -296,7 +296,8 @@ class MLQuboBatch:
     
     def __init__(self, nodes, model, poller, node_speed: dict, model_name: str = "catboost",
                  include_pairwise: bool = True, sa_num_reads=None, sa_num_sweeps=None,
-                 single_task_sampler=None):
+                 single_task_sampler=None, use_ml_base: bool = True,
+                 effective_node_speed=None, use_legacy_single_task: bool = True):
         self.nodes = nodes
         self.model = model
         self.poller = poller
@@ -306,6 +307,12 @@ class MLQuboBatch:
         self.sa_num_reads = sa_num_reads
         self.sa_num_sweeps = sa_num_sweeps
         self.single_task_sampler = single_task_sampler
+        self.use_ml_base = use_ml_base
+        # Solo para la ablación oracular: se actualiza cuando Docker aplica el cambio.
+        self.effective_node_speed = (dict(effective_node_speed)
+                                     if effective_node_speed is not None else None)
+        self._capacity_lock = threading.Lock()
+        self.use_legacy_single_task = use_legacy_single_task
         
         self._pending = {n["id"]: 0 for n in nodes}
         self._pending_lock = threading.Lock()
@@ -329,7 +336,7 @@ class MLQuboBatch:
             self.last_batch_info = {"batch_size": 0}
             return []
             
-        if num_tasks == 1:
+        if num_tasks == 1 and self.use_legacy_single_task:
             strat_single = MLQubo(self.nodes, self.model, self.poller, self.node_speed)
             if self.single_task_sampler is not None:
                 strat_single.sampler = self.single_task_sampler
@@ -359,6 +366,11 @@ class MLQuboBatch:
         
         return self._solve_batch(task_sizes)
 
+    def set_effective_capacity(self, node_id, capacity):
+        if self.effective_node_speed is not None:
+            with self._capacity_lock:
+                self.effective_node_speed[node_id] = capacity
+
     def _solve_batch(self, task_sizes):
         import dimod
         num_tasks = len(task_sizes)
@@ -368,22 +380,28 @@ class MLQuboBatch:
         model_inference_ms = 0.0
         avg_task = sum(task_sizes) / num_tasks
         base_preds = []
-        for n in self.nodes:
-            stats = self.poller.get_stats(n["id"])
-            with self._pending_lock:
-                stats["active_requests"] = stats.get("active_requests", 0) + self._pending[n["id"]]
-            staleness = self.poller.get_staleness_ms(n["id"])
-            staleness = staleness if staleness is not None else 0.0
-            feats = build_features(stats, avg_task, self.node_speed[n["id"]], staleness)
-            t_model = time.perf_counter()
-            pred = self.model.predict(np.array([feats]))[0]
-            model_inference_ms += (time.perf_counter() - t_model) * 1000.0
-            base_preds.append(pred)
+        if self.use_ml_base:
+            for n in self.nodes:
+                stats = self.poller.get_stats(n["id"])
+                with self._pending_lock:
+                    stats["active_requests"] = stats.get("active_requests", 0) + self._pending[n["id"]]
+                staleness = self.poller.get_staleness_ms(n["id"])
+                staleness = staleness if staleness is not None else 0.0
+                feats = build_features(stats, avg_task, self.node_speed[n["id"]], staleness)
+                t_model = time.perf_counter()
+                pred = self.model.predict(np.array([feats]))[0]
+                model_inference_ms += (time.perf_counter() - t_model) * 1000.0
+                base_preds.append(pred)
+        else:
+            base_preds = [0.0] * num_nodes
         feature_ms = (time.perf_counter() - t_features) * 1000.0 - model_inference_ms
 
         t_formulation = time.perf_counter()
         avg_ts = avg_task if avg_task > 0 else 1.0
         norm_tasks = [ts / avg_ts for ts in task_sizes]
+        with self._capacity_lock:
+            capacities = (dict(self.effective_node_speed)
+                          if self.effective_node_speed is not None else self.node_speed)
         
         # FACTOR CLAVE: Fairness Dinámico Resistente al Herd Effect
         # Reducimos la escala de base_preds para evitar explosión numérica en QUBO
@@ -399,7 +417,7 @@ class MLQuboBatch:
         for j in range(num_nodes):
             L_j = scaled_base[j]
             # Extraemos la capacidad física real del nodo (para aislarla del Concept Drift)
-            speed_j = self.node_speed[self.nodes[j]["id"]]
+            speed_j = capacities[self.nodes[j]["id"]]
             C_j = speed_j if speed_j > 0.1 else 0.1
             
             for i in range(num_tasks):

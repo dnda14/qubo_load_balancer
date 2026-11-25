@@ -105,12 +105,16 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
     Las peticiones se agrupan en ventanas temporales y se envían al solver
     como un lote completo, permitiendo que QUBO optimice la distribución global."""
     change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
+    if hasattr(strategy, "set_effective_capacity"):
+        strategy.set_effective_capacity(FAULT_NODE, FAULT_CPU_BEFORE)
     
     fault_times = {}
     def degradator():
         time.sleep(change_delay_s)
         fault_times["start"] = time.time()
         change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_AFTER)
+        if hasattr(strategy, "set_effective_capacity"):
+            strategy.set_effective_capacity(FAULT_NODE, FAULT_CPU_AFTER)
         fault_times["applied"] = time.time()
 
     t = threading.Thread(target=degradator)
@@ -123,6 +127,8 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
     except BaseException:
         t.join()
         change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
+        if hasattr(strategy, "set_effective_capacity"):
+            strategy.set_effective_capacity(FAULT_NODE, FAULT_CPU_BEFORE)
         raise
     
     t.join()
@@ -142,6 +148,8 @@ def run_with_dynamic_change_batched(strategy, task_sizes, arrival_rate, change_d
                 else "transition")
             
     change_cpu_limit(FAULT_CONTAINER, FAULT_CPU_BEFORE)
+    if hasattr(strategy, "set_effective_capacity"):
+        strategy.set_effective_capacity(FAULT_NODE, FAULT_CPU_BEFORE)
     
     return [r for r in res if r and r["ok"]]
 
@@ -165,11 +173,17 @@ def main():
                         help="Carpeta de modelos; por defecto usa los modelos originales")
     parser.add_argument("--record-qubo-quality", action="store_true",
                         help="Guardar BQM y muestra de cada sublote QUBO para análisis fuera de línea")
-    parser.add_argument("--strategies", nargs="+", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
+    parser.add_argument("--strategies", nargs="*", default=["rr", "wrr", "lc", "p2c", "argmin", "softmax", "qubo_batch", "pure_qubo_batch", "ml_qubo_light", "pure_qubo_light"],
                         help="Estrategias a ejecutar (ej. --strategies argmin softmax)")
+    parser.add_argument("--qubo-tabu-variants", nargs="+", default=[],
+                        choices=("ml_nominal", "no_ml_nominal", "ml_effective",
+                                 "no_ml_effective"),
+                        help="Ablación 2x2 de L_j y W_ij con búsqueda tabú fija")
     args = parser.parse_args()
     if args.n < 1 or args.reps < 1 or args.rate <= 0 or not 0 < args.fault_fraction < 1:
         parser.error("n, reps y rate deben ser positivos; fault-fraction debe estar entre 0 y 1")
+    if not args.strategies and not args.qubo_tabu_variants:
+        parser.error("selecciona al menos una estrategia o una variante QUBO")
 
     if not 0 < args.fault_after_cpus < NODE_SPEED[args.fault_node]:
         parser.error("fault-after-cpus debe estar entre 0 y la capacidad nominal del nodo")
@@ -400,6 +414,40 @@ def main():
             finally:
                 poller_qubo_tabu.stop()
 
+        # Ablación 2x2: mismo solver, misma carga y mismo tratamiento de K=1.
+        for variant in args.qubo_tabu_variants:
+            print(f"\n--- Ejecutando QUBO Tabu, variante {variant} ---")
+            restart_node_containers(LOCAL_NODES)
+            poller_variant = StatsPoller(LOCAL_NODES, interval_ms=50, concurrent=True)
+            poller_variant.start()
+            try:
+                from balancers.strategies import MLQuboBatch
+                from balancers.tabu_search import OneHotTabuSampler
+                tabu_sampler = OneHotTabuSampler(len(LOCAL_NODES))
+                use_ml = variant.startswith("ml_")
+                use_effective = variant.endswith("_effective")
+                variant_strat = MLQuboBatch(
+                    LOCAL_NODES, model_cat, poller_variant, NODE_SPEED,
+                    model_name="catboost",
+                    include_pairwise=(args.qubo_interaction == "joint"),
+                    sa_num_reads=0, single_task_sampler=tabu_sampler,
+                    use_ml_base=use_ml,
+                    effective_node_speed=(NODE_SPEED if use_effective else None),
+                    use_legacy_single_task=False)
+                variant_strat.name = f"qubo_tabu_{variant}"
+                variant_strat.sampler = (RecordingSampler(tabu_sampler)
+                                         if args.record_qubo_quality else tabu_sampler)
+                results = run_with_dynamic_change_batched(
+                    variant_strat, task_sizes, args.rate, change_delay_s,
+                    batch_window_ms=50, arrival_seed=arrival_seed)
+                all_raw_data.extend({"strategy": variant_strat.name, "rep": rep, **r}
+                                    for r in results)
+                if args.record_qubo_quality:
+                    quality_records.extend((rep, variant_strat.name, *record)
+                                           for record in variant_strat.sampler.records)
+            finally:
+                poller_variant.stop()
+
         # 8. PURE QUBO Batch (MICRO-BATCHING REAL)
         if "pure_qubo_batch" in args.strategies:
             print(f"\n--- Ejecutando Pure QUBO Batch ---")
@@ -527,6 +575,15 @@ def main():
         ],
         # --- Estrategias ejecutadas ---
         "strategies_run": args.strategies,
+        "qubo_tabu_variants": args.qubo_tabu_variants,
+        "qubo_tabu_variants_design": {
+            "solver": "OneHotTabuSampler; same parameters for all four variants",
+            "ml_base": "L_j = CatBoost prediction / 10, or zero",
+            "capacity": "W_ij = 10 * (task_size_i / mean_batch_size) / C_j",
+            "effective_capacity": "oracle CPU quota after docker update; not observed by a deployable balancer",
+            "single_task": "same QUBO formulation for K=1 in all four variants",
+            "microbatch_window_ms": 50,
+        },
     }
     if "qubo_batch_fast" not in args.strategies:
         metadata.pop("fast_sa")
@@ -575,7 +632,9 @@ def main():
         with open(quality_path, "w", encoding="utf-8") as f:
             _json.dump(serializable, f, indent=2)
         metadata["quality_file"] = quality_path
-        metadata["quality_scope"] = "recorded QUBO sublots with more than one task"
+        metadata["quality_scope"] = (
+            "all solved sublots for qubo_tabu_variants, including K=1; "
+            "historical strategies may omit K=1")
         print(f"[V] QUBO y muestras guardados en {quality_path}")
     meta_path = f"results/metadata_{timestamp}.json"
     with open(meta_path, "w") as f:

@@ -183,12 +183,16 @@ def main():
                         choices=("ml_no_pending", "no_ml_no_pending",
                                  "ml_pending", "no_ml_pending"),
                         help="Ablación 2x2 de L_j y trabajo pendiente B_j con Tabu fijo")
+    parser.add_argument("--historical-ml-arm",
+                        choices=("with_ml", "without_ml"),
+                        help="Ablación de L_j en el QUBO conjunto histórico; K=1 conserva ML")
     parser.add_argument("--pending-alpha", type=float, default=1.0,
                         help="Peso de B_j; 1 equivale a contabilizar por completo el trabajo pendiente")
     args = parser.parse_args()
     if args.n < 1 or args.reps < 1 or args.rate <= 0 or not 0 < args.fault_fraction < 1:
         parser.error("n, reps y rate deben ser positivos; fault-fraction debe estar entre 0 y 1")
-    if not args.strategies and not args.qubo_tabu_variants and not args.qubo_tabu_pending_variants:
+    if (not args.strategies and not args.qubo_tabu_variants
+            and not args.qubo_tabu_pending_variants and not args.historical_ml_arm):
         parser.error("selecciona al menos una estrategia o una variante QUBO")
     if args.pending_alpha < 0:
         parser.error("pending-alpha debe ser no negativo")
@@ -333,6 +337,36 @@ def main():
                                            for record in qubo_strat.sampler.records)
             finally:
                 poller_qubo.stop()
+
+        # Same thesis configuration for both arms; only L_j in K>=2 changes.
+        if args.historical_ml_arm:
+            arm = args.historical_ml_arm
+            print(f"\n--- Ablación QUBO histórico: {arm} ---")
+            restart_node_containers(LOCAL_NODES)
+            if args.solver_seed_start is not None:
+                random.seed(args.solver_seed_start + rep)
+            poller_historical = StatsPoller(LOCAL_NODES, interval_ms=50, concurrent=True)
+            poller_historical.start()
+            try:
+                from balancers.strategies import MLQuboBatch
+                strat_historical = MLQuboBatch(
+                    LOCAL_NODES, model_cat, poller_historical, NODE_SPEED,
+                    model_name="catboost", include_pairwise=True,
+                    use_ml_base=True, use_legacy_single_task=True,
+                    zero_ml_objective_term=(arm == "without_ml"))
+                strat_historical.name = f"ml_qubo_historical_{arm}"
+                if args.record_qubo_quality:
+                    strat_historical.sampler = RecordingSampler(strat_historical.sampler)
+                res_historical = run_with_dynamic_change_batched(
+                    strat_historical, task_sizes, args.rate, change_delay_s,
+                    batch_window_ms=50, arrival_seed=arrival_seed)
+                for r in res_historical:
+                    all_raw_data.append({"strategy": strat_historical.name, "rep": rep, **r})
+                if args.record_qubo_quality:
+                    quality_records.extend((rep, strat_historical.name, *record)
+                                           for record in strat_historical.sampler.records)
+            finally:
+                poller_historical.stop()
 
         # Mismo QUBO y decodificación que MLQuboBatch; solo cambia la
         # intensidad del recocido para aislar el efecto del solver.
@@ -553,7 +587,9 @@ def main():
         row["solver_seed"] = (args.solver_seed_start + row["rep"]
                               if args.solver_seed_start is not None
                               and row["strategy"] in ("ml_qubo_batch_catboost",
-                                                      "ml_qubo_batch_fast_catboost") else "")
+                                                      "ml_qubo_batch_fast_catboost",
+                                                      "ml_qubo_historical_with_ml",
+                                                      "ml_qubo_historical_without_ml") else "")
     import datetime
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     os.makedirs("results", exist_ok=True)
@@ -622,6 +658,14 @@ def main():
         ],
         # --- Estrategias ejecutadas ---
         "strategies_run": args.strategies,
+        "historical_ml_arm": args.historical_ml_arm,
+        "node_profile": os.environ.get("LB_NODE_PROFILE", "current"),
+        "historical_ml_design": {
+            "single_task": "legacy MLQubo with ML in both arms",
+            "joint_task": "CatBoost inference in both arms; zero only L_j in objective",
+            "one_hot_penalty": "same predicted-L-based coefficient in both arms",
+            "solver": "historical dimod SA, same reads and default sweeps",
+        } if args.historical_ml_arm else None,
         "qubo_tabu_variants": args.qubo_tabu_variants,
         "qubo_tabu_variants_design": {
             "solver": "OneHotTabuSampler; same parameters for all four variants",
@@ -664,7 +708,8 @@ def main():
             "num_reads": 0,
             "qubo_formulation": "same as ml_qubo_batch_catboost",
         }
-    if not any(s in args.strategies for s in ("qubo_batch", "qubo_batch_fast")):
+    if (not args.historical_ml_arm and not any(
+            s in args.strategies for s in ("qubo_batch", "qubo_batch_fast"))):
         for key in ("sa_sampler", "sa_num_reads_formula", "sa_num_reads_max_batch",
                     "sa_num_sweeps"):
             metadata.pop(key)

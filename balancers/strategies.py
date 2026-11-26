@@ -298,7 +298,8 @@ class MLQuboBatch:
                  include_pairwise: bool = True, sa_num_reads=None, sa_num_sweeps=None,
                  single_task_sampler=None, use_ml_base: bool = True,
                  effective_node_speed=None, use_legacy_single_task: bool = True,
-                 pending_alpha: float = 0.0):
+                 pending_alpha: float = 0.0,
+                 zero_ml_objective_term: bool = False):
         if pending_alpha < 0:
             raise ValueError("pending_alpha must be nonnegative")
         if pending_alpha and use_legacy_single_task:
@@ -313,6 +314,7 @@ class MLQuboBatch:
         self.sa_num_sweeps = sa_num_sweeps
         self.single_task_sampler = single_task_sampler
         self.use_ml_base = use_ml_base
+        self.zero_ml_objective_term = zero_ml_objective_term
         # Solo para la ablación oracular: se actualiza cuando Docker aplica el cambio.
         self.effective_node_speed = (dict(effective_node_speed)
                                      if effective_node_speed is not None else None)
@@ -415,9 +417,13 @@ class MLQuboBatch:
         # FACTOR CLAVE: Fairness Dinámico Resistente al Herd Effect
         # Reducimos la escala de base_preds para evitar explosión numérica en QUBO
         scaled_base = [p / 10.0 for p in base_preds]
+        # Preserve model inference and the one-hot penalty in both arms.
+        # Only remove 2 * L_j * W_ij from the joint objective.
+        objective_base = ([0.0] * num_nodes if self.zero_ml_objective_term
+                          else scaled_base)
         pending_base = [10.0 * pending_work[n["id"]] /
                         (avg_ts * max(capacities[n["id"]], 0.1)) for n in self.nodes]
-        loaded_base = [scaled_base[j] + self.pending_alpha * pending_base[j]
+        loaded_base = [objective_base[j] + self.pending_alpha * pending_base[j]
                        for j in range(num_nodes)]
         
         linear = {}

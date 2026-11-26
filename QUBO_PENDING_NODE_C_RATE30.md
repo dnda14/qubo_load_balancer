@@ -55,7 +55,7 @@ Se usa una observación por microlote posterior, por nodo, en la variante ML + B
 
 ## Calidad de las soluciones Tabu
 
-El óptimo factible de cada QUBO guardado se obtuvo enumerando las asignaciones de hasta seis tareas a cinco nodos. La brecha se calcula tras retirar la penalización one-hot, constante para asignaciones válidas.
+El óptimo factible de cada QUBO guardado se obtuvo enumerando las asignaciones de hasta siete tareas a cinco nodos. La brecha se calcula tras retirar la penalización one-hot, constante para asignaciones válidas.
 
 | Variante | QUBO exactamente óptimos | Brecha relativa media |
 |---|---:|---:|

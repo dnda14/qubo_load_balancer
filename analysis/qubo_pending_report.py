@@ -275,7 +275,7 @@ def main():
     if gap is not None:
         lines += ["", "## Calidad de las soluciones Tabu", "",
                   "El óptimo factible de cada QUBO guardado se obtuvo enumerando las asignaciones "
-                  "de hasta seis tareas a cinco nodos. La brecha se calcula tras retirar "
+                  "de hasta siete tareas a cinco nodos. La brecha se calcula tras retirar "
                   "la penalización one-hot, constante para asignaciones válidas.", "",
                   "| Variante | QUBO exactamente óptimos | Brecha relativa media |",
                   "|---|---:|---:|"]

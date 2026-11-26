@@ -93,10 +93,35 @@ def check_multi_task_snapshot():
         assert abs(observed - expected) < 1e-9, (node_id, observed, expected)
 
 
+def check_split_batch():
+    class SpyBatch(MLQuboBatch):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.snapshots = []
+
+        def _solve_batch(self, task_sizes):
+            self.snapshots.append(dict(self._pending_work))
+            return super()._solve_batch(task_sizes)
+
+    strategy = SpyBatch(
+        NODES, ConstantModel(), EmptyPoller(), SPEEDS,
+        use_ml_base=False, use_legacy_single_task=False, pending_alpha=1.0,
+        sa_num_reads=0, single_task_sampler=OneHotTabuSampler(len(NODES)))
+    strategy.sampler = OneHotTabuSampler(len(NODES))
+    decisions = strategy.select_batch([120_000] * 9)
+    assert len(strategy.snapshots) == 2
+    assert not any(strategy.snapshots[0].values())
+    first_eight = {node["id"]: 0.0 for node in NODES}
+    for node, _predictions in decisions[:8]:
+        first_eight[node["id"]] += 120_000
+    assert strategy.snapshots[1] == first_eight
+
+
 for ml in (False, True):
     for pending in (0.0, 1.0):
         check(ml, pending)
 check_multi_task_snapshot()
+check_split_batch()
 try:
     MLQuboBatch(NODES, ConstantModel(), EmptyPoller(), SPEEDS, pending_alpha=1.0)
 except ValueError:

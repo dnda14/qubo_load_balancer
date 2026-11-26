@@ -52,7 +52,55 @@ def check(use_ml, alpha):
                    for node in NODES)
 
 
+def check_multi_task_snapshot():
+    strategy = MLQuboBatch(
+        NODES, ConstantModel(), EmptyPoller(), SPEEDS,
+        use_ml_base=False, use_legacy_single_task=False, pending_alpha=1.0,
+        sa_num_reads=0, single_task_sampler=OneHotTabuSampler(len(NODES)))
+    strategy.sampler = OneHotTabuSampler(len(NODES))
+    first_sizes = [90_000, 150_000, 210_000]
+    first = strategy.select_batch(first_sizes)
+    assert all(strategy.last_batch_info[f"qubo_B_{node['id']}"] == 0
+               for node in NODES), "Current tasks entered B before their own decision"
+    first_work = {node["id"]: 0.0 for node in NODES}
+    for size, (node, _predictions) in zip(first_sizes, first):
+        first_work[node["id"]] += size
+    assert all(abs(strategy._pending_work[node] - work) < 1e-6
+               for node, work in first_work.items())
+
+    second_sizes = [120_000, 180_000]
+    second = strategy.select_batch(second_sizes)
+    mean_second = sum(second_sizes) / len(second_sizes)
+    for node in NODES:
+        node_id = node["id"]
+        expected = 10.0 * first_work[node_id] / (mean_second * SPEEDS[node_id])
+        observed = strategy.last_batch_info[f"qubo_B_{node_id}"]
+        assert abs(observed - expected) < 1e-9, (node_id, observed, expected)
+
+    for size, (node, _predictions) in zip(first_sizes, first):
+        strategy.on_complete(node["id"])
+        strategy.on_work_complete(node["id"], size)
+    second_work = {node["id"]: 0.0 for node in NODES}
+    for size, (node, _predictions) in zip(second_sizes, second):
+        second_work[node["id"]] += size
+    assert all(abs(strategy._pending_work[node] - work) < 1e-6
+               for node, work in second_work.items())
+    strategy.select_batch([120_000])
+    for node in NODES:
+        node_id = node["id"]
+        expected = 10.0 * second_work[node_id] / (120_000 * SPEEDS[node_id])
+        observed = strategy.last_batch_info[f"qubo_B_{node_id}"]
+        assert abs(observed - expected) < 1e-9, (node_id, observed, expected)
+
+
 for ml in (False, True):
     for pending in (0.0, 1.0):
         check(ml, pending)
+check_multi_task_snapshot()
+try:
+    MLQuboBatch(NODES, ConstantModel(), EmptyPoller(), SPEEDS, pending_alpha=1.0)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Pending work must not use the legacy single-task path")
 print("Pending-work accounting checked for all four variants")

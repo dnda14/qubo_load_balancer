@@ -1,0 +1,22 @@
+{
+  "qubo_tabu_ml_pending": {
+    "snapshots": 806,
+    "node_checks": 4030,
+    "certain_checks": 3878,
+    "certain_exact": 3878,
+    "bounds_violations": [],
+    "first_batch_nonzero": 0,
+    "negative_B": 0,
+    "bounds_violation_count": 0
+  },
+  "qubo_tabu_no_ml_pending": {
+    "snapshots": 806,
+    "node_checks": 4030,
+    "certain_checks": 3982,
+    "certain_exact": 3982,
+    "bounds_violations": [],
+    "first_batch_nonzero": 0,
+    "negative_B": 0,
+    "bounds_violation_count": 0
+  }
+}

@@ -301,6 +301,8 @@ class MLQuboBatch:
                  pending_alpha: float = 0.0):
         if pending_alpha < 0:
             raise ValueError("pending_alpha must be nonnegative")
+        if pending_alpha and use_legacy_single_task:
+            raise ValueError("pending_alpha requires use_legacy_single_task=False")
         self.nodes = nodes
         self.model = model
         self.poller = poller

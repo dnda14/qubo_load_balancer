@@ -1,0 +1,30 @@
+{
+  "source_csv": "results/dynamic_experiment_20261126_051619.csv",
+  "source_quality": "results/qubo_quality_20261126_051619.json",
+  "summary": {
+    "qubo_tabu_ml_no_pending": {
+      "batches": 806,
+      "exact_batches": 803,
+      "mean_relative_gap_pct": 0.0002881477873470962,
+      "max_relative_gap_pct": 0.21495412348471105
+    },
+    "qubo_tabu_no_ml_no_pending": {
+      "batches": 806,
+      "exact_batches": 805,
+      "mean_relative_gap_pct": 0.0003444421748893434,
+      "max_relative_gap_pct": 0.27762039296081076
+    },
+    "qubo_tabu_ml_pending": {
+      "batches": 806,
+      "exact_batches": 802,
+      "mean_relative_gap_pct": 0.0005233168470882025,
+      "max_relative_gap_pct": 0.19455122994449173
+    },
+    "qubo_tabu_no_ml_pending": {
+      "batches": 806,
+      "exact_batches": 804,
+      "mean_relative_gap_pct": 0.00040805509861145363,
+      "max_relative_gap_pct": 0.2776203929628143
+    }
+  }
+}

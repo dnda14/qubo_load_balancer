@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 
 def _send(node, task_size, out, idx, on_complete=None, target_time=None,
-          overhead_ms=0.0, timing=None):
+          overhead_ms=0.0, timing=None, on_work_complete=None):
     t0 = time.time()
     try:
         r = requests.post(node["url"] + "/process", json={"task_size": task_size}, timeout=15)
@@ -54,9 +54,13 @@ def _send(node, task_size, out, idx, on_complete=None, target_time=None,
         "solver_ms": timing.get("solver_ms", ""),
         "decode_ms": timing.get("decode_ms", ""),
         "num_reads": timing.get("num_reads", ""),
+        **{key: value for key, value in timing.items()
+           if key.startswith(("qubo_L_", "qubo_B_"))},
     }
     if on_complete:
         on_complete(node["id"])
+    if on_work_complete:
+        on_work_complete(node["id"], task_size)
 
 
 def run_load(strategy, task_sizes, arrival_rate_per_s=15.0, max_workers=60, seed=None):
@@ -108,6 +112,7 @@ def run_load_batched(strategy, task_sizes, arrival_rate_per_s=15.0, max_workers=
     t_start = time.time()
 
     on_complete = getattr(strategy, 'on_complete', None)
+    on_work_complete = getattr(strategy, 'on_work_complete', None)
 
     with ThreadPoolExecutor(max_workers=max_workers) as ex:
         futures = []
@@ -149,7 +154,8 @@ def run_load_batched(strategy, task_sizes, arrival_rate_per_s=15.0, max_workers=
                 req_target_time = t_start + arrival_times[idx]
                 futures.append(ex.submit(_send, node, batch_task_sizes[j_idx],
                                          results, idx, on_complete, req_target_time,
-                                         overhead_ms_per_task, timing))
+                                         overhead_ms_per_task, timing,
+                                         on_work_complete))
             batch_id += 1
                 
         for f in futures:

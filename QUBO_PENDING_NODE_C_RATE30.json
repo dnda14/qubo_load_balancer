@@ -1,0 +1,1029 @@
+{
+  "source_csv": "results/dynamic_experiment_20261126_051619.csv",
+  "source_metadata": "results/metadata_20261126_051619.json",
+  "repetitions": 5,
+  "effective_cpu_c": 0.26,
+  "per_rep": {
+    "0": {
+      "ml_no_pending": {
+        "n": 400,
+        "n_pre": 187,
+        "n_post": 213,
+        "jain_effective_post": 0.6183363565922535,
+        "jain_nominal_post": 0.5574346967837419,
+        "jain_nominal_pre": 0.5595457260260308,
+        "server_post_mean_ms": 115.6420069681087,
+        "e2e_post_mean_ms": 223.17065207611228,
+        "e2e_post_p95_ms": 527.2720813751214,
+        "solver_post_mean_batch_ms": 1.0915784104409711,
+        "inference_post_mean_batch_ms": 4.973471592661967,
+        "node_c_work_share_post": 0.12714879848082392,
+        "node_c_requests_post": 39,
+        "work_share_node-a": 0.5754801595368549,
+        "work_share_node-b": 0.26937366069297225,
+        "work_share_node-c": 0.12714879848082392,
+        "work_share_node-d": 0.027997381289348897,
+        "work_share_node-e": 0.0
+      },
+      "no_ml_no_pending": {
+        "n": 400,
+        "n_pre": 187,
+        "n_post": 213,
+        "jain_effective_post": 0.6465396230876779,
+        "jain_nominal_post": 0.5773006019072074,
+        "jain_nominal_pre": 0.5964819440519354,
+        "server_post_mean_ms": 98.19006472126419,
+        "e2e_post_mean_ms": 182.83890670454,
+        "e2e_post_p95_ms": 480.7281970977783,
+        "solver_post_mean_batch_ms": 1.1345556816774083,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.1139088560393456,
+        "node_c_requests_post": 38,
+        "work_share_node-a": 0.5635657532611849,
+        "work_share_node-b": 0.28323538229080547,
+        "work_share_node-c": 0.1139088560393456,
+        "work_share_node-d": 0.03247829409772669,
+        "work_share_node-e": 0.006811714310937464
+      },
+      "ml_pending": {
+        "n": 400,
+        "n_pre": 187,
+        "n_post": 213,
+        "jain_effective_post": 0.782060455971988,
+        "jain_nominal_post": 0.7539963790999805,
+        "jain_nominal_pre": 0.7729681338128193,
+        "server_post_mean_ms": 76.36237704138242,
+        "e2e_post_mean_ms": 119.30333616588037,
+        "e2e_post_p95_ms": 270.1033115386962,
+        "solver_post_mean_batch_ms": 1.082665909383319,
+        "inference_post_mean_batch_ms": 4.924573863139482,
+        "node_c_work_share_post": 0.12465916093926338,
+        "node_c_requests_post": 38,
+        "work_share_node-a": 0.43127421748280237,
+        "work_share_node-b": 0.3322900162286841,
+        "work_share_node-c": 0.12465916093926338,
+        "work_share_node-d": 0.08882203743663669,
+        "work_share_node-e": 0.022954567912613473
+      },
+      "no_ml_pending": {
+        "n": 400,
+        "n_pre": 187,
+        "n_post": 213,
+        "jain_effective_post": 0.8436322974869311,
+        "jain_nominal_post": 0.8257822296322586,
+        "jain_nominal_pre": 0.8207347066260169,
+        "server_post_mean_ms": 67.65847698623585,
+        "e2e_post_mean_ms": 103.76386015627865,
+        "e2e_post_p95_ms": 234.71589088439927,
+        "solver_post_mean_batch_ms": 1.083535227900773,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.12193383333659429,
+        "node_c_requests_post": 36,
+        "work_share_node-a": 0.43335595303352403,
+        "work_share_node-b": 0.29748105749160414,
+        "work_share_node-c": 0.12193383333659429,
+        "work_share_node-d": 0.10179787893171266,
+        "work_share_node-e": 0.0454312772065649
+      }
+    },
+    "1": {
+      "ml_no_pending": {
+        "n": 400,
+        "n_pre": 163,
+        "n_post": 237,
+        "jain_effective_post": 0.6422230486819566,
+        "jain_nominal_post": 0.5796571306611666,
+        "jain_nominal_pre": 0.5604675280282073,
+        "server_post_mean_ms": 84.12451381924787,
+        "e2e_post_mean_ms": 140.88048512422586,
+        "e2e_post_p95_ms": 287.956953048706,
+        "solver_post_mean_batch_ms": 1.0736030609613019,
+        "inference_post_mean_batch_ms": 4.891414285877397,
+        "node_c_work_share_post": 0.12193327416696893,
+        "node_c_requests_post": 41,
+        "work_share_node-a": 0.498921951255009,
+        "work_share_node-b": 0.35296416809749154,
+        "work_share_node-c": 0.12193327416696893,
+        "work_share_node-d": 0.024459309500595803,
+        "work_share_node-e": 0.0017212969799347492
+      },
+      "no_ml_no_pending": {
+        "n": 400,
+        "n_pre": 163,
+        "n_post": 237,
+        "jain_effective_post": 0.6658483053520914,
+        "jain_nominal_post": 0.6197741917895887,
+        "jain_nominal_pre": 0.5611806517691468,
+        "server_post_mean_ms": 123.89711488651324,
+        "e2e_post_mean_ms": 239.39577839042568,
+        "e2e_post_p95_ms": 978.0370712280272,
+        "solver_post_mean_batch_ms": 1.1505581645238003,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.13044586408632383,
+        "node_c_requests_post": 40,
+        "work_share_node-a": 0.543080146095376,
+        "work_share_node-b": 0.27357367117903003,
+        "work_share_node-c": 0.13044586408632383,
+        "work_share_node-d": 0.045841876960226416,
+        "work_share_node-e": 0.0070584416790437955
+      },
+      "ml_pending": {
+        "n": 400,
+        "n_pre": 163,
+        "n_post": 237,
+        "jain_effective_post": 0.7299296050767587,
+        "jain_nominal_post": 0.6917062007184472,
+        "jain_nominal_pre": 0.7051319858469769,
+        "server_post_mean_ms": 74.88913073318417,
+        "e2e_post_mean_ms": 122.1380776996854,
+        "e2e_post_p95_ms": 245.01056671142575,
+        "solver_post_mean_batch_ms": 1.0877469395957318,
+        "inference_post_mean_batch_ms": 5.020342855144064,
+        "node_c_work_share_post": 0.12588551002239048,
+        "node_c_requests_post": 36,
+        "work_share_node-a": 0.463219186694159,
+        "work_share_node-b": 0.3272374951352113,
+        "work_share_node-c": 0.12588551002239048,
+        "work_share_node-d": 0.07556202171545845,
+        "work_share_node-e": 0.008095786432780827
+      },
+      "no_ml_pending": {
+        "n": 400,
+        "n_pre": 163,
+        "n_post": 237,
+        "jain_effective_post": 0.8372476494689957,
+        "jain_nominal_post": 0.8478349767905592,
+        "jain_nominal_pre": 0.7427802355822402,
+        "server_post_mean_ms": 67.30884539930126,
+        "e2e_post_mean_ms": 105.17894668418144,
+        "e2e_post_p95_ms": 197.70054817199707,
+        "solver_post_mean_batch_ms": 1.6701010207892681,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.13431838061670212,
+        "node_c_requests_post": 35,
+        "work_share_node-a": 0.4129515419867894,
+        "work_share_node-b": 0.2976909647828451,
+        "work_share_node-c": 0.13431838061670212,
+        "work_share_node-d": 0.11144739934400553,
+        "work_share_node-e": 0.04359171326965783
+      }
+    },
+    "2": {
+      "ml_no_pending": {
+        "n": 400,
+        "n_pre": 184,
+        "n_post": 216,
+        "jain_effective_post": 0.638493377639698,
+        "jain_nominal_post": 0.566238082917901,
+        "jain_nominal_pre": 0.5947766260353251,
+        "server_post_mean_ms": 96.08889398751435,
+        "e2e_post_mean_ms": 177.46112633634496,
+        "e2e_post_p95_ms": 537.523627281189,
+        "solver_post_mean_batch_ms": 1.3906292694694613,
+        "inference_post_mean_batch_ms": 4.967298777844961,
+        "node_c_work_share_post": 0.11223090345390928,
+        "node_c_requests_post": 37,
+        "work_share_node-a": 0.5028442527678091,
+        "work_share_node-b": 0.36087447467627076,
+        "work_share_node-c": 0.11223090345390928,
+        "work_share_node-d": 0.022244849195716752,
+        "work_share_node-e": 0.001805519906294051
+      },
+      "no_ml_no_pending": {
+        "n": 400,
+        "n_pre": 184,
+        "n_post": 216,
+        "jain_effective_post": 0.6688640688262095,
+        "jain_nominal_post": 0.6247115306592601,
+        "jain_nominal_pre": 0.605575776451853,
+        "server_post_mean_ms": 101.14623551015501,
+        "e2e_post_mean_ms": 231.56482422793354,
+        "e2e_post_p95_ms": 1105.7190299034119,
+        "solver_post_mean_batch_ms": 1.4235207306294952,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.1312127141858137,
+        "node_c_requests_post": 42,
+        "work_share_node-a": 0.5342461175996213,
+        "work_share_node-b": 0.2822538687519719,
+        "work_share_node-c": 0.1312127141858137,
+        "work_share_node-d": 0.044603375739398564,
+        "work_share_node-e": 0.007683923723194517
+      },
+      "ml_pending": {
+        "n": 400,
+        "n_pre": 184,
+        "n_post": 216,
+        "jain_effective_post": 0.8196990405285695,
+        "jain_nominal_post": 0.7888720963830169,
+        "jain_nominal_pre": 0.7769314817470317,
+        "server_post_mean_ms": 76.17402849373994,
+        "e2e_post_mean_ms": 123.70322368763111,
+        "e2e_post_p95_ms": 267.58402585983276,
+        "solver_post_mean_batch_ms": 1.3102060996660418,
+        "inference_post_mean_batch_ms": 4.937890242705712,
+        "node_c_work_share_post": 0.11914943371902559,
+        "node_c_requests_post": 33,
+        "work_share_node-a": 0.42594372089389065,
+        "work_share_node-b": 0.3134903176566467,
+        "work_share_node-c": 0.11914943371902559,
+        "work_share_node-d": 0.11579733383455773,
+        "work_share_node-e": 0.025619193895879327
+      },
+      "no_ml_pending": {
+        "n": 400,
+        "n_pre": 184,
+        "n_post": 216,
+        "jain_effective_post": 0.9227084040672653,
+        "jain_nominal_post": 0.9157448902786326,
+        "jain_nominal_pre": 0.8955682137388207,
+        "server_post_mean_ms": 75.50153798527188,
+        "e2e_post_mean_ms": 114.27914985903988,
+        "e2e_post_p95_ms": 258.2591772079468,
+        "solver_post_mean_batch_ms": 1.5348963401842544,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.12067295547661404,
+        "node_c_requests_post": 31,
+        "work_share_node-a": 0.37681225981059874,
+        "work_share_node-b": 0.28968837987433876,
+        "work_share_node-c": 0.12067295547661404,
+        "work_share_node-d": 0.14153331034586292,
+        "work_share_node-e": 0.07129309449258552
+      }
+    },
+    "3": {
+      "ml_no_pending": {
+        "n": 400,
+        "n_pre": 182,
+        "n_post": 218,
+        "jain_effective_post": 0.6280688937595315,
+        "jain_nominal_post": 0.5509943408126973,
+        "jain_nominal_pre": 0.5978909252807859,
+        "server_post_mean_ms": 79.46169923204894,
+        "e2e_post_mean_ms": 135.66051163804642,
+        "e2e_post_p95_ms": 306.5220475196838,
+        "solver_post_mean_batch_ms": 1.4295743898312538,
+        "inference_post_mean_batch_ms": 4.713254875685202,
+        "node_c_work_share_post": 0.10697432987656788,
+        "node_c_requests_post": 36,
+        "work_share_node-a": 0.5197002464455565,
+        "work_share_node-b": 0.35377910139592433,
+        "work_share_node-c": 0.10697432987656788,
+        "work_share_node-d": 0.017549281751826185,
+        "work_share_node-e": 0.001997040530125112
+      },
+      "no_ml_no_pending": {
+        "n": 400,
+        "n_pre": 182,
+        "n_post": 218,
+        "jain_effective_post": 0.6891544113968503,
+        "jain_nominal_post": 0.6473553683506847,
+        "jain_nominal_pre": 0.6087749217232549,
+        "server_post_mean_ms": 78.4147595046857,
+        "e2e_post_mean_ms": 137.36769584340786,
+        "e2e_post_p95_ms": 328.5420894622799,
+        "solver_post_mean_batch_ms": 1.547817072672088,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.12936744145484164,
+        "node_c_requests_post": 40,
+        "work_share_node-a": 0.5246553701303872,
+        "work_share_node-b": 0.2821769530338382,
+        "work_share_node-c": 0.12936744145484164,
+        "work_share_node-d": 0.053944562367888416,
+        "work_share_node-e": 0.00985567301304449
+      },
+      "ml_pending": {
+        "n": 400,
+        "n_pre": 182,
+        "n_post": 218,
+        "jain_effective_post": 0.7750448579877898,
+        "jain_nominal_post": 0.7440992172187291,
+        "jain_nominal_pre": 0.7425569336396325,
+        "server_post_mean_ms": 70.60693600855836,
+        "e2e_post_mean_ms": 115.02577296090782,
+        "e2e_post_p95_ms": 256.30872249603243,
+        "solver_post_mean_batch_ms": 1.4875621954405045,
+        "inference_post_mean_batch_ms": 4.6424365828875676,
+        "node_c_work_share_post": 0.1238855776030288,
+        "node_c_requests_post": 31,
+        "work_share_node-a": 0.4433439217051075,
+        "work_share_node-b": 0.3246609096372621,
+        "work_share_node-c": 0.1238855776030288,
+        "work_share_node-d": 0.08766860803789335,
+        "work_share_node-e": 0.020440983016708256
+      },
+      "no_ml_pending": {
+        "n": 400,
+        "n_pre": 182,
+        "n_post": 218,
+        "jain_effective_post": 0.8744269360578283,
+        "jain_nominal_post": 0.8660765507264513,
+        "jain_nominal_pre": 0.8441103012244041,
+        "server_post_mean_ms": 62.71870967445024,
+        "e2e_post_mean_ms": 96.74381116114625,
+        "e2e_post_p95_ms": 205.86348772048945,
+        "solver_post_mean_batch_ms": 1.4820975608550149,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.1232001677050275,
+        "node_c_requests_post": 32,
+        "work_share_node-a": 0.40882235282160295,
+        "work_share_node-b": 0.29763057990206426,
+        "work_share_node-c": 0.1232001677050275,
+        "work_share_node-d": 0.1156797942363238,
+        "work_share_node-e": 0.05466710533498155
+      }
+    },
+    "4": {
+      "ml_no_pending": {
+        "n": 400,
+        "n_pre": 214,
+        "n_post": 186,
+        "jain_effective_post": 0.6044428617876647,
+        "jain_nominal_post": 0.5529280524180709,
+        "jain_nominal_pre": 0.589809551749747,
+        "server_post_mean_ms": 76.74903254355154,
+        "e2e_post_mean_ms": 148.2907610554849,
+        "e2e_post_p95_ms": 422.00005054473877,
+        "solver_post_mean_batch_ms": 1.070177333119015,
+        "inference_post_mean_batch_ms": 4.874015998793766,
+        "node_c_work_share_post": 0.138089056981405,
+        "node_c_requests_post": 38,
+        "work_share_node-a": 0.5581188823721288,
+        "work_share_node-b": 0.288918933519673,
+        "work_share_node-c": 0.138089056981405,
+        "work_share_node-d": 0.014873127126793175,
+        "work_share_node-e": 0.0
+      },
+      "no_ml_no_pending": {
+        "n": 400,
+        "n_pre": 214,
+        "n_post": 186,
+        "jain_effective_post": 0.673178905331247,
+        "jain_nominal_post": 0.6454948047625111,
+        "jain_nominal_pre": 0.620855734910192,
+        "server_post_mean_ms": 88.06609210147653,
+        "e2e_post_mean_ms": 158.36176692798574,
+        "e2e_post_p95_ms": 515.9947872161865,
+        "solver_post_mean_batch_ms": 1.1575226671993732,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.14050742487282553,
+        "node_c_requests_post": 35,
+        "work_share_node-a": 0.5192101931571569,
+        "work_share_node-b": 0.28490744435694854,
+        "work_share_node-c": 0.14050742487282553,
+        "work_share_node-d": 0.044689470864411114,
+        "work_share_node-e": 0.010685466748657934
+      },
+      "ml_pending": {
+        "n": 400,
+        "n_pre": 214,
+        "n_post": 186,
+        "jain_effective_post": 0.7293039970696574,
+        "jain_nominal_post": 0.7113816825605664,
+        "jain_nominal_pre": 0.8084101655897913,
+        "server_post_mean_ms": 57.22451979114163,
+        "e2e_post_mean_ms": 95.20505577005366,
+        "e2e_post_p95_ms": 190.23197889328003,
+        "solver_post_mean_batch_ms": 1.0573306679725647,
+        "inference_post_mean_batch_ms": 5.011323996586725,
+        "node_c_work_share_post": 0.13657105691064125,
+        "node_c_requests_post": 31,
+        "work_share_node-a": 0.4592285792172148,
+        "work_share_node-b": 0.3184296032560486,
+        "work_share_node-c": 0.13657105691064125,
+        "work_share_node-d": 0.07323738985254458,
+        "work_share_node-e": 0.012533370763550822
+      },
+      "no_ml_pending": {
+        "n": 400,
+        "n_pre": 214,
+        "n_post": 186,
+        "jain_effective_post": 0.8239337003251156,
+        "jain_nominal_post": 0.8149939679980885,
+        "jain_nominal_pre": 0.907559522296991,
+        "server_post_mean_ms": 60.401253802801975,
+        "e2e_post_mean_ms": 94.72208381980978,
+        "e2e_post_p95_ms": 216.22759103775024,
+        "solver_post_mean_batch_ms": 1.1775013358176996,
+        "inference_post_mean_batch_ms": 0.0,
+        "node_c_work_share_post": 0.12783552579455496,
+        "node_c_requests_post": 29,
+        "work_share_node-a": 0.43708791387501206,
+        "work_share_node-b": 0.2959180400145813,
+        "work_share_node-c": 0.12783552579455496,
+        "work_share_node-d": 0.0993338017432977,
+        "work_share_node-e": 0.03982471857255407
+      }
+    }
+  },
+  "summary": {
+    "ml_no_pending": {
+      "jain_effective_post": {
+        "mean": 0.6263129076922208,
+        "sd": 0.01538265416663389,
+        "min": 0.6044428617876647,
+        "max": 0.6422230486819566
+      },
+      "jain_nominal_post": {
+        "mean": 0.5614504607187155,
+        "sd": 0.011752578476964636,
+        "min": 0.5509943408126973,
+        "max": 0.5796571306611666
+      },
+      "jain_nominal_pre": {
+        "mean": 0.5804980714240192,
+        "sd": 0.018929577381279636,
+        "min": 0.5595457260260308,
+        "max": 0.5978909252807859
+      },
+      "server_post_mean_ms": {
+        "mean": 90.41322931009428,
+        "sd": 15.928736755452253,
+        "min": 76.74903254355154,
+        "max": 115.6420069681087
+      },
+      "e2e_post_mean_ms": {
+        "mean": 165.0927072460429,
+        "sd": 36.26574382475807,
+        "min": 135.66051163804642,
+        "max": 223.17065207611228
+      },
+      "e2e_post_p95_ms": {
+        "mean": 416.25495195388777,
+        "sd": 117.86177034669478,
+        "min": 287.956953048706,
+        "max": 537.523627281189
+      },
+      "solver_post_mean_batch_ms": {
+        "mean": 1.2111124927644006,
+        "sd": 0.1823539370870621,
+        "min": 1.070177333119015,
+        "max": 1.4295743898312538
+      },
+      "inference_post_mean_batch_ms": {
+        "mean": 4.883891106172658,
+        "sd": 0.1051812036285936,
+        "min": 4.713254875685202,
+        "max": 4.973471592661967
+      },
+      "node_c_work_share_post": {
+        "mean": 0.121275272591935,
+        "sd": 0.012287719414000961,
+        "min": 0.10697432987656788,
+        "max": 0.138089056981405
+      },
+      "node_c_requests_post": {
+        "mean": 38.2,
+        "sd": 1.9235384061671346,
+        "min": 36,
+        "max": 41
+      },
+      "work_share_node-a": {
+        "mean": 0.5310130984754716,
+        "sd": 0.03414435992798567,
+        "min": 0.498921951255009,
+        "max": 0.5754801595368549
+      },
+      "work_share_node-b": {
+        "mean": 0.3251820676764664,
+        "sd": 0.04270004844172995,
+        "min": 0.26937366069297225,
+        "max": 0.36087447467627076
+      },
+      "work_share_node-c": {
+        "mean": 0.121275272591935,
+        "sd": 0.012287719414000961,
+        "min": 0.10697432987656788,
+        "max": 0.138089056981405
+      },
+      "work_share_node-d": {
+        "mean": 0.02142478977285616,
+        "sd": 0.005268387147093039,
+        "min": 0.014873127126793175,
+        "max": 0.027997381289348897
+      },
+      "work_share_node-e": {
+        "mean": 0.0011047714832707824,
+        "sd": 0.0010134515470506388,
+        "min": 0.0,
+        "max": 0.001997040530125112
+      }
+    },
+    "no_ml_no_pending": {
+      "jain_effective_post": {
+        "mean": 0.6687170627988153,
+        "sd": 0.015310808834800167,
+        "min": 0.6465396230876779,
+        "max": 0.6891544113968503
+      },
+      "jain_nominal_post": {
+        "mean": 0.6229272994938504,
+        "sd": 0.028288442621654395,
+        "min": 0.5773006019072074,
+        "max": 0.6473553683506847
+      },
+      "jain_nominal_pre": {
+        "mean": 0.5985738057812764,
+        "sd": 0.02265059920790643,
+        "min": 0.5611806517691468,
+        "max": 0.620855734910192
+      },
+      "server_post_mean_ms": {
+        "mean": 97.94285334481893,
+        "sd": 17.0502443136715,
+        "min": 78.4147595046857,
+        "max": 123.89711488651324
+      },
+      "e2e_post_mean_ms": {
+        "mean": 189.90579441885856,
+        "sd": 44.69326473970902,
+        "min": 137.36769584340786,
+        "max": 239.39577839042568
+      },
+      "e2e_post_p95_ms": {
+        "mean": 681.8042349815368,
+        "sd": 339.1814175557253,
+        "min": 328.5420894622799,
+        "max": 1105.7190299034119
+      },
+      "solver_post_mean_batch_ms": {
+        "mean": 1.282794863340433,
+        "sd": 0.19052235025275807,
+        "min": 1.1345556816774083,
+        "max": 1.547817072672088
+      },
+      "inference_post_mean_batch_ms": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "node_c_work_share_post": {
+        "mean": 0.12908846012783007,
+        "sd": 0.009581831342713135,
+        "min": 0.1139088560393456,
+        "max": 0.14050742487282553
+      },
+      "node_c_requests_post": {
+        "mean": 39,
+        "sd": 2.6457513110645907,
+        "min": 35,
+        "max": 42
+      },
+      "work_share_node-a": {
+        "mean": 0.5369515160487452,
+        "sd": 0.017458140306216348,
+        "min": 0.5192101931571569,
+        "max": 0.5635657532611849
+      },
+      "work_share_node-b": {
+        "mean": 0.28122946392251885,
+        "sd": 0.0044189804247758546,
+        "min": 0.27357367117903003,
+        "max": 0.28490744435694854
+      },
+      "work_share_node-c": {
+        "mean": 0.12908846012783007,
+        "sd": 0.009581831342713135,
+        "min": 0.1139088560393456,
+        "max": 0.14050742487282553
+      },
+      "work_share_node-d": {
+        "mean": 0.04431151600593024,
+        "sd": 0.007671224797415466,
+        "min": 0.03247829409772669,
+        "max": 0.053944562367888416
+      },
+      "work_share_node-e": {
+        "mean": 0.00841904389497564,
+        "sd": 0.0017446865207866973,
+        "min": 0.006811714310937464,
+        "max": 0.010685466748657934
+      }
+    },
+    "ml_pending": {
+      "jain_effective_post": {
+        "mean": 0.7672075913269527,
+        "sd": 0.038287443413781354,
+        "min": 0.7293039970696574,
+        "max": 0.8196990405285695
+      },
+      "jain_nominal_post": {
+        "mean": 0.738011115196148,
+        "sd": 0.03785731383393346,
+        "min": 0.6917062007184472,
+        "max": 0.7888720963830169
+      },
+      "jain_nominal_pre": {
+        "mean": 0.7611997401272503,
+        "sd": 0.03907030317406087,
+        "min": 0.7051319858469769,
+        "max": 0.8084101655897913
+      },
+      "server_post_mean_ms": {
+        "mean": 71.0513984136013,
+        "sd": 8.070875750951513,
+        "min": 57.22451979114163,
+        "max": 76.36237704138242
+      },
+      "e2e_post_mean_ms": {
+        "mean": 115.07509325683166,
+        "sd": 11.586945717987495,
+        "min": 95.20505577005366,
+        "max": 123.70322368763111
+      },
+      "e2e_post_p95_ms": {
+        "mean": 245.84772109985343,
+        "sd": 32.649826841135514,
+        "min": 190.23197889328003,
+        "max": 270.1033115386962
+      },
+      "solver_post_mean_batch_ms": {
+        "mean": 1.2051023624116324,
+        "sd": 0.1880357724153762,
+        "min": 1.0573306679725647,
+        "max": 1.4875621954405045
+      },
+      "inference_post_mean_batch_ms": {
+        "mean": 4.90731350809271,
+        "sd": 0.15409936491894147,
+        "min": 4.6424365828875676,
+        "max": 5.020342855144064
+      },
+      "node_c_work_share_post": {
+        "mean": 0.1260301478388699,
+        "sd": 0.006421734530710543,
+        "min": 0.11914943371902559,
+        "max": 0.13657105691064125
+      },
+      "node_c_requests_post": {
+        "mean": 33.8,
+        "sd": 3.1144823004794873,
+        "min": 31,
+        "max": 38
+      },
+      "work_share_node-a": {
+        "mean": 0.4446019251986349,
+        "sd": 0.01649151590210805,
+        "min": 0.42594372089389065,
+        "max": 0.463219186694159
+      },
+      "work_share_node-b": {
+        "mean": 0.32322166838277056,
+        "sd": 0.007384041706313518,
+        "min": 0.3134903176566467,
+        "max": 0.3322900162286841
+      },
+      "work_share_node-c": {
+        "mean": 0.1260301478388699,
+        "sd": 0.006421734530710543,
+        "min": 0.11914943371902559,
+        "max": 0.13657105691064125
+      },
+      "work_share_node-d": {
+        "mean": 0.08821747817541815,
+        "sd": 0.016925415895024516,
+        "min": 0.07323738985254458,
+        "max": 0.11579733383455773
+      },
+      "work_share_node-e": {
+        "mean": 0.01792878040430654,
+        "sd": 0.00735714580104604,
+        "min": 0.008095786432780827,
+        "max": 0.025619193895879327
+      }
+    },
+    "no_ml_pending": {
+      "jain_effective_post": {
+        "mean": 0.8603897974812272,
+        "sd": 0.03945272432538343,
+        "min": 0.8239337003251156,
+        "max": 0.9227084040672653
+      },
+      "jain_nominal_post": {
+        "mean": 0.8540865230851981,
+        "sd": 0.03973020806005564,
+        "min": 0.8149939679980885,
+        "max": 0.9157448902786326
+      },
+      "jain_nominal_pre": {
+        "mean": 0.8421505958936946,
+        "sd": 0.06608464045452753,
+        "min": 0.7427802355822402,
+        "max": 0.907559522296991
+      },
+      "server_post_mean_ms": {
+        "mean": 66.71776476961224,
+        "sd": 5.793956768422891,
+        "min": 60.401253802801975,
+        "max": 75.50153798527188
+      },
+      "e2e_post_mean_ms": {
+        "mean": 102.9375703360912,
+        "sd": 7.749109953609333,
+        "min": 94.72208381980978,
+        "max": 114.27914985903988
+      },
+      "e2e_post_p95_ms": {
+        "mean": 222.55333900451657,
+        "sd": 24.2850879421268,
+        "min": 197.70054817199707,
+        "max": 258.2591772079468
+      },
+      "solver_post_mean_batch_ms": {
+        "mean": 1.389626297109402,
+        "sd": 0.2485000666545511,
+        "min": 1.083535227900773,
+        "max": 1.6701010207892681
+      },
+      "inference_post_mean_batch_ms": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "node_c_work_share_post": {
+        "mean": 0.12559217258589858,
+        "sd": 0.005578601316572064,
+        "min": 0.12067295547661404,
+        "max": 0.13431838061670212
+      },
+      "node_c_requests_post": {
+        "mean": 32.6,
+        "sd": 2.8809720581775866,
+        "min": 29,
+        "max": 36
+      },
+      "work_share_node-a": {
+        "mean": 0.41380600430550546,
+        "sd": 0.02407463306154628,
+        "min": 0.37681225981059874,
+        "max": 0.43708791387501206
+      },
+      "work_share_node-b": {
+        "mean": 0.2956818044130867,
+        "sd": 0.0034296030345902077,
+        "min": 0.28968837987433876,
+        "max": 0.2976909647828451
+      },
+      "work_share_node-c": {
+        "mean": 0.12559217258589858,
+        "sd": 0.005578601316572064,
+        "min": 0.12067295547661404,
+        "max": 0.13431838061670212
+      },
+      "work_share_node-d": {
+        "mean": 0.11395843692024052,
+        "sd": 0.016818153508998956,
+        "min": 0.0993338017432977,
+        "max": 0.14153331034586292
+      },
+      "work_share_node-e": {
+        "mean": 0.05096158177526877,
+        "sd": 0.012609820246881027,
+        "min": 0.03982471857255407,
+        "max": 0.07129309449258552
+      }
+    }
+  },
+  "differences_from_ml_no_pending": {
+    "no_ml_no_pending": {
+      "jain_effective_post": {
+        "paired_difference": {
+          "mean": 0.042404155106594364,
+          "sd": 0.020865510851714085,
+          "min": 0.02362525667013482,
+          "max": 0.06873604354358231
+        },
+        "positive_blocks": 5
+      },
+      "server_post_mean_ms": {
+        "paired_difference": {
+          "mean": 7.5296240347246535,
+          "sd": 20.9624814634891,
+          "min": -17.45194224684451,
+          "max": 39.77260106726537
+        },
+        "positive_blocks": 3
+      },
+      "e2e_post_mean_ms": {
+        "paired_difference": {
+          "mean": 24.81308717281568,
+          "sd": 53.11547792205492,
+          "min": -40.33174537157228,
+          "max": 98.51529326619982
+        },
+        "positive_blocks": 4
+      }
+    },
+    "ml_pending": {
+      "jain_effective_post": {
+        "paired_difference": {
+          "mean": 0.14089468363473184,
+          "sd": 0.03629459600757949,
+          "min": 0.08770655639480218,
+          "max": 0.1812056628888714
+        },
+        "positive_blocks": 5
+      },
+      "server_post_mean_ms": {
+        "paired_difference": {
+          "mean": -19.361830896492975,
+          "sd": 12.34903282855785,
+          "min": -39.27962992672629,
+          "max": -8.854763223490579
+        },
+        "positive_blocks": 0
+      },
+      "e2e_post_mean_ms": {
+        "paired_difference": {
+          "mean": -50.01761398921121,
+          "sd": 34.51334976392742,
+          "min": -103.86731591023191,
+          "max": -18.74240742454046
+        },
+        "positive_blocks": 0
+      }
+    },
+    "no_ml_pending": {
+      "jain_effective_post": {
+        "paired_difference": {
+          "mean": 0.23407688978900634,
+          "sd": 0.03346490207454088,
+          "min": 0.1950246007870391,
+          "max": 0.28421502642756724
+        },
+        "positive_blocks": 5
+      },
+      "server_post_mean_ms": {
+        "paired_difference": {
+          "mean": -23.69546454048204,
+          "sd": 13.686009747458384,
+          "min": -47.98352998187285,
+          "max": -16.34777874074956
+        },
+        "positive_blocks": 0
+      },
+      "e2e_post_mean_ms": {
+        "paired_difference": {
+          "mean": -62.15513690995168,
+          "sd": 33.88344540651694,
+          "min": -119.40679191983362,
+          "max": -35.701538440044416
+        },
+        "positive_blocks": 0
+      }
+    }
+  },
+  "quality": {
+    "records": 3224,
+    "invalid_tasks": 0,
+    "records_per_variant": {
+      "qubo_tabu_ml_no_pending": 806,
+      "qubo_tabu_no_ml_no_pending": 806,
+      "qubo_tabu_ml_pending": 806,
+      "qubo_tabu_no_ml_pending": 806
+    }
+  },
+  "ml_pending_overlap": {
+    "node-a": {
+      "pearson_L_B_post": 0.20398345011429123,
+      "fraction_B_nonzero_post": 0.92,
+      "mean_B_post": 15.019384517862537
+    },
+    "node-b": {
+      "pearson_L_B_post": 0.13670024958757362,
+      "fraction_B_nonzero_post": 0.8588235294117647,
+      "mean_B_post": 9.980270197947144
+    },
+    "node-c": {
+      "pearson_L_B_post": 0.16959535556593489,
+      "fraction_B_nonzero_post": 0.731764705882353,
+      "mean_B_post": 10.122508690687546
+    },
+    "node-d": {
+      "pearson_L_B_post": 0.05828258589355086,
+      "fraction_B_nonzero_post": 0.2776470588235294,
+      "mean_B_post": 2.2580928427732827
+    },
+    "node-e": {
+      "pearson_L_B_post": 0.09721457158285654,
+      "fraction_B_nonzero_post": 0.01411764705882353,
+      "mean_B_post": 0.2105769671964959
+    }
+  },
+  "factorial_differences": {
+    "Efecto de B con ML": {
+      "jain_effective_post": {
+        "paired_difference": {
+          "mean": 0.14089468363473184,
+          "sd": 0.03629459600757949,
+          "min": 0.08770655639480218,
+          "max": 0.1812056628888714
+        },
+        "positive_blocks": 5
+      },
+      "server_post_mean_ms": {
+        "paired_difference": {
+          "mean": -19.361830896492975,
+          "sd": 12.34903282855785,
+          "min": -39.27962992672629,
+          "max": -8.854763223490579
+        },
+        "positive_blocks": 0
+      },
+      "e2e_post_mean_ms": {
+        "paired_difference": {
+          "mean": -50.01761398921121,
+          "sd": 34.51334976392742,
+          "min": -103.86731591023191,
+          "max": -18.74240742454046
+        },
+        "positive_blocks": 0
+      }
+    },
+    "Efecto de B sin ML": {
+      "jain_effective_post": {
+        "paired_difference": {
+          "mean": 0.19167273468241197,
+          "sd": 0.03879734045090303,
+          "min": 0.15075479499386857,
+          "max": 0.25384433524105576
+        },
+        "positive_blocks": 5
+      },
+      "server_post_mean_ms": {
+        "paired_difference": {
+          "mean": -31.22508857520669,
+          "sd": 15.237610377281383,
+          "min": -56.588269487211974,
+          "max": -15.696049830235467
+        },
+        "positive_blocks": 0
+      },
+      "e2e_post_mean_ms": {
+        "paired_difference": {
+          "mean": -86.96822408276736,
+          "sd": 38.42492545299441,
+          "min": -134.21683170624425,
+          "max": -40.623884682261604
+        },
+        "positive_blocks": 0
+      }
+    },
+    "Sin ML frente a ML, con B": {
+      "jain_effective_post": {
+        "paired_difference": {
+          "mean": 0.0931822061542745,
+          "sd": 0.018276650111613276,
+          "min": 0.061571841514943104,
+          "max": 0.10731804439223691
+        },
+        "positive_blocks": 5
+      },
+      "server_post_mean_ms": {
+        "paired_difference": {
+          "mean": -4.333633643989063,
+          "sd": 5.293503005440424,
+          "min": -8.703900055146562,
+          "max": 3.1767340116603435
+        },
+        "positive_blocks": 1
+      },
+      "e2e_post_mean_ms": {
+        "paired_difference": {
+          "mean": -12.13752292074047,
+          "sd": 7.3444993511456556,
+          "min": -18.28196179976156,
+          "max": -0.4829719502438792
+        },
+        "positive_blocks": 0
+      }
+    }
+  },
+  "solver_quality": {
+    "qubo_tabu_ml_no_pending": {
+      "batches": 806,
+      "exact_batches": 803,
+      "mean_relative_gap_pct": 0.0002881477873470962,
+      "max_relative_gap_pct": 0.21495412348471105
+    },
+    "qubo_tabu_no_ml_no_pending": {
+      "batches": 806,
+      "exact_batches": 805,
+      "mean_relative_gap_pct": 0.0003444421748893434,
+      "max_relative_gap_pct": 0.27762039296081076
+    },
+    "qubo_tabu_ml_pending": {
+      "batches": 806,
+      "exact_batches": 802,
+      "mean_relative_gap_pct": 0.0005233168470882025,
+      "max_relative_gap_pct": 0.19455122994449173
+    },
+    "qubo_tabu_no_ml_pending": {
+      "batches": 806,
+      "exact_batches": 804,
+      "mean_relative_gap_pct": 0.00040805509861145363,
+      "max_relative_gap_pct": 0.2776203929628143
+    }
+  }
+}

@@ -297,7 +297,10 @@ class MLQuboBatch:
     def __init__(self, nodes, model, poller, node_speed: dict, model_name: str = "catboost",
                  include_pairwise: bool = True, sa_num_reads=None, sa_num_sweeps=None,
                  single_task_sampler=None, use_ml_base: bool = True,
-                 effective_node_speed=None, use_legacy_single_task: bool = True):
+                 effective_node_speed=None, use_legacy_single_task: bool = True,
+                 pending_alpha: float = 0.0):
+        if pending_alpha < 0:
+            raise ValueError("pending_alpha must be nonnegative")
         self.nodes = nodes
         self.model = model
         self.poller = poller
@@ -313,8 +316,10 @@ class MLQuboBatch:
                                      if effective_node_speed is not None else None)
         self._capacity_lock = threading.Lock()
         self.use_legacy_single_task = use_legacy_single_task
+        self.pending_alpha = pending_alpha
         
         self._pending = {n["id"]: 0 for n in nodes}
+        self._pending_work = {n["id"]: 0.0 for n in nodes}
         self._pending_lock = threading.Lock()
         self.last_batch_info = {}
         
@@ -399,6 +404,8 @@ class MLQuboBatch:
         t_formulation = time.perf_counter()
         avg_ts = avg_task if avg_task > 0 else 1.0
         norm_tasks = [ts / avg_ts for ts in task_sizes]
+        with self._pending_lock:
+            pending_work = dict(self._pending_work)
         with self._capacity_lock:
             capacities = (dict(self.effective_node_speed)
                           if self.effective_node_speed is not None else self.node_speed)
@@ -406,6 +413,10 @@ class MLQuboBatch:
         # FACTOR CLAVE: Fairness Dinámico Resistente al Herd Effect
         # Reducimos la escala de base_preds para evitar explosión numérica en QUBO
         scaled_base = [p / 10.0 for p in base_preds]
+        pending_base = [10.0 * pending_work[n["id"]] /
+                        (avg_ts * max(capacities[n["id"]], 0.1)) for n in self.nodes]
+        loaded_base = [scaled_base[j] + self.pending_alpha * pending_base[j]
+                       for j in range(num_nodes)]
         
         linear = {}
         quadratic = {}
@@ -413,9 +424,15 @@ class MLQuboBatch:
         # P_constraint debe ser dominante absoluto
         max_base = max(scaled_base) if scaled_base else 1.0
         P_constraint = (max_base ** 2) * num_tasks * 1000 + 10000
+        if self.pending_alpha:
+            max_impact = sum(max(10.0 * norm_task /
+                                 max(capacities[n["id"]], 0.1)
+                                 for n in self.nodes) for norm_task in norm_tasks)
+            P_constraint = max(P_constraint, num_nodes *
+                               (max(loaded_base) + max_impact) ** 2 + 10000)
 
         for j in range(num_nodes):
-            L_j = scaled_base[j]
+            L_j = loaded_base[j]
             # Extraemos la capacidad física real del nodo (para aislarla del Concept Drift)
             speed_j = capacities[self.nodes[j]["id"]]
             C_j = speed_j if speed_j > 0.1 else 0.1
@@ -491,6 +508,8 @@ class MLQuboBatch:
             
             with self._pending_lock:
                 self._pending[node["id"]] += 1
+                if self.pending_alpha:
+                    self._pending_work[node["id"]] += task_sizes[i]
         self.last_batch_info = {
             "batch_size": num_tasks,
             "feature_ms": max(0.0, feature_ms),
@@ -500,11 +519,21 @@ class MLQuboBatch:
             "decode_ms": (time.perf_counter() - t_decode) * 1000.0,
             "num_reads": reads,
         }
+        if self.pending_alpha:
+            for j, node in enumerate(self.nodes):
+                self.last_batch_info[f"qubo_L_{node['id']}"] = scaled_base[j]
+                self.last_batch_info[f"qubo_B_{node['id']}"] = pending_base[j]
         return decisions
 
     def on_complete(self, node_id):
         with self._pending_lock:
             self._pending[node_id] = max(0, self._pending[node_id] - 1)
+
+    def on_work_complete(self, node_id, task_size):
+        if self.pending_alpha:
+            with self._pending_lock:
+                self._pending_work[node_id] = max(
+                    0.0, self._pending_work[node_id] - task_size)
 
 
 

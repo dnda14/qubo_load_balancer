@@ -181,8 +181,9 @@ def main():
                         help="Ablación 2x2 de L_j y W_ij con búsqueda tabú fija")
     parser.add_argument("--qubo-tabu-pending-variants", nargs="+", default=[],
                         choices=("ml_no_pending", "no_ml_no_pending",
-                                 "ml_pending", "no_ml_pending"),
-                        help="Ablación 2x2 de L_j y trabajo pendiente B_j con Tabu fijo")
+                                 "ml_pending", "no_ml_pending",
+                                 "greedy_no_ml_pending"),
+                        help="Variantes de L_j y B_j con Tabu o voraz constructivo")
     parser.add_argument("--historical-ml-arm",
                         choices=("with_ml", "without_ml"),
                         help="Ablación de L_j en el QUBO conjunto histórico; K=1 conserva ML")
@@ -490,32 +491,36 @@ def main():
             finally:
                 poller_variant.stop()
 
-        # Ablación 2x2 de carga pendiente, capacidad nominal y Tabu fijo.
+        # Ablación de carga pendiente con la misma formulación QUBO.
         pending_variants = args.qubo_tabu_pending_variants
         if pending_variants:
             shift = rep % len(pending_variants)
             pending_variants = pending_variants[shift:] + pending_variants[:shift]
         for variant in pending_variants:
-            print(f"\n--- Ejecutando QUBO Tabu, carga pendiente: {variant} ---")
+            print(f"\n--- Ejecutando QUBO, carga pendiente: {variant} ---")
             restart_node_containers(LOCAL_NODES)
             poller_pending = StatsPoller(LOCAL_NODES, interval_ms=50, concurrent=True)
             poller_pending.start()
             try:
                 from balancers.strategies import MLQuboBatch
-                from balancers.tabu_search import OneHotTabuSampler
-                tabu_sampler = OneHotTabuSampler(len(LOCAL_NODES))
+                from balancers.tabu_search import OneHotGreedySampler, OneHotTabuSampler
+                solver_name = "greedy" if variant.startswith("greedy_") else "tabu"
+                sampler_class = (OneHotGreedySampler if solver_name == "greedy"
+                                 else OneHotTabuSampler)
+                pending_sampler = sampler_class(len(LOCAL_NODES))
                 use_ml = variant.startswith("ml_")
-                use_pending = variant in ("ml_pending", "no_ml_pending")
+                use_pending = variant in ("ml_pending", "no_ml_pending",
+                                          "greedy_no_ml_pending")
                 pending_strat = MLQuboBatch(
                     LOCAL_NODES, model_cat, poller_pending, NODE_SPEED,
                     model_name="catboost",
                     include_pairwise=(args.qubo_interaction == "joint"),
-                    sa_num_reads=0, single_task_sampler=tabu_sampler,
+                    sa_num_reads=0, single_task_sampler=pending_sampler,
                     use_ml_base=use_ml, use_legacy_single_task=False,
                     pending_alpha=(args.pending_alpha if use_pending else 0.0))
-                pending_strat.name = f"qubo_tabu_{variant}"
-                pending_strat.sampler = (RecordingSampler(tabu_sampler)
-                                         if args.record_qubo_quality else tabu_sampler)
+                pending_strat.name = f"qubo_{solver_name}_{variant}"
+                pending_strat.sampler = (RecordingSampler(pending_sampler)
+                                         if args.record_qubo_quality else pending_sampler)
                 results = run_with_dynamic_change_batched(
                     pending_strat, task_sizes, args.rate, change_delay_s,
                     batch_window_ms=50, arrival_seed=arrival_seed)
@@ -677,7 +682,11 @@ def main():
         },
         "qubo_tabu_pending_variants": args.qubo_tabu_pending_variants,
         "pending_alpha": args.pending_alpha,
-        "pending_variant_order": "cyclic rotation by repetition",
+        "pending_variant_solver": {
+            variant: ("OneHotGreedySampler: Tabu's task-order initial assignment"
+                      if variant.startswith("greedy_") else "OneHotTabuSampler")
+            for variant in args.qubo_tabu_pending_variants},
+        "pending_variant_order": "CLI order rotated by repetition within one invocation",
         "pending_work_definition": (
             "B_j = 10 * sum(task_size of assigned unfinished tasks) / "
             "(mean current microbatch task_size * nominal CPU capacity_j); "
@@ -732,7 +741,7 @@ def main():
             _json.dump(serializable, f, indent=2)
         metadata["quality_file"] = quality_path
         metadata["quality_scope"] = (
-            "all solved sublots for Tabu QUBO ablations, including K=1; "
+            "all recorded QUBO sublots, including K=1; "
             "historical strategies may omit K=1")
         print(f"[V] QUBO y muestras guardados en {quality_path}")
     meta_path = f"results/metadata_{timestamp}.json"

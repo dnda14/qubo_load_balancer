@@ -1,0 +1,79 @@
+{
+  "timestamp": "20261126_212456",
+  "csv_file": "results/dynamic_experiment_20261126_212456.csv",
+  "n_requests": 400,
+  "arrival_rate_req_s": 30.0,
+  "model_dir": "data",
+  "n_repetitions": 1,
+  "seeds": [
+    44
+  ],
+  "arrival_seed_mode": "per-rep",
+  "arrival_seeds": [
+    44
+  ],
+  "solver_seed_start": null,
+  "solver_seeds": null,
+  "batch_window_ms": 50,
+  "change_delay_s": 6.0,
+  "concept_drift": {
+    "container": "lb_thesis2-node-c-1",
+    "cpu_before": 0.65,
+    "cpu_after": 0.26,
+    "trigger_pct_of_experiment": 0.45
+  },
+  "qubo_interaction": "joint",
+  "max_batch_size_M": 8,
+  "nodes": [
+    {
+      "id": "node-a",
+      "url": "http://127.0.0.1:25001",
+      "cpu_nominal": 1.0
+    },
+    {
+      "id": "node-b",
+      "url": "http://127.0.0.1:25002",
+      "cpu_nominal": 0.8
+    },
+    {
+      "id": "node-c",
+      "url": "http://127.0.0.1:25003",
+      "cpu_nominal": 0.65
+    },
+    {
+      "id": "node-d",
+      "url": "http://127.0.0.1:26004",
+      "cpu_nominal": 0.5
+    },
+    {
+      "id": "node-e",
+      "url": "http://127.0.0.1:26005",
+      "cpu_nominal": 0.4
+    }
+  ],
+  "strategies_run": [],
+  "historical_ml_arm": null,
+  "node_profile": "current",
+  "historical_ml_design": null,
+  "qubo_tabu_variants": [],
+  "qubo_tabu_variants_design": {
+    "solver": "OneHotTabuSampler; same parameters for all four variants",
+    "ml_base": "L_j = CatBoost prediction / 10, or zero",
+    "capacity": "W_ij = 10 * (task_size_i / mean_batch_size) / C_j",
+    "effective_capacity": "oracle CPU quota after docker update; not observed by a deployable balancer",
+    "single_task": "same QUBO formulation for K=1 in all four variants",
+    "microbatch_window_ms": 50
+  },
+  "qubo_tabu_pending_variants": [
+    "greedy_no_ml_pending"
+  ],
+  "pending_alpha": 1.0,
+  "pending_variant_solver": {
+    "greedy_no_ml_pending": "OneHotGreedySampler: Tabu's task-order initial assignment"
+  },
+  "pending_variant_order": "CLI order rotated by repetition within one invocation",
+  "pending_work_definition": "B_j = 10 * sum(task_size of assigned unfinished tasks) / (mean current microbatch task_size * nominal CPU capacity_j); snapshot taken before solving each microbatch; removed at HTTP completion",
+  "quality_file": "results/joint_pending_comparison/block_03_greedy_quality.json",
+  "quality_scope": "all recorded QUBO sublots, including K=1; historical strategies may omit K=1",
+  "original_quality_file": "results/qubo_quality_20261126_212456.json"
+}

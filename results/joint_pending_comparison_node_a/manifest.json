@@ -1,0 +1,146 @@
+{
+  "design": "joint-tabu-vs-sequential-greedy-with-pending-work",
+  "reps": 5,
+  "n_requests": 400,
+  "rate_req_s": 30.0,
+  "nominal_cpu": {
+    "node-a": 1.0,
+    "node-b": 0.8,
+    "node-c": 0.65,
+    "node-d": 0.5,
+    "node-e": 0.4
+  },
+  "fault_node": "node-a",
+  "fault_after_cpus": 0.4,
+  "fault_fraction": 0.45,
+  "batch_window_ms": 50,
+  "pending_alpha": 1.0,
+  "ml_base": 0.0,
+  "task_order": "arrival order within each microbatch",
+  "arms": [
+    "tabu",
+    "greedy"
+  ],
+  "runs": [
+    {
+      "label": "block_01_tabu",
+      "block": 1,
+      "arm": "tabu",
+      "task_seed": 42,
+      "arrival_seed": 42,
+      "status": "complete",
+      "csv": "block_01_tabu.csv",
+      "metadata": "block_01_tabu.json",
+      "quality": "block_01_tabu_quality.json",
+      "finished_at": "2026-11-26T21:56:31"
+    },
+    {
+      "label": "block_01_greedy",
+      "block": 1,
+      "arm": "greedy",
+      "task_seed": 42,
+      "arrival_seed": 42,
+      "status": "complete",
+      "csv": "block_01_greedy.csv",
+      "metadata": "block_01_greedy.json",
+      "quality": "block_01_greedy_quality.json",
+      "finished_at": "2026-11-26T21:57:47"
+    },
+    {
+      "label": "block_02_greedy",
+      "block": 2,
+      "arm": "greedy",
+      "task_seed": 43,
+      "arrival_seed": 43,
+      "status": "complete",
+      "csv": "block_02_greedy.csv",
+      "metadata": "block_02_greedy.json",
+      "quality": "block_02_greedy_quality.json",
+      "finished_at": "2026-11-26T21:59:02"
+    },
+    {
+      "label": "block_02_tabu",
+      "block": 2,
+      "arm": "tabu",
+      "task_seed": 43,
+      "arrival_seed": 43,
+      "status": "complete",
+      "csv": "block_02_tabu.csv",
+      "metadata": "block_02_tabu.json",
+      "quality": "block_02_tabu_quality.json",
+      "finished_at": "2026-11-26T22:00:18"
+    },
+    {
+      "label": "block_03_tabu",
+      "block": 3,
+      "arm": "tabu",
+      "task_seed": 44,
+      "arrival_seed": 44,
+      "status": "complete",
+      "csv": "block_03_tabu.csv",
+      "metadata": "block_03_tabu.json",
+      "quality": "block_03_tabu_quality.json",
+      "finished_at": "2026-11-26T22:01:34"
+    },
+    {
+      "label": "block_03_greedy",
+      "block": 3,
+      "arm": "greedy",
+      "task_seed": 44,
+      "arrival_seed": 44,
+      "status": "complete",
+      "csv": "block_03_greedy.csv",
+      "metadata": "block_03_greedy.json",
+      "quality": "block_03_greedy_quality.json",
+      "finished_at": "2026-11-26T22:02:49"
+    },
+    {
+      "label": "block_04_greedy",
+      "block": 4,
+      "arm": "greedy",
+      "task_seed": 45,
+      "arrival_seed": 45,
+      "status": "complete",
+      "csv": "block_04_greedy.csv",
+      "metadata": "block_04_greedy.json",
+      "quality": "block_04_greedy_quality.json",
+      "finished_at": "2026-11-26T22:04:04"
+    },
+    {
+      "label": "block_04_tabu",
+      "block": 4,
+      "arm": "tabu",
+      "task_seed": 45,
+      "arrival_seed": 45,
+      "status": "complete",
+      "csv": "block_04_tabu.csv",
+      "metadata": "block_04_tabu.json",
+      "quality": "block_04_tabu_quality.json",
+      "finished_at": "2026-11-26T22:05:19"
+    },
+    {
+      "label": "block_05_tabu",
+      "block": 5,
+      "arm": "tabu",
+      "task_seed": 46,
+      "arrival_seed": 46,
+      "status": "complete",
+      "csv": "block_05_tabu.csv",
+      "metadata": "block_05_tabu.json",
+      "quality": "block_05_tabu_quality.json",
+      "finished_at": "2026-11-26T22:06:34"
+    },
+    {
+      "label": "block_05_greedy",
+      "block": 5,
+      "arm": "greedy",
+      "task_seed": 46,
+      "arrival_seed": 46,
+      "status": "complete",
+      "csv": "block_05_greedy.csv",
+      "metadata": "block_05_greedy.json",
+      "quality": "block_05_greedy_quality.json",
+      "finished_at": "2026-11-26T22:07:48"
+    }
+  ]
+}

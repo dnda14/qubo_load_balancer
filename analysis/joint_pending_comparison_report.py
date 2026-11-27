@@ -44,16 +44,18 @@ def quantile(values, probability):
     return ordered[lower] * (upper - at) + ordered[upper] * (at - lower)
 
 
-def summarize_live(rows, capacity):
+def summarize_live(rows, capacity, fault_node, fault_after):
     post = [row for row in rows if row["phase"] == "post"]
     pre = [row for row in rows if row["phase"] == "pre"]
     batches = {row["batch_id"]: row for row in rows}
     post_batches = [row for row in batches.values() if row["phase"] == "post"]
+    effective_capacity = dict(capacity)
+    effective_capacity[fault_node] = fault_after
     decision_stages = ("feature_ms", "model_inference_ms",
                        "qubo_formulation_ms", "solver_ms", "decode_ms")
     return {
         "post_count": len(post),
-        "jain_effective_post": jain(post, dict(capacity, **{"node-c": .26})),
+        "jain_effective_post": jain(post, effective_capacity),
         "jain_nominal_post": jain(post, capacity),
         "jain_nominal_pre": jain(pre, capacity),
         "server_post_ms": mean(post, "server_latency_ms"),
@@ -161,6 +163,11 @@ def build(manifest_path):
         raise ValueError("The live experiment is incomplete")
     if manifest["rate_req_s"] != 30 or manifest["pending_alpha"] != 1.0:
         raise ValueError("Unexpected rate or B_j weight")
+    fault_node = manifest["fault_node"]
+    fault_after = manifest["fault_after_cpus"]
+    if fault_node not in ("node-a", "node-c", "node-e") or not (
+            0 < fault_after < manifest["nominal_cpu"][fault_node]):
+        raise ValueError("Unexpected degraded node or CPU quota")
     live = defaultdict(dict)
     offline = []
     max_latency_error = 0.0
@@ -176,12 +183,16 @@ def build(manifest_path):
             raise ValueError("Wrong strategy in CSV")
         if metadata["pending_alpha"] != 1.0 or metadata["qubo_interaction"] != "joint":
             raise ValueError("Wrong B_j or interaction metadata")
+        if (metadata["concept_drift"]["cpu_after"] != fault_after or
+                not metadata["concept_drift"]["container"].endswith(f"-{fault_node}-1")):
+            raise ValueError("Drift metadata differs from experiment manifest")
         for row in rows:
             max_latency_error = max(max_latency_error, abs(
                 float(row["latency_ms"]) - sum(float(row[key]) for key in (
                     "queue_before_decision_ms", "decision_wall_ms",
                     "dispatch_after_decision_ms", "http_ms"))))
-        live[entry["block"]][entry["arm"]] = summarize_live(rows, manifest["nominal_cpu"])
+        live[entry["block"]][entry["arm"]] = summarize_live(
+            rows, manifest["nominal_cpu"], fault_node, fault_after)
         batches = defaultdict(list)
         for row in rows:
             batches[row["batch_id"]].append(row)
@@ -206,7 +217,9 @@ def build(manifest_path):
 
     lines = ["# Tabú conjunto frente a voraz secuencial con carga pendiente", "",
              "Cinco bloques de 400 tareas a **30 peticiones/s**, microlotes de 50 ms "
-             "y degradación de C de 0,65 a 0,26 vCPU al 45 % de la duración "
+             f"y degradación de {fault_node} de "
+             f"{manifest['nominal_cpu'][fault_node]:.2f} a {fault_after:.2f} vCPU "
+             "al 45 % de la duración "
              "nominal. Ambos brazos usan capacidad nominal, `L_j=0`, `α=1` y la "
              "misma función QUBO con `B_j`. El voraz procesa las tareas en orden "
              "de llegada dentro del mismo microlote y después despacha el lote; "
@@ -295,8 +308,9 @@ def build(manifest_path):
                      f"{tabu['server_post_ms']:.2f}/{greedy['server_post_ms']:.2f} | "
                      f"{tabu['e2e_post_ms']:.2f}/{greedy['e2e_post_ms']:.2f} |")
     lines += ["", "## Lectura", "",
-              "La evaluación A aísla la calidad matemática sobre coeficientes "
-              "fijos. La B mide el efecto operativo completo: `B_j` evoluciona "
+              "El análisis fuera de línea aísla la calidad matemática sobre "
+              "coeficientes fijos. La ejecución real mide el efecto operativo "
+              "completo: `B_j` evoluciona "
               "de manera distinta porque cada política envía tareas diferentes. "
               "Una brecha menor del QUBO no implica por sí sola más Jain o "
               "menor latencia. Con cinco bloques y un único nodo degradado, "

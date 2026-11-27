@@ -22,6 +22,7 @@ STRATEGIES = {"tabu": "qubo_tabu_no_ml_pending",
               "greedy": "qubo_greedy_greedy_no_ml_pending"}
 CPU = {"node-a": 1.0, "node-b": .8, "node-c": .65,
        "node-d": .5, "node-e": .4}
+FAULT_AFTER = {"node-a": .4, "node-c": .26, "node-e": .16}
 
 
 def write_json(path, value):
@@ -30,7 +31,7 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def plan(reps, n, rate):
+def plan(reps, n, rate, fault_node="node-c"):
     runs = []
     for block in range(reps):
         for arm in (ARMS if block % 2 == 0 else ARMS[::-1]):
@@ -40,26 +41,27 @@ def plan(reps, n, rate):
                          "status": "pending"})
     return {"design": "joint-tabu-vs-sequential-greedy-with-pending-work",
             "reps": reps, "n_requests": n, "rate_req_s": rate,
-            "nominal_cpu": CPU, "fault_node": "node-c",
-            "fault_after_cpus": .26, "fault_fraction": .45,
+            "nominal_cpu": CPU, "fault_node": fault_node,
+            "fault_after_cpus": FAULT_AFTER[fault_node], "fault_fraction": .45,
             "batch_window_ms": 50, "pending_alpha": 1.0,
             "ml_base": 0.0, "task_order": "arrival order within each microbatch",
             "arms": list(ARMS), "runs": runs}
 
 
-def command(entry, n, rate):
+def command(entry, n, rate, fault_node):
     return [sys.executable, "-u", str(ROOT / "run_dynamic_experiment.py"),
             "--reps", "1", "--n", str(n), "--rate", str(rate),
             "--seed-start", str(entry["task_seed"]),
             "--arrival-seed-mode", "per-rep",
-            "--fault-fraction", ".45", "--fault-node", "node-c",
-            "--fault-after-cpus", ".26", "--pending-alpha", "1",
+            "--fault-fraction", ".45", "--fault-node", fault_node,
+            "--fault-after-cpus", str(FAULT_AFTER[fault_node]),
+            "--pending-alpha", "1",
             "--qubo-interaction", "joint", "--model-dir", "data",
             "--record-qubo-quality", "--strategies",
             "--qubo-tabu-pending-variants", VARIANTS[entry["arm"]]]
 
 
-def verify(entry, csv_path, metadata_path, quality_path, n, rate):
+def verify(entry, csv_path, metadata_path, quality_path, n, rate, fault_node):
     with csv_path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
@@ -77,8 +79,8 @@ def verify(entry, csv_path, metadata_path, quality_path, n, rate):
     assert metadata["qubo_interaction"] == "joint"
     assert metadata["batch_window_ms"] == 50
     assert {node["id"]: node["cpu_nominal"] for node in metadata["nodes"]} == CPU
-    assert metadata["concept_drift"]["cpu_after"] == .26
-    assert metadata["concept_drift"]["container"].endswith("-node-c-1")
+    assert metadata["concept_drift"]["cpu_after"] == FAULT_AFTER[fault_node]
+    assert metadata["concept_drift"]["container"].endswith(f"-{fault_node}-1")
     assert metadata["pending_variant_solver"][VARIANTS[entry["arm"]]].startswith(
         "OneHotGreedySampler" if entry["arm"] == "greedy" else "OneHotTabuSampler")
     assert metadata["quality_file"] == str(quality_path.relative_to(ROOT)).replace("\\", "/")
@@ -93,13 +95,17 @@ def main():
     parser.add_argument("--reps", type=int, default=5)
     parser.add_argument("--n", type=int, default=400)
     parser.add_argument("--rate", type=float, default=30.0)
-    parser.add_argument("--output-dir", type=Path,
-                        default=Path("results/joint_pending_comparison"))
+    parser.add_argument("--fault-node", choices=tuple(FAULT_AFTER),
+                        default="node-c")
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     if args.reps < 1 or args.n < 1 or args.rate <= 0:
         parser.error("reps, n and rate must be positive")
-    output = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
-    intended = plan(args.reps, args.n, args.rate)
+    output_arg = (args.output_dir if args.output_dir is not None else
+                  Path("results/joint_pending_comparison") if args.fault_node == "node-c"
+                  else Path(f"results/joint_pending_comparison_{args.fault_node.replace('-', '_')}"))
+    output = output_arg if output_arg.is_absolute() else ROOT / output_arg
+    intended = plan(args.reps, args.n, args.rate, args.fault_node)
     manifest_path = output / "manifest.json"
     print(f"{len(intended['runs'])} arms; output: {output}", flush=True)
     if not args.execute:
@@ -131,11 +137,13 @@ def main():
             meta_dest = output / f"{entry['label']}.json"
             quality_dest = output / f"{entry['label']}_quality.json"
             if entry["status"] == "complete":
-                verify(entry, csv_dest, meta_dest, quality_dest, args.n, args.rate)
+                verify(entry, csv_dest, meta_dest, quality_dest,
+                       args.n, args.rate, args.fault_node)
                 print(f"[{index}/{len(manifest['runs'])}] skip {entry['label']}", flush=True)
                 continue
             print(f"[{index}/{len(manifest['runs'])}] run {entry['label']}", flush=True)
-            result = subprocess.run(command(entry, args.n, args.rate), cwd=ROOT,
+            result = subprocess.run(command(entry, args.n, args.rate,
+                                            args.fault_node), cwd=ROOT,
                                     env=dict(os.environ, LB_NODE_PROFILE="current"),
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                     text=True, errors="replace")
@@ -161,7 +169,8 @@ def main():
             metadata["quality_file"] = str(quality_dest.relative_to(ROOT)).replace("\\", "/")
             write_json(meta_dest, metadata)
             meta_source.unlink()
-            verify(entry, csv_dest, meta_dest, quality_dest, args.n, args.rate)
+            verify(entry, csv_dest, meta_dest, quality_dest,
+                   args.n, args.rate, args.fault_node)
             entry.update(status="complete", csv=csv_dest.name,
                          metadata=meta_dest.name, quality=quality_dest.name,
                          finished_at=datetime.now().isoformat(timespec="seconds"))

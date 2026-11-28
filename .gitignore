@@ -1,7 +1,39 @@
+# Python
 venv/
+.venv/
+env/
 __pycache__/
-*.pyc
-catboost_info/
-.DS_Store
-analysis/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials*
+secrets*
+
+# Datos y artefactos generados
+data/
 results/
+catboost_info/
+*.csv
+*.parquet
+*.pkl
+*.joblib
+*.cbm
+*.onnx
+*.log
+
+# SO / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
